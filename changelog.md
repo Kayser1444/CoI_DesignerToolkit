@@ -2,6 +2,8 @@
 
 This private changelog tracks in-progress and alpha changes for maintainers and testers. Public release notes still live in `changelog.txt` and are updated only when packaging or releasing.
 
+## v0.13.3 [unreleased]
+
 ## v0.13.2 [released]
 
 - Let Infinite zoom approach terrain or buildings under the cursor to about one meter, including below the normal camera height limit.
