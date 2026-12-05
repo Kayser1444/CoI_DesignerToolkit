@@ -252,6 +252,26 @@
     "Attiva lo strumento di selezione della pulizia del trasporto"
   ],
   [
+    "DesignerToolkit.Kb_Bdt_RemoveRedundantPillars__label",
+    "Rimuovi i pilastri ridondanti"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_RemoveRedundantPillars__tooltip",
+    "Trascina per rimuovere i pilastri dei trasporti mantenendo supportate le relative tratte"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_ForceRemovePillar__label",
+    "Rimuovi forzatamente il pilastro (Sandbox)"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_ForceRemovePillar__tooltip",
+    "Fai clic su un pilastro dei trasporti per rimuoverlo anche se è necessario per il supporto"
+  ],
+  [
+    "DesignerToolkit.ForceRemovePillarRequiresSandbox",
+    "La rimozione forzata dei pilastri è disponibile in modalità Sandbox."
+  ],
+  [
     "DesignerToolkit.Kb_Bdt_HeightFilterShowLayer__label",
     "Livello di visualizzazione del filtro altezza"
   ],
@@ -738,6 +758,14 @@
   [
     "DesignerToolkit.UndoCutSuccessMessage",
     "Gli elementi tagliati sono stati ripristinati."
+  ],
+  [
+    "DesignerToolkit.UndoCleanupSuccessMessage",
+    "Pulizia dei trasporti annullata."
+  ],
+  [
+    "DesignerToolkit.UndoCleanupFailureMessage",
+    "Impossibile ripristinare l'intera selezione di pulizia. {0}"
   ],
   [
     "DesignerToolkit.UndoNoActionMessage",

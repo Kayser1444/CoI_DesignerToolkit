@@ -17,6 +17,12 @@ public static class HotkeysRegistry
     [CoI.AutoHelpers.InputControl.ModKeybind("Bdt_TransportCleanup", "Transport cleanup tool", "Activates the transport cleanup selection tool", false)]
     public static KeyBindings TransportCleanup { get; set; } = FromPrimary(KeyCode.Delete, KbModifiers.Alt);
 
+    [CoI.AutoHelpers.InputControl.ModKeybind("Bdt_RemoveRedundantPillars", "Remove redundant pillars", "Drag to remove transport pillars whose routes will remain supported", false)]
+    public static KeyBindings RemoveRedundantPillars { get; set; } = FromPrimary(KeyCode.P, KbModifiers.Alt | KbModifiers.Shift);
+
+    [CoI.AutoHelpers.InputControl.ModKeybind("Bdt_ForceRemovePillar", "Force remove pillar (Sandbox)", "Click a transport pillar to remove it even if it is required for support", false)]
+    public static KeyBindings ForceRemovePillar { get; set; } = FromPrimary(KeyCode.P, KbModifiers.Ctrl | KbModifiers.Alt);
+
     [CoI.AutoHelpers.InputControl.ModKeybind("Bdt_HeightFilterShowLayer", "Height filter show layer", "Increases the maximum visible height filter layer", false)]
     public static KeyBindings HeightFilterShowLayer { get; set; } = FromPrimary(KeyCode.PageUp);
 
@@ -96,11 +102,14 @@ public static class HotkeysRegistry
         UiContext? context = s_context;
         if (context == null ||
             !CoI.AutoHelpers.InputControl.CustomKeybindsInjector.IsPressed(bindings) ||
-            context.CameraController.IsInFreeLookMode || EventSystem.current == null ||
+            EventSystem.current == null ||
             UnityInputManager.IsInputFieldFocused())
         {
             return false;
         }
+
+        if (context.CameraController.IsInFreeLookMode && !FreeLookShortcuts.AllowsBdtShortcut(context.ShortcutsManager, bindings))
+            return false;
 
         foreach (IUnityInputController controller in context.InputMgr.ActiveControllers)
         {

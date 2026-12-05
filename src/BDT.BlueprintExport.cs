@@ -718,6 +718,46 @@ internal static class BlueprintExport
         }
     }
 
+    private static (Tile2i Min, Tile2i Max)? GetBatchPlacementBounds(IBlueprint blueprint)
+    {
+        Tile2i min = Tile2i.MaxValue;
+        Tile2i max = Tile2i.MinValue;
+
+        void Include(Tile2i point)
+        {
+            min = min.Min(point);
+            max = max.Max(point);
+        }
+
+        // Older blueprints can retain world-space pillar hints for layout entities.
+        // Only the entities and tiles being placed determine the batch footprint.
+        foreach (EntityConfigData item in blueprint.Items)
+        {
+            if (item.Prototype.IsNone)
+                continue;
+            if (item.Transform is { } transform)
+                Include(transform.Position.Xy);
+            if (item.Trajectory.ValueOrNull is { } trajectory)
+            {
+                foreach (var pivot in trajectory.Pivots)
+                    Include(pivot.Xy);
+            }
+        }
+
+        void IncludeTileRectangle(TileSurfaceCopyPasteData tile)
+        {
+            Include(tile.Position);
+            Include(tile.Position + new RelTile2i(tile.Width - 1, tile.Height - 1));
+        }
+
+        foreach (var surface in blueprint.Surfaces)
+            IncludeTileRectangle(surface);
+        foreach (var decal in blueprint.Decals)
+            IncludeTileRectangle(decal);
+
+        return min == Tile2i.MaxValue ? null : (min, max);
+    }
+
     private static void StartBatchPlacement(BlueprintsWindow window, IBlueprintsFolder folder)
     {
         try
@@ -741,62 +781,11 @@ internal static class BlueprintExport
 
             foreach (IBlueprint blueprint in blueprints)
             {
-                int minX = int.MaxValue;
-                int maxX = int.MinValue;
-                int minY = int.MaxValue;
-                int maxY = int.MinValue;
-
-                Action<int, int> updatePoint = (x, y) =>
-                {
-                    if (x < minX) minX = x;
-                    if (x > maxX) maxX = x;
-                    if (y < minY) minY = y;
-                    if (y > maxY) maxY = y;
-                };
-
-                foreach (EntityConfigData item in blueprint.Items)
-                {
-                    if (item.Prototype.IsNone) continue;
-                    if (item.Transform.HasValue)
-                    {
-                        var p = item.Transform.Value.Position;
-                        updatePoint(p.X, p.Y);
-                    }
-                    if (item.Trajectory.HasValue)
-                    {
-                        foreach (var p in item.Trajectory.Value.Pivots)
-                        {
-                            updatePoint(p.X, p.Y);
-                        }
-                    }
-                    if (item.Pillars.HasValue)
-                    {
-                        foreach (var p in item.Pillars.Value)
-                        {
-                            updatePoint(p.X, p.Y);
-                        }
-                    }
-                }
-
-                foreach (var surface in blueprint.Surfaces)
-                {
-                    updatePoint(surface.Position.X, surface.Position.Y);
-                    updatePoint(surface.Position.X + surface.Width - 1, surface.Position.Y + surface.Height - 1);
-                }
-                foreach (var decal in blueprint.Decals)
-                {
-                    updatePoint(decal.Position.X, decal.Position.Y);
-                    updatePoint(decal.Position.X + decal.Width - 1, decal.Position.Y + decal.Height - 1);
-                }
-
-                if (minX == int.MaxValue)
-                {
-                    // Empty blueprint, skip
+                if (GetBatchPlacementBounds(blueprint) is not { } bounds)
                     continue;
-                }
 
-                int width = maxX - minX + 1;
-                int height = maxY - minY + 1;
+                int width = bounds.Max.X - bounds.Min.X + 1;
+                int height = bounds.Max.Y - bounds.Min.Y + 1;
 
                 if (currentX > 0 && currentX + width > 512)
                 {
@@ -811,7 +800,7 @@ internal static class BlueprintExport
                     break;
                 }
 
-                RelTile3i offset = new RelTile3i(currentX - minX, currentRowY - minY, 0);
+                RelTile3i offset = new RelTile3i(currentX - bounds.Min.X, currentRowY - bounds.Min.Y, 0);
                 currentRowMaxHeight = Math.Max(currentRowMaxHeight, height);
 
                 foreach (EntityConfigData item in blueprint.Items)

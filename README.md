@@ -22,6 +22,7 @@ Download the latest release from the Captain of Industry Hub: https://coigame.co
 - [Pre-color pipes](#pre-color-pipes)
 - [Reservoir insights](#reservoir-insights)
 - [Transport cleanup tool](#transport-cleanup-tool)
+- [Transport pillar tools](#transport-pillar-tools)
 - [Transport product removal](#transport-product-removal)
 - [Height filter](#height-filter)
 - [Layout box mode](#layout-box-mode)
@@ -156,7 +157,7 @@ See [Cut buildings](docs/player/move-buildings.md) for selection, unique buildin
 
 ### Infinite zoom
 
-Use the scroll wheel to zoom past the normal camera limits in either direction. **Infinite zoom** is on by default and can be turned off in BDT settings.
+Use the scroll wheel to zoom past the normal camera limits in either direction. With the game's zoom to cursor enabled, zoom in on terrain or a building under the cursor until you are about one meter away. **Infinite zoom** is on by default and can be turned off in BDT settings.
 
 ### Match transport tier
 
@@ -190,6 +191,12 @@ Press `Alt+Del` to arm transport cleanup, then drag over belts, pipes, lifts, ba
 This is useful before capturing a blueprint because it can strip accidental dangling belts and pipes without touching connected transport lines.
 
 See [Transport Cleanup Tool](docs/player/transport-cleanup-tool.md) for selection rules.
+
+### Transport pillar tools
+
+Use **Remove redundant pillars** (`Alt+Shift+P`) to clear an area without leaving transports unsupported. The tool checks pillars beneath the most usable clearance first. In Sandbox, **Force remove pillar** (`Ctrl+Alt+P`) removes a single clicked pillar regardless of support.
+
+New and updated blueprints automatically omit redundant pillar hints. See [Transport Pillar Tools](docs/player/transport-pillar-tools.md) for details.
 
 ### Transport product removal
 
@@ -250,6 +257,8 @@ BDT includes a **Legacy Belt Configurations** setting for designers who want Upd
 ### Mod settings
 
 BDT adds a mod settings panel for feature toggles, hotkeys, Markdown export behavior, throughput display behavior, and recycle bin behavior.
+
+When **Free look mode** uses Alt, Shift, or Ctrl alone, the same modifier can still be used in keyboard shortcuts. Free look retains control during mouse gestures.
 
 Settings are stored per save. **Save as config** also stores defaults for future worlds in `%APPDATA%\Captain of Industry\ModConfigs\DesignerToolkit\BDTsettings.json` on Windows. The shipped `config.json` declares the available settings and built-in defaults. Designer Toolkit imports customized defaults from an older install when the old file is still available.
 

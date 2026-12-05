@@ -15,4 +15,6 @@ After arming the mode, drag a rectangle over the entities you want to check. Eli
 
 A belt or pipe is eligible if at least one end is disconnected. Drag over any part of it to select the whole segment. Lifts, balancers, connectors, and sorters are eligible if zero or one of their ports is connected.
 
-This feature is destructive and changes real entities in the loaded game.
+Cleanup repeats for up to 20 passes per drag. Each pass picks up any newly exposed ends inside the rectangle, and the preview includes every pass. Connections to entities outside the selection still count. Drag again to continue clearing a longer chain.
+
+Press `Ctrl+Z` to undo the most recent cleanup drag once it reaches the top of your undo history. Undo restores the original routes and settings, including completed transports and ghosts, wherever the game can still place them.

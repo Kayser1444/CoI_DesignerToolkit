@@ -252,6 +252,26 @@
     "Ativa a ferramenta de seleção de limpeza de transporte"
   ],
   [
+    "DesignerToolkit.Kb_Bdt_RemoveRedundantPillars__label",
+    "Remover pilares redundantes"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_RemoveRedundantPillars__tooltip",
+    "Arraste para remover pilares de transporte cujas rotas continuarão apoiadas"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_ForceRemovePillar__label",
+    "Forçar remoção do pilar (Sandbox)"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_ForceRemovePillar__tooltip",
+    "Clique em um pilar de transporte para removê-lo mesmo que ele seja necessário para o suporte"
+  ],
+  [
+    "DesignerToolkit.ForceRemovePillarRequiresSandbox",
+    "A remoção forçada de pilares está disponível no modo Sandbox."
+  ],
+  [
     "DesignerToolkit.Kb_Bdt_HeightFilterShowLayer__label",
     "Camada de exibição de filtro de altura"
   ],
@@ -738,6 +758,14 @@
   [
     "DesignerToolkit.UndoCutSuccessMessage",
     "Os itens recortados foram restaurados."
+  ],
+  [
+    "DesignerToolkit.UndoCleanupSuccessMessage",
+    "Limpeza de transportes desfeita."
+  ],
+  [
+    "DesignerToolkit.UndoCleanupFailureMessage",
+    "Não foi possível restaurar toda a seleção de limpeza. {0}"
   ],
   [
     "DesignerToolkit.UndoNoActionMessage",

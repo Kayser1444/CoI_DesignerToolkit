@@ -252,6 +252,26 @@
     "Активирует инструмент выбора очистки транспорта."
   ],
   [
+    "DesignerToolkit.Kb_Bdt_RemoveRedundantPillars__label",
+    "Удалить лишние опоры"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_RemoveRedundantPillars__tooltip",
+    "Перетащите, чтобы убрать опоры транспорта, сохранив поддержку маршрутов"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_ForceRemovePillar__label",
+    "Принудительно удалить опору (песочница)"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_ForceRemovePillar__tooltip",
+    "Нажмите на опору транспорта, чтобы удалить её, даже если она необходима для поддержки"
+  ],
+  [
+    "DesignerToolkit.ForceRemovePillarRequiresSandbox",
+    "Принудительное удаление опор доступно в режиме песочницы."
+  ],
+  [
     "DesignerToolkit.Kb_Bdt_HeightFilterShowLayer__label",
     "Фильтр высоты показать слой"
   ],
@@ -738,6 +758,14 @@
   [
     "DesignerToolkit.UndoCutSuccessMessage",
     "Вырезанные объекты восстановлены."
+  ],
+  [
+    "DesignerToolkit.UndoCleanupSuccessMessage",
+    "Очистка транспорта отменена."
+  ],
+  [
+    "DesignerToolkit.UndoCleanupFailureMessage",
+    "Не удалось восстановить всё выбранное для очистки. {0}"
   ],
   [
     "DesignerToolkit.UndoNoActionMessage",

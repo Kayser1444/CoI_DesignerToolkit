@@ -36,6 +36,9 @@ public static partial class Program
     private static void Run(string mod)
     {
         TransportCleanupContracts(mod);
+        BlueprintFolderPlacementContracts(mod);
+        PillarCleanupContracts(mod);
+        FreeLookShortcutContracts(mod);
         BuildingRecutContracts(mod);
         BuildingReclassificationContracts(mod);
         BuildingCancellationContracts(mod);

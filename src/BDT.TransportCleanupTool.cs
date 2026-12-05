@@ -46,10 +46,11 @@ namespace CoIDesignerToolkit;
 /// </summary>
 internal sealed class TransportCleanupTool : IUnityInputController, IDisposable
 {
+    private const int MaxCleanupPasses = 20;
     private static readonly ModLogger s_log = new ModLogger("BDT.TransportCleanup");
     private static readonly ColorRgba s_cleanupHighlight = new ColorRgba(230, 80, 80);
 
-    private readonly EntitiesManager m_entitiesManager;
+    private readonly IEntitiesManager m_entitiesManager;
     private readonly ISimLoopEvents m_simLoopEvents;
     private readonly UiContext m_context;
     private readonly EntityHighlighter m_highlighter;
@@ -58,7 +59,7 @@ internal sealed class TransportCleanupTool : IUnityInputController, IDisposable
     private readonly FrostedPanel m_removalPreview;
     private readonly Row m_previewGroups;
     private readonly object m_pendingLock = new object();
-    private readonly List<EntityId> m_pending = new List<EntityId>();
+    private readonly Queue<IReadOnlyList<EntityId>> m_pending = new();
     private readonly HashSet<IEntityWithPorts> m_highlighted = new();
     private readonly HashSet<IEntityWithPorts> m_matches = new();
     private Vector3 m_dragStart;
@@ -68,7 +69,7 @@ internal sealed class TransportCleanupTool : IUnityInputController, IDisposable
     private bool HasDragged => (Input.mousePosition - m_dragStart).sqrMagnitude >= 4f;
 
     public TransportCleanupTool(
-        EntitiesManager entitiesManager,
+        IEntitiesManager entitiesManager,
         ISimLoopEvents simLoopEvents,
         UiContext context,
         HudController hud,
@@ -164,13 +165,32 @@ internal sealed class TransportCleanupTool : IUnityInputController, IDisposable
         m_context.InputMgr.DeactivateController(this);
     }
 
-    private IEnumerable<IEntityWithPorts> FindMatches(RectangleTerrainArea2i area)
+    private IReadOnlyList<IEntityWithPorts> FindMatches(RectangleTerrainArea2i area)
     {
-        foreach (IEntityWithPorts entity in m_entitiesManager.GetAllEntitiesOfType<IEntityWithPorts>())
+        var candidates = m_entitiesManager.GetAllEntitiesOfType<IEntityWithPorts>()
+            .Where(entity => IsCleanupCandidate(entity) && entity.IsSelected(area))
+            .ToList();
+        var matches = new List<IEntityWithPorts>();
+        var plannedIds = new HashSet<EntityId>();
+
+        for (int pass = 0; pass < MaxCleanupPasses; pass++)
         {
-            if (CanCleanup(entity) && entity.IsSelected(area))
-                yield return entity;
+            int firstInPass = matches.Count;
+            foreach (IEntityWithPorts entity in candidates)
+            {
+                if (!plannedIds.Contains(entity.Id) && HasFewerThanTwoConnections(entity, plannedIds))
+                    matches.Add(entity);
+            }
+
+            if (matches.Count == firstInPass)
+                break;
+
+            // A pass sees only the removals from earlier passes, regardless of entity order.
+            for (int i = firstInPass; i < matches.Count; i++)
+                plannedIds.Add(matches[i].Id);
         }
+
+        return matches;
     }
 
     private void UpdateSelection(RectangleTerrainArea2i area, bool isLeftClick)
@@ -228,14 +248,14 @@ internal sealed class TransportCleanupTool : IUnityInputController, IDisposable
             !EventSystem.current.IsPointerOverGameObject())
         {
             // The mouse can move and release before the final preview sync.
-            m_matches.Clear();
-            m_matches.UnionWith(FindMatches(area));
-            lock (m_pendingLock)
+            var matches = FindMatches(area);
+            if (matches.Count > 0)
             {
-                foreach (IEntityWithPorts entity in m_matches)
-                    m_pending.Add(entity.Id);
+                EntityId[] ids = matches.Select(entity => entity.Id).ToArray();
+                lock (m_pendingLock)
+                    m_pending.Enqueue(ids);
+                s_log.Info($"Transport cleanup queued {matches.Count} disconnected transport entities.");
             }
-            s_log.Info($"Transport cleanup queued {m_matches.Count} disconnected transport entities.");
         }
 
         DeactivateSelf();
@@ -247,60 +267,75 @@ internal sealed class TransportCleanupTool : IUnityInputController, IDisposable
     /// </summary>
     private void OnUpdateAfterCmdProc()
     {
-        List<EntityId> work;
+        List<IReadOnlyList<EntityId>> work;
         lock (m_pendingLock)
         {
             if (m_pending.Count == 0)
                 return;
 
-            work = new List<EntityId>(m_pending);
+            work = new List<IReadOnlyList<EntityId>>(m_pending);
             m_pending.Clear();
         }
 
-        ApplyPending(work);
+        foreach (IReadOnlyList<EntityId> selection in work)
+            ApplyPending(selection);
     }
 
     /// <summary>
-    /// Performs the actual entity deletion using <see cref="EntitiesManager.RemoveAndDestroyEntityNoChecks"/>.
-    /// Executes on the simulation thread.
+    /// Captures the entire selection before removing any entity, since removal can change neighboring ports and supports.
     /// </summary>
-    private void ApplyPending(List<EntityId> ids)
+    private void ApplyPending(IReadOnlyList<EntityId> ids)
     {
-        int succeeded = 0;
+        var snapshots = new List<(IEntityWithPorts Entity, EntityConfigData Config, bool WasConstructed)>();
         foreach (EntityId id in ids)
         {
             try
             {
-                if (!m_entitiesManager.TryGetEntity(id, out IEntityWithPorts entity) || !CanCleanup(entity))
-                    continue;
-
-                m_entitiesManager.RemoveAndDestroyEntityNoChecks(entity, EntityRemoveReason.Remove);
-                succeeded++;
+                if (m_entitiesManager.TryGetEntity(id, out IEntityWithPorts entity) && IsCleanupCandidate(entity))
+                    snapshots.Add((entity, UndoManager.CaptureCleanupConfig(entity), entity.IsConstructed));
             }
             catch (Exception ex)
             {
-                s_log.Warning($"Failed to remove disconnected transport {id}: {ex.Message}");
+                s_log.Warning($"Skipped transport {id} because its cleanup undo data could not be captured: {ex.Message}");
             }
         }
 
-        s_log.Info($"Transport cleanup removed {succeeded}/{ids.Count} disconnected transport entities.");
+        var removed = new List<(EntityConfigData Config, bool WasConstructed)>();
+        foreach (var (entity, config, wasConstructed) in snapshots)
+        {
+            try
+            {
+                // Earlier removals can expose new ends. Check the live ports in case a
+                // removal failed or a connection changed after confirmation.
+                if (!IsCleanupCandidate(entity) || !HasFewerThanTwoConnections(entity))
+                    continue;
+
+                m_entitiesManager.RemoveAndDestroyEntityNoChecks(entity, EntityRemoveReason.Remove);
+            }
+            catch (Exception ex)
+            {
+                s_log.Warning($"Failed to remove disconnected transport {entity.Id}: {ex.Message}");
+            }
+            if (!m_entitiesManager.TryGetEntity(entity.Id, out IEntityWithPorts _))
+                removed.Add((config, wasConstructed));
+        }
+
+        UndoManager.RecordTransportCleanup(removed);
+        s_log.Info($"Transport cleanup removed {removed.Count}/{ids.Count} disconnected transport entities.");
     }
 
-    private static bool CanCleanup(IEntityWithPorts entity)
+    private static bool IsCleanupCandidate(IEntityWithPorts entity) =>
+        !entity.IsDestroyed && entity is Transport or Lift or Zipper or MiniZipper or Sorter;
+
+    private static bool HasFewerThanTwoConnections(IEntityWithPorts entity, HashSet<EntityId>? plannedIds = null)
     {
-        if (entity.IsDestroyed)
-            return false;
-
-        if (entity is Transport transport)
-            return !transport.IsFullyConnected;
-
-        if (entity is not (Lift or Zipper or MiniZipper or Sorter))
-            return false;
-
         int connectedPorts = 0;
         foreach (var port in entity.Ports)
         {
-            if (port.IsConnected && ++connectedPorts == 2)
+            var connectedPort = port.ConnectedPort;
+            if (connectedPort.HasValue &&
+                (plannedIds == null || !plannedIds.Contains(connectedPort.Value.OwnerEntity.Id)) &&
+                ++connectedPorts == 2)
                 return false;
         }
         return true;

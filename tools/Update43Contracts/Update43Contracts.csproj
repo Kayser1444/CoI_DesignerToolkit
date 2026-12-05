@@ -12,6 +12,8 @@
   <ItemGroup>
     <Reference Include="Mafi"><HintPath>$(ManagedPath)\Mafi.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Mafi.Core"><HintPath>$(ManagedPath)\Mafi.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Mafi.Unity"><HintPath>$(ManagedPath)\Mafi.Unity.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(ManagedPath)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
     <Compile Include="../../external/CoI_AutoHelpers/src/CoI.AutoHelpers/Compatibility/PlainProductBufferAdapter.cs" Link="PlainProductBufferAdapter.cs" />
   </ItemGroup>
 </Project>

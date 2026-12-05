@@ -148,6 +148,16 @@ internal static class BdtLocalization
         Loc.Str("DesignerToolkit.Kb_Bdt_TransportCleanup__label", "Transport cleanup tool", "Label for the BDT transport cleanup control.");
     public static LocStr HotkeyTransportCleanupTooltip =
         Loc.Str("DesignerToolkit.Kb_Bdt_TransportCleanup__tooltip", "Activates the transport cleanup selection tool", "Tooltip for the BDT transport cleanup control.");
+    public static readonly LocStr RemoveRedundantPillars =
+        Loc.Str("DesignerToolkit.Kb_Bdt_RemoveRedundantPillars__label", "Remove redundant pillars", "Name of the area tool for safely removing unneeded transport pillars.");
+    public static readonly LocStr HotkeyRemoveRedundantPillarsTooltip =
+        Loc.Str("DesignerToolkit.Kb_Bdt_RemoveRedundantPillars__tooltip", "Drag to remove transport pillars whose routes will remain supported", "Tooltip for the area pillar removal tool.");
+    public static readonly LocStr ForceRemovePillar =
+        Loc.Str("DesignerToolkit.Kb_Bdt_ForceRemovePillar__label", "Force remove pillar (Sandbox)", "Name of the point tool for bypassing pillar redundancy checks in Sandbox.");
+    public static readonly LocStr HotkeyForceRemovePillarTooltip =
+        Loc.Str("DesignerToolkit.Kb_Bdt_ForceRemovePillar__tooltip", "Click a transport pillar to remove it even if it is required for support", "Tooltip for the Sandbox point tool.");
+    public static readonly LocStr ForceRemovePillarRequiresSandbox =
+        Loc.Str("DesignerToolkit.ForceRemovePillarRequiresSandbox", "Forced pillar removal is available in Sandbox mode.", "Shown when the player activates forced pillar removal outside Sandbox.");
     public static LocStr HotkeyHeightFilterShowLayerLabel =
         Loc.Str("DesignerToolkit.Kb_Bdt_HeightFilterShowLayer__label", "Height filter show layer", "Label for the BDT height filter show-layer control.");
     public static LocStr HotkeyHeightFilterShowLayerTooltip =
@@ -400,6 +410,10 @@ internal static class BdtLocalization
         Loc.Str1("DesignerToolkit.MoveExistingDecal", "An existing decal occupies {0}.", "Move target coordinate in {0}");
     public static readonly LocStr UndoCutSuccessMessage =
         Loc.Str("DesignerToolkit.UndoCutSuccessMessage", "Undo: Cut restored.", "Toast after restoring a cut selection to its original position.");
+    public static readonly LocStr UndoCleanupSuccessMessage =
+        Loc.Str("DesignerToolkit.UndoCleanupSuccessMessage", "Transport cleanup undone.", "Toast after undo restores a transport cleanup selection.");
+    public static readonly LocStr1 UndoCleanupFailureMessage =
+        Loc.Str1("DesignerToolkit.UndoCleanupFailureMessage", "Could not restore the entire cleanup selection. {0}", "Undo cleanup failure with the game's placement error in {0}.");
 
     public static LocStr UndoNoActionMessage =
         Loc.Str("DesignerToolkit.UndoNoActionMessage", "Undo: No placement actions to revert.", "Toast or message when undo queue is empty.");

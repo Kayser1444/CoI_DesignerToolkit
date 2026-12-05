@@ -252,6 +252,26 @@
     "Aktiverar verktyget för val av transportrensning"
   ],
   [
+    "DesignerToolkit.Kb_Bdt_RemoveRedundantPillars__label",
+    "Ta bort överflödiga pelare"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_RemoveRedundantPillars__tooltip",
+    "Dra för att ta bort transportpelare vars rutter fortfarande får stöd"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_ForceRemovePillar__label",
+    "Tvinga bort pelare (Sandbox)"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_ForceRemovePillar__tooltip",
+    "Klicka på en transportpelare för att ta bort den även om den behövs som stöd"
+  ],
+  [
+    "DesignerToolkit.ForceRemovePillarRequiresSandbox",
+    "Tvångsborttagning av pelare är tillgänglig i sandlådeläget."
+  ],
+  [
     "DesignerToolkit.Kb_Bdt_HeightFilterShowLayer__label",
     "Höjd filter visa lager"
   ],
@@ -738,6 +758,14 @@
   [
     "DesignerToolkit.UndoCutSuccessMessage",
     "Urklippta byggnader har återställts."
+  ],
+  [
+    "DesignerToolkit.UndoCleanupSuccessMessage",
+    "Transportrensningen har ångrats."
+  ],
+  [
+    "DesignerToolkit.UndoCleanupFailureMessage",
+    "Det gick inte att återställa hela rensningsurvalet. {0}"
   ],
   [
     "DesignerToolkit.UndoNoActionMessage",

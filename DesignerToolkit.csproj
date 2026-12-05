@@ -85,6 +85,10 @@ is included by mistake, I intend to correct it promptly upon discovery or notice
       <HintPath>$(CaptainIndustryManagedPath)\UnityEngine.InputLegacyModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="UnityEngine.PhysicsModule">
+      <HintPath>$(CaptainIndustryManagedPath)\UnityEngine.PhysicsModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Reference Include="UnityEngine.IMGUIModule">
       <HintPath>$(CaptainIndustryManagedPath)\UnityEngine.IMGUIModule.dll</HintPath>
       <Private>false</Private>

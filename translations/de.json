@@ -252,6 +252,26 @@
     "Aktiviert das Auswahltool für die Transportbereinigung"
   ],
   [
+    "DesignerToolkit.Kb_Bdt_RemoveRedundantPillars__label",
+    "Überflüssige Säulen entfernen"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_RemoveRedundantPillars__tooltip",
+    "Ziehe, um Transportsäulen zu entfernen, deren Routen weiterhin abgestützt sind"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_ForceRemovePillar__label",
+    "Säule zwangsweise entfernen (Sandbox)"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_ForceRemovePillar__tooltip",
+    "Klicke auf eine Transportsäule, um sie auch dann zu entfernen, wenn sie noch benötigt wird"
+  ],
+  [
+    "DesignerToolkit.ForceRemovePillarRequiresSandbox",
+    "Das erzwungene Entfernen von Säulen ist im Sandbox-Modus verfügbar."
+  ],
+  [
     "DesignerToolkit.Kb_Bdt_HeightFilterShowLayer__label",
     "Höhenfilter-Anzeigeebene"
   ],
@@ -738,6 +758,14 @@
   [
     "DesignerToolkit.UndoCutSuccessMessage",
     "Ausgeschnittene Objekte wurden wiederhergestellt."
+  ],
+  [
+    "DesignerToolkit.UndoCleanupSuccessMessage",
+    "Transportbereinigung wurde rückgängig gemacht."
+  ],
+  [
+    "DesignerToolkit.UndoCleanupFailureMessage",
+    "Die gesamte Auswahl der Transportbereinigung konnte nicht wiederhergestellt werden. {0}"
   ],
   [
     "DesignerToolkit.UndoNoActionMessage",

@@ -252,6 +252,26 @@
     "激活传输清理选择工具"
   ],
   [
+    "DesignerToolkit.Kb_Bdt_RemoveRedundantPillars__label",
+    "移除多余支柱"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_RemoveRedundantPillars__tooltip",
+    "拖动以移除仍能支撑其运输路线的支柱"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_ForceRemovePillar__label",
+    "强制移除支柱（沙盒模式）"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_ForceRemovePillar__tooltip",
+    "单击运输支柱，即使它仍承担支撑作用也将其移除"
+  ],
+  [
+    "DesignerToolkit.ForceRemovePillarRequiresSandbox",
+    "沙盒模式下可以强制移除支柱。"
+  ],
+  [
     "DesignerToolkit.Kb_Bdt_HeightFilterShowLayer__label",
     "高度过滤显示层"
   ],
@@ -738,6 +758,14 @@
   [
     "DesignerToolkit.UndoCutSuccessMessage",
     "已恢复剪切的对象。"
+  ],
+  [
+    "DesignerToolkit.UndoCleanupSuccessMessage",
+    "已撤销运输清理。"
+  ],
+  [
+    "DesignerToolkit.UndoCleanupFailureMessage",
+    "无法恢复整个清理选区。{0}"
   ],
   [
     "DesignerToolkit.UndoNoActionMessage",

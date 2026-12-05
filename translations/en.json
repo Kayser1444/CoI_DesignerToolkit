@@ -252,6 +252,26 @@
     "Activates the transport cleanup selection tool"
   ],
   [
+    "DesignerToolkit.Kb_Bdt_RemoveRedundantPillars__label",
+    "Remove redundant pillars"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_RemoveRedundantPillars__tooltip",
+    "Drag to remove transport pillars whose routes will remain supported"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_ForceRemovePillar__label",
+    "Force remove pillar (Sandbox)"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_ForceRemovePillar__tooltip",
+    "Click a transport pillar to remove it even if it is required for support"
+  ],
+  [
+    "DesignerToolkit.ForceRemovePillarRequiresSandbox",
+    "Forced pillar removal is available in Sandbox mode."
+  ],
+  [
     "DesignerToolkit.Kb_Bdt_HeightFilterShowLayer__label",
     "Height filter show layer"
   ],
@@ -738,6 +758,14 @@
   [
     "DesignerToolkit.UndoCutSuccessMessage",
     "Undo: Cut restored."
+  ],
+  [
+    "DesignerToolkit.UndoCleanupSuccessMessage",
+    "Transport cleanup undone."
+  ],
+  [
+    "DesignerToolkit.UndoCleanupFailureMessage",
+    "Could not restore the entire cleanup selection. {0}"
   ],
   [
     "DesignerToolkit.UndoNoActionMessage",

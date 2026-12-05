@@ -16,11 +16,14 @@ using Mafi.Core;
 using Mafi.Core.Entities;
 using Mafi.Core.Entities.Static;
 using Mafi.Core.Entities.Static.Commands;
+using Mafi.Core.Entities.Static.Layout;
 using Mafi.Core.Factory.Transports;
 using Mafi.Core.GameLoop;
 using Mafi.Core.Input;
+using Mafi.Core.Prototypes;
 using Mafi.Core.Simulation;
 using Mafi.Core.Terrain.Designation;
+using Mafi.Localization;
 using Mafi.Unity;
 using Mafi.Unity.UiToolkit;
 using Mafi.Unity.InputControl;
@@ -35,6 +38,7 @@ internal sealed class UndoRecord
     public readonly List<IStaticEntity> OverwrittenDeconstructedEntities = new List<IStaticEntity>();
     public Action? UndoBuildingMove;
     public object? BuildingMoveToken;
+    public List<(EntityConfigData Config, bool WasConstructed)>? RemovedTransports;
     public readonly List<TileSurfaceCopyPasteData> PastedSurfaces = new List<TileSurfaceCopyPasteData>();
     public readonly List<TileSurfaceCopyPasteData> PastedDecals = new List<TileSurfaceCopyPasteData>();
 
@@ -52,10 +56,11 @@ internal sealed class UndoManager : IDisposable
 {
     private static readonly ModLogger s_log = new ModLogger("BDT.UndoManager");
 
-    private readonly EntitiesManager m_entitiesManager;
+    private readonly IEntitiesManager m_entitiesManager;
     private readonly IConstructionManager m_constructionManager;
     private readonly IInputScheduler m_inputScheduler;
     private readonly EntitiesCloneConfigHelper m_cloneConfigHelper;
+    private readonly IAction<BatchCreateStaticEntitiesCmd> m_construct;
     private readonly IGameLoopEvents m_gameLoopEvents;
     private readonly ISimLoopEvents m_simLoopEvents;
     private readonly UiRoot m_uiRoot;
@@ -78,10 +83,11 @@ internal sealed class UndoManager : IDisposable
     public static bool IsRecording => s_activeUndoRecord != null && !s_isUndoing;
 
     public UndoManager(
-        EntitiesManager entitiesManager,
+        IEntitiesManager entitiesManager,
         IConstructionManager constructionManager,
         IInputScheduler inputScheduler,
         EntitiesCloneConfigHelper cloneConfigHelper,
+        IAction<BatchCreateStaticEntitiesCmd> construct,
         IGameLoopEvents gameLoopEvents,
         ISimLoopEvents simLoopEvents,
         UiRoot uiRoot)
@@ -90,6 +96,7 @@ internal sealed class UndoManager : IDisposable
         m_constructionManager = constructionManager;
         m_inputScheduler = inputScheduler;
         m_cloneConfigHelper = cloneConfigHelper;
+        m_construct = construct;
         m_gameLoopEvents = gameLoopEvents;
         m_simLoopEvents = simLoopEvents;
         m_uiRoot = uiRoot;
@@ -191,6 +198,21 @@ internal sealed class UndoManager : IDisposable
 
     public static void RecordBuildingMove(object token, Action undo) =>
         PushRecord(new UndoRecord { BuildingMoveToken = token, UndoBuildingMove = undo });
+
+    public static EntityConfigData CaptureCleanupConfig(IStaticEntity entity)
+    {
+        var instance = s_instance ?? throw new InvalidOperationException("Undo manager is unavailable.");
+        var config = instance.m_cloneConfigHelper.CreateConfigFrom(entity);
+        if (entity is Transport ? !config.Trajectory.HasValue : !config.Transform.HasValue)
+            throw new InvalidOperationException("The entity's placement could not be captured.");
+        return config;
+    }
+
+    public static void RecordTransportCleanup(List<(EntityConfigData Config, bool WasConstructed)> removed)
+    {
+        if (removed.Count > 0)
+            PushRecord(new UndoRecord { RemovedTransports = removed });
+    }
 
     public static void RemoveBuildingMove(object token)
     {
@@ -345,6 +367,15 @@ internal sealed class UndoManager : IDisposable
         s_isUndoing = true;
         try
         {
+            if (record.RemovedTransports is { } removed)
+            {
+                string? error = RestoreTransportCleanup(removed);
+                if (error == null)
+                    m_uiRoot.ToastNotifProvider.ShowSuccess(BdtLocalization.UndoCleanupSuccessMessage.AsFormatted);
+                else
+                    m_uiRoot.ToastNotifProvider.ShowFailure(BdtLocalization.UndoCleanupFailureMessage.Format(error));
+                return;
+            }
 
             // Revert placed entities
             foreach (EntityId id in record.PlacedEntityIds)
@@ -425,6 +456,52 @@ internal sealed class UndoManager : IDisposable
         {
             s_isUndoing = false;
         }
+    }
+
+    private string? RestoreTransportCleanup(List<(EntityConfigData Config, bool WasConstructed)> removed)
+    {
+        // Restore layout entities first so the original connectors and their ports exist when routes are rebuilt.
+        var configs = removed.OrderBy(item => item.Config.Prototype.ValueOrNull is TransportProto)
+            .Select(item => item.Config).ToImmutableArray();
+        var cmd = new BatchCreateStaticEntitiesCmd(configs, BuildMiniZippersMode.Never, applyConfiguration: true);
+        var added = new List<IStaticEntity>();
+        object listener = new object();
+        m_entitiesManager.StaticEntityAdded.AddNonSaveable(listener, added.Add);
+        try
+        {
+            m_construct.Invoke(cmd);
+        }
+        finally
+        {
+            m_entitiesManager.StaticEntityAdded.RemoveNonSaveable(listener, added.Add);
+        }
+
+        // Only complete replacements for entities that were built before cleanup. Native deletion
+        // did not refund their construction cost, and ghosts or pre-existing entities are left alone.
+        var built = removed.Where(item => item.WasConstructed).Select(item => item.Config).ToLookup(config => (
+            config.Prototype.ValueOrNull as IEntityProto,
+            config.Trajectory.ValueOrNull?.Pivots[0] ?? config.Transform?.Position));
+        foreach (IStaticEntity entity in added)
+        {
+            if (entity.IsDestroyed || entity.ConstructionState != ConstructionState.InConstruction)
+                continue;
+
+            if (entity is Transport transport)
+            {
+                var route = transport.Trajectory;
+                if (built[(entity.Prototype, route.Pivots[0])].Any(config =>
+                    config.Trajectory.ValueOrNull is { } source && source.StartDirection == route.StartDirection &&
+                    source.EndDirection == route.EndDirection && source.Pivots.AsEnumerable().SequenceEqual(route.Pivots.AsEnumerable())))
+                    m_constructionManager.MarkConstructed(entity);
+            }
+            else if (entity is ILayoutEntity layout &&
+                built[(entity.Prototype, layout.Transform.Position)].Any(config => config.Transform == layout.Transform))
+            {
+                m_constructionManager.MarkConstructed(entity);
+            }
+        }
+
+        return cmd.Result ? null : cmd.ErrorMessage;
     }
 
     private static UndoManager? s_instance;

@@ -1,3 +1,13 @@
+v0.13.2 | 2026-12-05
+
+* Improved **Infinite zoom** to follow the cursor over terrain and buildings, with a one-meter minimum distance
+* Added tools to remove redundant transport pillars, force-remove a pillar in Sandbox, and automatically prune redundant pillar hints when capturing blueprints
+* Fixed: **Place all** no longer skips folder blueprints when outdated pillar hints make their placement bounds too large
+* **Transport cleanup** can follow disconnected chains for up to 20 passes per selection and previews each pass
+* **Transport cleanup** restores all eligible transports removed by one selection with a single Undo action
+* Fixed: Elevated building configs no longer retain unused world-space pillar hints after capture or update
+* Modifier-only Free look bindings can share Alt, Shift, or Ctrl with keyboard shortcuts
+
 v0.13.1 | 2026-11-28
 
 * Split **Cut buildings** from **Instant build mode**. Cut completed buildings and player-laid pavement in Sandbox or after researching Cut in a normal game. Area cuts respect the Buildings, Surfaces, and Decals filters

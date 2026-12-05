@@ -4,6 +4,14 @@ This private changelog tracks in-progress and alpha changes for maintainers and 
 
 ## v0.13.2 [unreleased]
 
+- Let Infinite zoom approach terrain or buildings under the cursor to about one meter, including below the normal camera height limit.
+- Let Transport cleanup follow disconnected chains for up to 20 passes per selection, with every pass shown in the demolition preview.
+- Restore every eligible transport removed by one cleanup selection with a single Undo action.
+- Add an area tool for redundant transport pillars, a Sandbox point tool for forced removal, and automatic pillar pruning when capturing blueprints.
+- Fix **Place all** silently skipping folder blueprints when old pillar hints made their placement bounds appear too large.
+- Omit unused world-space pillar hints from elevated building configs when capturing or updating blueprints.
+- Let keyboard shortcuts share Alt, Shift, or Ctrl with a modifier-only Free look binding.
+
 ## v0.13.1 [released]
 
 - Add an independent **Cut buildings** setting. Cut moves completed buildings and player-laid pavement through normal demolition and construction, honors the Buildings, Surfaces and Decals filters, and queues unique buildings until their originals are gone.

@@ -15,6 +15,8 @@ using Mafi.Core;
 using Mafi.Core.Console;
 using Mafi.Core.Entities;
 using Mafi.Core.Entities.Static;
+using Mafi.Core.Entities.Static.Commands;
+using Mafi.Core.Factory.Transports;
 using Mafi.Core.Game;
 using Mafi.Core.GameLoop;
 using Mafi.Core.Input;
@@ -22,12 +24,18 @@ using Mafi.Core.Mods;
 using Mafi.Core.Prototypes;
 using Mafi.Core.SaveGame;
 using Mafi.Core.Simulation;
+using Mafi.Core.Terrain;
 using Mafi.Core.Utils;
 using Mafi.Core.Vehicles;
 using Mafi.Unity;
 using Mafi.Unity.Entities;
+using Mafi.Unity.Factory.Transports;
 using Mafi.Unity.InputControl;
+using Mafi.Unity.InputControl.AreaTool;
+using Mafi.Unity.Terrain;
+using Mafi.Unity.Ui;
 using Mafi.Unity.Ui.Hud;
+using Mafi.Unity.UiStatic.Cursors;
 using Mafi.Unity.UiToolkit;
 using CoI.AutoHelpers.Logging;
 using CoI.AutoHelpers.Persistence;
@@ -46,6 +54,8 @@ public sealed class DesignerToolkitMod : IMod, IDisposable
     private IModStateJsonStore? m_settingsStateStore;
     private InstantBuildMode? m_instantBuildMode;
     private TransportCleanupTool? m_transportCleanupTool;
+    private PillarRemovalTool? m_redundantPillarTool;
+    private PillarRemovalTool? m_forcePillarTool;
     private HeightFilter? m_heightFilter;
     private IModStateJsonStore? m_rateLimitsStateStore;
     private IModStateJsonStore? m_throughputStateStore;
@@ -90,6 +100,7 @@ public sealed class DesignerToolkitMod : IMod, IDisposable
     {
         m_harmony = new Harmony("DesignerToolkit");
         BlueprintUpdater.ApplyPatches(m_harmony);
+        PillarCleanup.ApplyPatches(m_harmony);
         // TEMPORARY INVESTIGATION PATCH intentionally disabled.
         // Enabling it can hide a vanilla blueprint portability issue from authors.
         // BlueprintTransportExactPasteFix.ApplyPatches(m_harmony);
@@ -103,6 +114,7 @@ public sealed class DesignerToolkitMod : IMod, IDisposable
         ThroughputPatches.Apply(m_harmony);
         InstantBuildMode.ApplyPatches(m_harmony);
         InfiniteZoom.ApplyPatches(m_harmony);
+        FreeLookShortcuts.ApplyPatches(m_harmony);
         CompletedBuildingCut.ApplyPatches(m_harmony);
         TransportTierMatching.ApplyPatches(m_harmony);
         ThroughputInspectorPatches.Apply(m_harmony);
@@ -232,6 +244,18 @@ public sealed class DesignerToolkitMod : IMod, IDisposable
             resolver.Resolve<NewInstanceOf<EntityHighlighter>>(),
             resolver.Resolve<NewInstanceOf<Mafi.Unity.Terrain.TerrainAreaOutlineRenderer>>());
 
+        var pillarCleanup = new PillarCleanup(resolver.Resolve<IEntitiesManager>(), resolver.Resolve<TransportsManager>(),
+            resolver.Resolve<TerrainManager>(), resolver.Resolve<TerrainOccupancyManager>());
+        PillarCleanup.CaptureSession = pillarCleanup;
+        m_redundantPillarTool = CreatePillarTool(forcePointRemoval: false);
+        m_forcePillarTool = CreatePillarTool(forcePointRemoval: true);
+
+        PillarRemovalTool CreatePillarTool(bool forcePointRemoval) => new(pillarCleanup, forcePointRemoval,
+            resolver.Resolve<ToolbarHud>(), resolver.Resolve<UiContext>(), resolver.Resolve<CursorPickingManager>(),
+            resolver.Resolve<CursorManager>(), resolver.Resolve<AreaSelectionToolFactory>(), resolver.Resolve<IEntitiesManager>(),
+            resolver.Resolve<NewInstanceOf<EntityHighlighter>>(), resolver.Resolve<NewInstanceOf<TerrainAreaOutlineRenderer>>(),
+            resolver.Resolve<TransportPillarsRenderer>(), m_simLoopEvents);
+
         m_throughputAoETool = new ThroughputAoETool(
             resolver.Resolve<Mafi.Unity.Ui.Hud.ToolbarHud>(),
             resolver.Resolve<Mafi.Unity.Ui.UiContext>(),
@@ -260,6 +284,7 @@ public sealed class DesignerToolkitMod : IMod, IDisposable
             resolver.Resolve<IConstructionManager>(),
             resolver.Resolve<IInputScheduler>(),
             resolver.Resolve<EntitiesCloneConfigHelper>(),
+            resolver.Resolve<IAction<BatchCreateStaticEntitiesCmd>>(),
             resolver.Resolve<IGameLoopEvents>(),
             resolver.Resolve<ISimLoopEvents>(),
             resolver.Resolve<UiRoot>()
@@ -357,6 +382,12 @@ public sealed class DesignerToolkitMod : IMod, IDisposable
             m_transportCleanupTool.Dispose();
             m_transportCleanupTool = null;
         }
+
+        PillarCleanup.CaptureSession = null;
+        m_redundantPillarTool?.Dispose();
+        m_redundantPillarTool = null;
+        m_forcePillarTool?.Dispose();
+        m_forcePillarTool = null;
 
         if (m_throughputAoETool != null)
         {
