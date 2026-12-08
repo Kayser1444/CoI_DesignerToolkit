@@ -2,6 +2,8 @@
 
 This private changelog tracks in-progress and alpha changes for maintainers and testers. Public release notes still live in `changelog.txt` and are updated only when packaging or releasing.
 
+## v0.14.1 [unreleased]
+
 ## v0.14.0 [released]
 
 - Add Quick replace for connectors, sorters, balancers and lifts over belts, existing buildings and construction ghosts. Check each group’s external connections and preview available, pending and incompatible ports.
