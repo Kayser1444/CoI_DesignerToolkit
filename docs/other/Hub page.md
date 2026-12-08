@@ -6,6 +6,8 @@ Kayser's Blueprint Designer's Toolkit (BDT) is a quality-of-life mod for Captain
 
 It is built around one rule: **designer-only, consumer-free**. Players who download and use your blueprints do **not** need this mod installed. BDT helps with creating, documenting, updating, inspecting, and cleaning up blueprints, but the output remains normal vanilla-compatible blueprint data.
 
+Some BDT features are useful in normal play. Features considered cheats require sandbox mode.
+
 ## ✨ Feature List
 
 - [🔁 Update blueprint](#update-blueprint)
