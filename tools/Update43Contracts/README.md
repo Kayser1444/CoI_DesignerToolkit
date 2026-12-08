@@ -22,7 +22,9 @@ demolition cancels a queued replacement. Quick replace fixtures use native
 transport trajectories to check both single-tile ends, middle cuts, gaps in
 the footprint, mismatched shapes, reversed flow and port facing. They also cover
 fully disconnected belts, independent cancellation and physical balancer port
-priorities across all eight rotations and reflections.
+priorities across all eight rotations and reflections. A cache-order check
+requests the pending and normal plugs in both orders using the game’s
+MultiIconSpec keys to catch tint leaking into ordinary belt placement.
 
 Checks selected-member removal, retained unit order, removal scope limits,
 plain products, transient-buffer transfer quantities and regular/quick removal

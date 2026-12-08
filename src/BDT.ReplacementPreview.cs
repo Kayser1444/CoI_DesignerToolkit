@@ -27,6 +27,7 @@ using HarmonyLib;
 using Mafi.Core.Input;
 using Mafi.Core.Entities.Validators;
 using Mafi.Unity.InputControl;
+using Mafi.Unity;
 using Mafi.Unity.InputControl.Factory;
 using Mafi.Unity.Ports.Io;
 using Mafi.Unity.Ui.Controllers.LayoutEntityPlacing;
@@ -232,15 +233,36 @@ internal static partial class CompletedBuildingCut
     private static Forecast? s_drawn;
     private static readonly List<(uint Id, PortHighlightData Data)> s_marks = new();
     private static readonly Dictionary<PortPreview, (Prediction Kind, PortHighlightData Mark)> s_colored = new();
-    private static readonly ColorRgba Amber = new ColorRgba(255, 180, 25);
-    private static PortHighlightSpec Plug(Prediction kind)
+    private static class PortIcons
     {
-        if (kind == Prediction.Blocked)
-            return new PortHighlightSpec(IoPortsRenderer.HIGHLIGHT_ERR, null, IoPortsRenderer.ICON_PORT_CAN_NOT_CONNECT);
-        var icon = IoPortsRenderer.ICON_PORT_CAN_CONNECT;
-        return kind == Prediction.Pending
-            ? new PortHighlightSpec(Amber, null, new MultiIconSpec(icon.PrefabPaths, Amber))
-            : new PortHighlightSpec(IoPortsRenderer.HIGHLIGHT_OK, null, icon);
+        private static readonly ColorRgba Amber = new ColorRgba(255, 180, 25);
+        internal static PortHighlightSpec Plug(Prediction kind)
+        {
+            if (kind == Prediction.Blocked)
+                return new PortHighlightSpec(IoPortsRenderer.HIGHLIGHT_ERR, null, IoPortsRenderer.ICON_PORT_CAN_NOT_CONNECT);
+            var icon = IoPortsRenderer.ICON_PORT_CAN_CONNECT;
+            return kind == Prediction.Pending
+                ? new PortHighlightSpec(Amber, null, icon)
+                : new PortHighlightSpec(IoPortsRenderer.HIGHLIGHT_OK, null, icon);
+        }
+
+        // MultiIconSpec equality ignores color. Always populate the game's cache with
+        // vanilla green. IconProvider assigns the cached material on each pool checkout.
+        private static UnityEngine.Material? s_pending;
+
+        internal static void TintPending(UnityEngine.GameObject icon)
+        {
+            var renderer = icon.GetComponent<UnityEngine.MeshRenderer>();
+            if (s_pending == null)
+                s_pending = new UnityEngine.Material(renderer.sharedMaterial) { color = Amber.ToColor() };
+            renderer.sharedMaterial = s_pending;
+        }
+
+        internal static void Dispose()
+        {
+            if (s_pending != null) UnityEngine.Object.Destroy(s_pending);
+            s_pending = null;
+        }
     }
 
     private static void ForgetIcon(PortPreview __instance) => s_colored.Remove(__instance);
@@ -260,7 +282,9 @@ internal static partial class CompletedBuildingCut
             && ___m_shownHighlightData is { } current && old.Mark.Equals(current)) return;
         if (___m_shownHighlightData is { } previous) ___m_portsRenderer.RemovePortVisualHighlight(previous);
         var mark = ___m_portsRenderer.HighlightPortVisual(___m_shownPortId, kind == Prediction.None
-            ? new PortHighlightSpec(null, new ArrowSpec(___m_type), ___m_defaultIconSpec) : Plug(kind));
+            ? new PortHighlightSpec(null, new ArrowSpec(___m_type), ___m_defaultIconSpec) : PortIcons.Plug(kind));
+        if (kind == Prediction.Pending && mark.IconGo.HasValue)
+            PortIcons.TintPending(mark.IconGo.Value);
         ___m_shownHighlightData = mark;
         s_colored[__instance] = (kind,mark);
     }
@@ -284,7 +308,7 @@ internal static partial class CompletedBuildingCut
         void Mark(Tile3i at, Direction903d direction, IoPortShapeProto shape)
         {
             var id = s_renderer!.ShowPortImmediate(new IoPortVisual(at, direction, shape, true, IoPortsRenderer.HIGHLIGHT_ERR));
-            s_marks.Add((id,s_renderer.HighlightPortVisual(id, Plug(Prediction.Blocked))));
+            s_marks.Add((id,s_renderer.HighlightPortVisual(id, PortIcons.Plug(Prediction.Blocked))));
         }
     }
 }

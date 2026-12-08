@@ -136,6 +136,7 @@ internal static partial class CompletedBuildingCut
         ClearPrediction();
         s_renderer = null;
         s_colored.Clear();
+        PortIcons.Dispose();
         s_orders?.Dispose();
         s_orders = null;
         s_inputManager = null;

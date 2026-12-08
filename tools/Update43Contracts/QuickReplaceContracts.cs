@@ -9,6 +9,8 @@ using Mafi.Core.Entities.Static.Layout;
 using Mafi.Core.Factory.Transports;
 using Mafi.Core.Factory.Zippers;
 using Mafi.Core.Ports.Io;
+using Mafi.Unity.Ports.Io;
+using Mafi.Unity.Utils;
 
 public static partial class Program
 {
@@ -100,5 +102,26 @@ public static partial class Program
             "reconfiguration leaves the clipboard intact");
         Console.WriteLine("PASS: geometric balancer priorities and settings across eight orientations.");
         Console.WriteLine("PASS: quick replace checks both surviving ends, single-tile ends, footprint, facing and flow.");
+        var preview = orders.Assembly.GetType("CoIDesignerToolkit.CompletedBuildingCut+PortIcons", true)!;
+        var plug = preview.GetMethod("Plug", hidden)!;
+        var pending = (PortHighlightSpec)plug.Invoke(null, new[] { Enum.Parse(plug.GetParameters()[0].ParameterType, "Pending") })!;
+        var normal = IoPortsRenderer.ICON_PORT_CAN_CONNECT;
+        var replacement = pending.IconSpec!.Value;
+        foreach (bool pendingFirst in new[] { true, false })
+        {
+            // IconProvider caches the material on first use, keyed by MultiIconSpec.
+            var cache = new Mafi.Collections.Dict<MultiIconSpec, ColorRgba>();
+            ColorRgba Lookup(MultiIconSpec spec)
+            {
+                if (cache.TryGetValue(spec, out var color)) return color;
+                cache.Add(spec, spec.Color);
+                return spec.Color;
+            }
+            if (pendingFirst) Lookup(replacement);
+            Check(Lookup(normal).Equals(normal.Color), "ordinary belt plug inherited amber from Quick replace");
+            Check(Lookup(replacement).Equals(normal.Color), "pending icon must request the unmodified vanilla material");
+            Check(!pending.HighlightColor!.Value.Equals(IoPortsRenderer.HIGHLIGHT_OK), "pending highlight must remain distinct");
+        }
+        Console.WriteLine("PASS: ordinary belt plugs stay green in both icon cache orders.");
     }
 }
