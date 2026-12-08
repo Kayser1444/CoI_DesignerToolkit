@@ -1,3 +1,16 @@
+v0.14.0 | 2026-12-08
+
+* Added **Quick replace** for placing connectors, balancers, sorters and lifts over belts or other supported buildings while preserving outside connections
+* Green plugs connect immediately, amber plugs connect after replacement and red plugs show incompatible connections
+* Hold **Shift** to skip blocked groups and use **Ctrl+Z** to undo the successful parts of a paste together
+* Queued replacements survive reloading a save and cancel independently if a new obstacle appears
+* **Instant build** applies blueprint rotations and flips even when the existing building works the same way
+* Turn off **Normalize symmetric entities** to preserve exact rotations and flips when capturing blueprints
+* Fixed: **Cut buildings** now cuts the highlighted section of a belt that extends beyond the selection
+* Fixed: Cut selections support repeated Shift placement, drag copies and pasting again with **Ctrl+V**
+* Removed the **Retarget blocked move** button
+* **Match transport tier** now checks the belt on the opposite side when starting a belt from a lift
+
 v0.13.2 | 2026-12-05
 
 * Improved **Infinite zoom** to follow the cursor over terrain and buildings, with a one-meter minimum distance

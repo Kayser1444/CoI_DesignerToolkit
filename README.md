@@ -17,6 +17,7 @@ Download the latest release from the Captain of Industry Hub: https://coigame.co
 - [Symmetric entity normalization](#symmetric-entity-normalization)
 - [Instant build mode](#instant-build-mode)
 - [Cut buildings](#cut-buildings)
+- [Quick replace](#quick-replace)
 - [Infinite zoom](#infinite-zoom)
 - [Match transport tier](#match-transport-tier)
 - [Pre-color pipes](#pre-color-pipes)
@@ -128,7 +129,7 @@ Mitigation/Fix for: https://discord.com/channels/803508556325584926/140580090564
 
 ![Symmetric normalization result](docs/assets/symmetric-normalization-result.png)
 
-BDT normalizes rotationally-symmetric entities in captured blueprints, such as balancers/zippers and mini-zippers/connectors.
+**Normalize symmetric entities** is on by default. Turn it off before capturing a blueprint if rotation or reflection matters to your design, for example when a balancer must feed a particular port first. Changing this setting leaves existing blueprints, direct placement and Quick replace unchanged.
 
 Captain of Industry can treat a functionally identical balancer at rotation 0 and rotation 2 as different, which can block paste-over updates. BDT fixes that at blueprint capture time by resetting symmetric entity rotation and reflection to a canonical orientation.
 
@@ -154,6 +155,16 @@ See [Instant Build Mode](docs/player/instant-build-mode.md) for player-facing de
 Enable **Cut buildings** under **Build Behaviors** to cut completed buildings and player-laid pavement. Press `X` over a building or `Ctrl+X` to select an area. Paste the selection to place it elsewhere, or press `Esc` to drop it. The tool uses normal demolition and construction and is available after Cut research, or immediately in Sandbox.
 
 See [Cut buildings](docs/player/move-buildings.md) for selection, unique buildings, and undo behavior.
+
+### Quick replace
+
+Place a connector, balancer, sorter or lift over a belt or another supported building. You can replace a single belt end, a disconnected building or a construction ghost. Each group must preserve every existing external connection. Connections inside a group may change.
+
+Green plugs show available connections. Amber plugs show connections that require replacement first. Red plugs mark incompatible ports. A red building preview blocks that group and marks any outside connections it would strand. Hold `Shift` to skip invalid groups. One `Ctrl+Z` undoes the successful parts of a paste together.
+
+Direct placement respects the requested orientation. A blueprint can update an equivalent building in place, keeping priorities on the correct physical ports. **Instant build mode** also applies cosmetic rotations and reflections across the blueprint. Identical orientations never require demolition. With settings copying suppressed, same-type replacements retain their settings by physical port and new or different buildings use game defaults.
+
+BDT orders normal demolition and queues construction until the footprint clears. The queue survives saving and reloading with BDT enabled. **Instant build mode** completes both steps immediately in Sandbox. If a new obstacle appears, BDT cancels the affected group and stops its remaining demolitions. Use undo to restore anything already removed. **Quick replace** is on by default under **Build Behaviors**.
 
 ### Infinite zoom
 

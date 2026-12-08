@@ -107,6 +107,20 @@ public static partial class Program
             Transport restored = AddOriginal(onlyBuilding, ConstructionState.Constructed);
             object noRemainder = QueuedOrder(1, onlyBuilding);
             Check(!Resolve(noRemainder, restored.Id) && !queue.Contains(noRemainder), "canceling the whole contents ends the move without a placement");
+
+            var belt = Config(92, ordinary);
+            Transport resumed = AddOriginal(belt, ConstructionState.Constructed);
+            object replacement = QueuedOrder(0, belt);
+            Set(replacement, "QuickReplace", true);
+            observe.Invoke(orders, new object[] { resumed, ConstructionState.Constructed });
+            object independent = QueuedOrder(0, Config(93, ordinary));
+            Set(independent, "QuickReplace", true);
+            Check(canceled.Contains(resumed.Id), "belt demolition cancellation was observed");
+            ordersType.GetMethod("ReviewCanceledDemolitions", hidden)!.Invoke(orders, new object[] { false });
+            Check(!queue.Contains(replacement) && queue.Contains(independent) && Payload(replacement, "Target").IsEmpty
+                && Payload(replacement, "Source").Length == 1 && Payload(independent, "Target").Length == 1,
+                "cancel only the affected replacement and retain its undo payload");
+            Console.WriteLine("PASS: canceled belt demolition removes the pending replacement.");
         }
         finally
         {

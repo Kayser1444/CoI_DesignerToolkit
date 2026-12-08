@@ -45,7 +45,11 @@ internal static class UndoPatches
         private static void Prefix(IInputCommand cmd, out ActionType __state)
         {
             __state = ActionType.Ignore;
+            UndoManager.CurrentPaste = CompletedBuildingCut.PasteId(cmd);
             if (UndoManager.TakeRestoration(cmd))
+                return;
+            // The replacement order owns undo. The surviving split belt pieces are not new builds.
+            if (cmd is BatchCreateStaticEntitiesCmd batch && CompletedBuildingCut.IsReplacement(batch))
                 return;
             if (cmd is BatchCreateStaticEntitiesCmd || cmd is PasteSurfaceDesignationsCmd || cmd is BatchAddSurfaceDecalCmd || cmd is ReplaceEntityCmd)
             {
@@ -56,6 +60,12 @@ internal static class UndoPatches
 
         [HarmonyFinalizer]
         private static void Finish(IInputCommand cmd, ActionType __state)
+        {
+            try { FinishRecord(cmd, __state); }
+            finally { UndoManager.CurrentPaste = Guid.Empty; }
+        }
+
+        private static void FinishRecord(IInputCommand cmd, ActionType __state)
         {
             if (__state != ActionType.Record)
                 return;

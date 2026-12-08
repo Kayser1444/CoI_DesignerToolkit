@@ -96,16 +96,24 @@
     "Temporarily matches the tier of belts and pipes you connect to. Turn this off to place a different tier on purpose."
   ],
   [
+    "DesignerToolkit.QuickReplace",
+    "Quick replace"
+  ],
+  [
+    "DesignerToolkit.QuickReplaceDescription",
+    "Replace transports with connectors, balancers, sorters or lifts. Green plugs connect now. Amber plugs connect after replacement. Red plugs cannot connect."
+  ],
+  [
+    "DesignerToolkit.NormalizeSymmetric",
+    "Normalize symmetric entities"
+  ],
+  [
+    "DesignerToolkit.NormalizeSymmetricDescription",
+    "Use standard orientations when capturing blueprints. Turn off to preserve exact rotation and reflection, which can affect which output gets the first item."
+  ],
+  [
     "DesignerToolkit.SettingsMoveBuildings",
     "Cut buildings"
-  ],
-  [
-    "DesignerToolkit.SettingsRetargetBuildingMove",
-    "Retarget blocked move"
-  ],
-  [
-    "DesignerToolkit.SettingsRetargetBuildingMoveDescription",
-    "Pick a new destination for the latest blocked move. Blocked moves automatically retry their current destination."
   ],
   [
     "DesignerToolkit.SettingsMoveBuildingsDescription",
@@ -688,16 +696,12 @@
     "Undo: Placement reverted successfully."
   ],
   [
-    "DesignerToolkit.MoveNoBlocked",
-    "There is no blocked move to retarget."
-  ],
-  [
     "DesignerToolkit.MoveDestinationBlocked",
     "The move destination is blocked."
   ],
   [
     "DesignerToolkit.MovePasteOnce",
-    "A cut can be pasted once."
+    "A unique building can only be placed once."
   ],
   [
     "DesignerToolkit.MoveAlreadyInProgress",

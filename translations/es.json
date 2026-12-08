@@ -96,16 +96,24 @@
     "Adapta temporalmente el nivel al de las cintas y tuberías que conectes. Desactiva esta opción para elegir otro nivel."
   ],
   [
+    "DesignerToolkit.QuickReplace",
+    "Reemplazo rápido"
+  ],
+  [
+    "DesignerToolkit.QuickReplaceDescription",
+    "Sustituye tramos de transporte por conectores, distribuidores, clasificadores o elevadores. Los enchufes verdes se conectan de inmediato y los ámbar tras el reemplazo. Los rojos no se pueden conectar."
+  ],
+  [
+    "DesignerToolkit.NormalizeSymmetric",
+    "Normalizar objetos simétricos"
+  ],
+  [
+    "DesignerToolkit.NormalizeSymmetricDescription",
+    "Usa la orientación estándar al crear planos. Desactiva esta opción para conservar la rotación y la reflexión exactas. Pueden afectar a qué salida recibe el primer producto."
+  ],
+  [
     "DesignerToolkit.SettingsMoveBuildings",
     "Cortar edificios"
-  ],
-  [
-    "DesignerToolkit.SettingsRetargetBuildingMove",
-    "Cambiar el destino de un traslado bloqueado"
-  ],
-  [
-    "DesignerToolkit.SettingsRetargetBuildingMoveDescription",
-    "Elige otro destino para el último traslado bloqueado. Los traslados bloqueados se vuelven a intentar automáticamente en el destino elegido."
   ],
   [
     "DesignerToolkit.SettingsMoveBuildingsDescription",
@@ -688,16 +696,12 @@
     "Deshacer: colocación revertida correctamente."
   ],
   [
-    "DesignerToolkit.MoveNoBlocked",
-    "No hay ningún traslado bloqueado al que asignar otro destino."
-  ],
-  [
     "DesignerToolkit.MoveDestinationBlocked",
     "El destino del traslado está bloqueado."
   ],
   [
     "DesignerToolkit.MovePasteOnce",
-    "Una selección cortada solo se puede pegar una vez."
+    "Un edificio único solo se puede colocar una vez."
   ],
   [
     "DesignerToolkit.MoveAlreadyInProgress",

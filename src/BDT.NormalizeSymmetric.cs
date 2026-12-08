@@ -111,6 +111,8 @@ internal static class NormalizeSymmetric
     // EntityConfigData is a mutable class; mutating instances in-place is safe.
     private static void TryCreateBlueprintPrefix(ImmutableArray<EntityConfigData> items)
     {
+        if (!DesignerToolkitSettings.NormalizeSymmetricEnabled)
+            return;
         foreach (var config in items)
         {
             TryNormalize(config);

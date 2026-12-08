@@ -19,6 +19,7 @@ Some BDT features are useful in normal play. Features considered cheats require 
 - [🧩 Symmetric entity normalization](#symmetric-entity-normalization)
 - [⚡ Instant build mode](#instant-build-mode)
 - [✂️ Cut buildings](#cut-buildings)
+- [🔄 Quick replace](#quick-replace)
 - [🔍 Infinite zoom](#infinite-zoom)
 - [🔗 Match transport tier](#match-transport-tier)
 - [🎨 Pre-color pipes](#pre-color-pipes)
@@ -138,7 +139,7 @@ The output is ready to paste directly into a Hub post or wiki page.
 
 Mitigation/Fix for: https://discord.com/channels/803508556325584926/1405800905646805093/1405800905646805093
 
-BDT normalizes rotationally-symmetric entities in captured blueprints, such as balancers/zippers and mini-zippers/connectors.
+**Normalize symmetric entities** is on by default. Turn it off before capturing a blueprint to keep exact rotations and flips. This matters when a design depends on which output receives the first item.
 
 Captain of Industry can treat a functionally identical connector at e.g. rotation 0° and rotation 90° as different, which can block paste-over updates. BDT fixes that at blueprint capture time by resetting symmetric entities' rotation and flip-state to a canonical orientation.
 
@@ -149,7 +150,7 @@ The normalization pass focuses on the known paste-over problem cases:
 - preserves balancer priority settings
 - skips entities that do not match the supported symmetric layouts
 
-The result is still normal blueprint data with all (normalized) entities at rotation 0° and non-flipped. This does not patch blueprint placement and does *not* require blueprint users to install BDT.
+The setting only affects blueprint capture. The resulting blueprints work without BDT.
 
 This is a passive feature that allows you to freely place connectors, balancers, and lifts in multi-tier blueprints without worrying about their orientation.
 
@@ -169,7 +170,19 @@ Enable **Cut buildings** under **Build Behaviors** in Mod Settings. Press `X` ov
 
 Cut starts demolition for ordinary buildings. Unique buildings stay in place until you confirm a destination, and their replacements wait until the originals are gone. Canceling demolition for a batch’s only unique building leaves it in place and lets the rest of the move continue. If the batch started with several unique buildings, canceling one of their demolitions stops the move and the batch’s remaining demolition.
 
-Press `Esc` to drop the held selection. Demolition already ordered continues. Press `Ctrl+Z` to undo a cut or move using normal construction and demolition. Use **Retarget blocked move** in Mod Settings to choose another destination for a blocked move.
+You can cut part of a belt or pipe. Check the highlight to see which section will be removed. Hold `Shift` to place multiple copies or drag out a row. Press `Ctrl+V` to recall the selection. Only the first placement moves the originals.
+
+Press `Esc` to drop the selection. Demolition already ordered continues. Press `Ctrl+Z` to undo a cut or move. Blocked moves retry automatically.
+
+### 🔄 Quick replace
+
+Place a connector, balancer, sorter or lift over an existing belt, building of one of these types, or construction ghost. A single belt end works too. Each replacement group must keep all connections to the outside. Internal connections may change.
+
+Green plugs connect immediately. Amber plugs connect after replacement. Red plugs show incompatible ports. A red building preview marks an invalid group and highlights any outside ports that would lose their connection. Hold `Shift` to skip invalid groups. One `Ctrl+Z` undoes the successful parts of a paste together.
+
+BDT queues construction after normal demolition. The queue survives reloading with BDT enabled. A new obstacle cancels the affected group and stops its pending demolitions. Undo can restore parts already removed.
+
+Direct placement respects rotation and reflection. A blueprint can reconfigure an equivalent building in place. In Sandbox, **Instant build** also applies cosmetic rotations and flips. Copied settings take precedence. When you exclude settings, same-type replacements keep priorities on the same physical ports and other buildings use the game defaults.
 
 ### 🔍 Infinite zoom
 
@@ -179,7 +192,7 @@ The scroll wheel zooms past the game's normal limits in both directions. **Infin
 
 When you connect a new belt or pipe to an existing transport, the route borrows that transport's tier. If the two ends differ, the new route uses the higher tier. When a completed transport meets a ghost, the completed tier takes priority and matching adjusts eligible ghosts at the connection. Completed transports keep their current tiers.
 
-The tool returns to your selected tier after placement or cancellation. **Match transport tier** starts enabled. Turn it off in BDT settings to choose the tier of an extension yourself.
+When starting a belt from a lift, BDT checks the belt on the opposite side. The tool returns to your selected tier after placement or cancellation. **Match transport tier** starts enabled. Turn it off in BDT settings to choose the tier of an extension yourself.
 
 ### 🎨 Pre-color pipes
 

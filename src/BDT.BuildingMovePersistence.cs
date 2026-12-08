@@ -41,6 +41,9 @@ internal sealed partial class BuildingMoveOrders
         [DataMember] public int[] PlacedBuildings = Array.Empty<int>();
         [DataMember] public int[][] FinishedPavement = Array.Empty<int[]>();
         [DataMember] public bool Confirmed;
+        [DataMember] public bool QuickReplace;
+        [DataMember] public Guid PasteId;
+        [DataMember] public bool SkipConfiguration;
         [DataMember] public bool Undoing;
         [DataMember] public int? InitialUniqueSourceCount;
     }
@@ -61,6 +64,9 @@ internal sealed partial class BuildingMoveOrders
                     PlacedBuildings = order.PlacedBuildings.Select(id => id.Value).ToArray(),
                     FinishedPavement = order.FinishedPavement.Select(tile => new[] { tile.X, tile.Y }).ToArray(),
                     Confirmed = order.Confirmed,
+                    QuickReplace = order.QuickReplace,
+                    PasteId = order.PasteId,
+                    SkipConfiguration = !order.ApplyConfiguration,
                     Undoing = order.Undoing,
                     InitialUniqueSourceCount = order.InitialUniqueSourceCount,
                 }).ToArray(),
@@ -104,6 +110,9 @@ internal sealed partial class BuildingMoveOrders
                     Accepted = true,
                     PreviewDropped = true,
                     Confirmed = entry.Confirmed,
+                    QuickReplace = entry.QuickReplace,
+                    PasteId = entry.PasteId,
+                    ApplyConfiguration = !entry.SkipConfiguration,
                     Undoing = entry.Undoing,
                     InitialUniqueSourceCount = entry.InitialUniqueSourceCount,
                 };

@@ -13,6 +13,7 @@ using Mafi.Collections.ImmutableCollections;
 using Mafi.Core;
 using Mafi.Core.Entities;
 using Mafi.Core.Entities.Static;
+using Mafi.Core.Factory.Lifts;
 using Mafi.Core.Factory.Transports;
 using Mafi.Core.Input;
 using Mafi.Core.Ports.Io;
@@ -83,7 +84,7 @@ internal static class TransportTierMatching
         harmony.Patch(AccessTools.DeclaredMethod(controller, "handleSelectingContinuationPivot"),
             transpiler: Patch(nameof(MatchContinuation)));
         harmony.Patch(AccessTools.DeclaredMethod(controller, "handleNoProtoSelected"),
-            transpiler: Patch(nameof(KeepRememberedTier)));
+            transpiler: Patch(nameof(MatchUnselectedStart)));
         harmony.Patch(
             AccessTools.DeclaredMethod(typeof(PathFindingTransportPreview), nameof(PathFindingTransportPreview.ShowContinuationPreview)),
             prefix: Patch(nameof(UpdatePreviewTierLabel)));
@@ -104,10 +105,14 @@ internal static class TransportTierMatching
             AccessTools.DeclaredMethod(typeof(PreviewRequest), nameof(PreviewRequest.CreateStartRequest)),
             Own(nameof(CreateMatchedStartRequest)));
 
-    private static IEnumerable<CodeInstruction> KeepRememberedTier(IEnumerable<CodeInstruction> instructions) =>
-        instructions.MethodReplacer(
-            AccessTools.DeclaredMethod(typeof(TransportBuildController), "setTransportProto"),
-            Own(nameof(SelectRememberedTier)));
+    private static IEnumerable<CodeInstruction> MatchUnselectedStart(IEnumerable<CodeInstruction> instructions) =>
+        instructions
+            .MethodReplacer(
+                AccessTools.DeclaredMethod(typeof(PreviewRequest), nameof(PreviewRequest.CreateStartRequest)),
+                Own(nameof(CreateLiftMatchedStartRequest)))
+            .MethodReplacer(
+                AccessTools.DeclaredMethod(typeof(TransportBuildController), "setTransportProto"),
+                Own(nameof(SelectRememberedTier)));
 
     private static IEnumerable<CodeInstruction> MatchContinuation(IEnumerable<CodeInstruction> instructions)
     {
@@ -149,8 +154,19 @@ internal static class TransportTierMatching
         Direction903d? direction,
         bool disableSnapping)
     {
-        Transport? start = FindEndpoint(selected, position, direction, disableSnapping);
-        TransportProto proto = PickTier(selected, start, null);
+        TransportProto proto = FindLiftStartTier(selected, position, direction, disableSnapping)
+            ?? PickTier(selected, FindEndpoint(selected, position, direction, disableSnapping), null);
+        return PreviewRequest.CreateStartRequest(proto, position, options, direction, disableSnapping);
+    }
+
+    private static PreviewRequest CreateLiftMatchedStartRequest(
+        TransportProto selected,
+        Tile3i position,
+        TransportPathFinderOptions options,
+        Direction903d? direction,
+        bool disableSnapping)
+    {
+        TransportProto proto = FindLiftStartTier(selected, position, direction, disableSnapping) ?? selected;
         return PreviewRequest.CreateStartRequest(proto, position, options, direction, disableSnapping);
     }
 
@@ -166,9 +182,10 @@ internal static class TransportTierMatching
         bool disableSnapping,
         Direction903d? endDirection)
     {
-        Transport? start = FindEndpoint(selected, pivots.First, startDirection, disableSnapping);
-        Transport? end = FindEndpoint(selected, position, endDirection, disableSnapping);
-        TransportProto proto = PickTier(selected, start, end);
+        TransportProto? liftTier = FindLiftStartTier(selected, pivots.First, startDirection, disableSnapping);
+        Transport? start = liftTier == null ? FindEndpoint(selected, pivots.First, startDirection, disableSnapping) : null;
+        Transport? end = liftTier == null ? FindEndpoint(selected, position, endDirection, disableSnapping) : null;
+        TransportProto proto = liftTier ?? PickTier(selected, start, end);
         s_previewEndpoints = start != null && end != null ? (start, end) : null;
 
         if (existingTrajectory.ValueOrNull is { } trajectory && trajectory.TransportProto != proto
@@ -191,6 +208,26 @@ internal static class TransportTierMatching
             ___m_tierLabel = GetTierLabel(__instance, request.Proto);
             ___m_pricePopup.Label(request.Proto.Strings.Name);
         }
+    }
+
+    private static TransportProto? FindLiftStartTier(
+        TransportProto selected, Tile3i position, Direction903d? direction, bool disableSnapping)
+    {
+        if (!DesignerToolkitSettings.MatchTransportTierEnabled || disableSnapping || !direction.HasValue
+            || s_ports == null
+            || !s_ports.TryGetPortAt(position + direction.Value.ToTileDirection(), -direction.Value, selected.PortsShape, out var port)
+            || port.IsConnected || port.OwnerEntity is not Lift lift)
+            return null;
+
+        foreach (IoPort otherPort in lift.Ports)
+        {
+            if (otherPort != port && otherPort.ConnectedPort.ValueOrNull?.OwnerEntity is Transport belt
+                && !belt.IsDestroyed && InSameFamily(selected, belt.Prototype)
+                && belt.Prototype.IsBuildable && !belt.Prototype.IsLockedOrUnavailable)
+                return belt.Prototype;
+        }
+
+        return null;
     }
 
     private static Transport? FindEndpoint(TransportProto selected, Tile3i position, Direction903d? direction, bool disableSnapping)

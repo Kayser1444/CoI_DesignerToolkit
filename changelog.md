@@ -2,7 +2,13 @@
 
 This private changelog tracks in-progress and alpha changes for maintainers and testers. Public release notes still live in `changelog.txt` and are updated only when packaging or releasing.
 
-## v0.13.3 [unreleased]
+## v0.14.0 [unreleased]
+
+- Add Quick replace for connectors, sorters, balancers and lifts over belts, existing buildings and construction ghosts. Check each group’s external connections and preview available, pending and incompatible ports.
+- Queue replacements in the removable save cache, cancel obstructed groups independently, and group successful paste actions for undo. Sandbox Instant build applies exact rotations and reflections.
+- Preserve same-type settings by physical port, respect copied settings and the copy modifier, and let players turn off symmetric normalization at blueprint capture.
+- Support partial belt cuts, Shift placement, drag copies and the vanilla clipboard for cut selections. Remove the blocked move retarget button.
+- Match the tier of the belt connected to the opposite side when starting a belt from a lift.
 
 ## v0.13.2 [released]
 

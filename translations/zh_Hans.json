@@ -96,16 +96,24 @@
     "临时匹配所连接的传送带或管道的等级。关闭此选项即可选择其他等级。"
   ],
   [
+    "DesignerToolkit.QuickReplace",
+    "快速替换"
+  ],
+  [
+    "DesignerToolkit.QuickReplaceDescription",
+    "用连接器、平衡器、分拣器或升降机替换运输线路。绿色插头表示可立即连接，琥珀色表示替换后可连接，红色表示无法连接。"
+  ],
+  [
+    "DesignerToolkit.NormalizeSymmetric",
+    "统一对称实体的朝向"
+  ],
+  [
+    "DesignerToolkit.NormalizeSymmetricDescription",
+    "创建蓝图时使用标准朝向。关闭此选项可保留原有的旋转和镜像状态，这可能会影响哪个出口先收到物品。"
+  ],
+  [
     "DesignerToolkit.SettingsMoveBuildings",
     "剪切建筑"
-  ],
-  [
-    "DesignerToolkit.SettingsRetargetBuildingMove",
-    "为受阻的搬迁改选位置"
-  ],
-  [
-    "DesignerToolkit.SettingsRetargetBuildingMoveDescription",
-    "为最近一次受阻的搬迁选择新位置。受阻的搬迁会在所选位置自动重试。"
   ],
   [
     "DesignerToolkit.SettingsMoveBuildingsDescription",
@@ -688,16 +696,12 @@
     "撤消：放置已成功恢复。"
   ],
   [
-    "DesignerToolkit.MoveNoBlocked",
-    "没有可改选位置的受阻搬迁。"
-  ],
-  [
     "DesignerToolkit.MoveDestinationBlocked",
     "搬迁目的地受阻。"
   ],
   [
     "DesignerToolkit.MovePasteOnce",
-    "剪切的选区只能粘贴一次。"
+    "独特建筑只能放置一次。"
   ],
   [
     "DesignerToolkit.MoveAlreadyInProgress",

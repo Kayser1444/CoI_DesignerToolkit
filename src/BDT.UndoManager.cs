@@ -33,6 +33,7 @@ namespace CoIDesignerToolkit;
 
 internal sealed class UndoRecord
 {
+    public Guid PasteId;
     public readonly List<EntityId> PlacedEntityIds = new List<EntityId>();
     public readonly List<EntityConfigData> OverwrittenConfigs = new List<EntityConfigData>();
     public readonly List<IStaticEntity> OverwrittenDeconstructedEntities = new List<IStaticEntity>();
@@ -187,17 +188,26 @@ internal sealed class UndoManager : IDisposable
     {
         lock (m_lock)
         {
+            if (record.PasteId == Guid.Empty) record.PasteId = CurrentPaste;
+            bool newStep = record.PasteId == Guid.Empty || m_undoStack.Count == 0
+                || m_undoStack[m_undoStack.Count - 1].PasteId != record.PasteId;
             m_undoStack.Add(record);
-            if (m_undoStack.Count > MAX_UNDO_DEPTH)
+            if (newStep && m_undoStack.Count > MAX_UNDO_DEPTH
+                && m_undoStack.Count(r => r.PasteId == Guid.Empty)
+                    + m_undoStack.Where(r => r.PasteId != Guid.Empty).Select(r => r.PasteId).Distinct().Count() > MAX_UNDO_DEPTH)
             {
-                m_undoStack.RemoveAt(0);
+                var oldest = m_undoStack[0].PasteId;
+                if (oldest == Guid.Empty) m_undoStack.RemoveAt(0);
+                else m_undoStack.RemoveAll(r => r.PasteId == oldest);
             }
-            s_log.Info($"Pushed Undo record. Stack size: {m_undoStack.Count}");
+            if (newStep) s_log.Info($"Pushed Undo record. Stack size: {m_undoStack.Count}");
         }
     }
 
-    public static void RecordBuildingMove(object token, Action undo) =>
-        PushRecord(new UndoRecord { BuildingMoveToken = token, UndoBuildingMove = undo });
+    [ThreadStatic] internal static Guid CurrentPaste;
+
+    public static void RecordBuildingMove(object token, Action undo, Guid pasteId = default) =>
+        PushRecord(new UndoRecord { BuildingMoveToken = token, UndoBuildingMove = undo, PasteId = pasteId });
 
     public static EntityConfigData CaptureCleanupConfig(IStaticEntity entity)
     {
@@ -342,22 +352,32 @@ internal sealed class UndoManager : IDisposable
 
     private void PerformUndoSim()
     {
-        UndoRecord? record = null;
+        var records = new List<UndoRecord>();
         lock (m_lock)
         {
             if (m_undoStack.Count > 0)
             {
-                int index = m_undoStack.Count - 1;
-                record = m_undoStack[index];
-                m_undoStack.RemoveAt(index);
+                var paste = m_undoStack[m_undoStack.Count - 1].PasteId;
+                for (int i = m_undoStack.Count - 1; i >= 0; i--)
+                {
+                    if (m_undoStack[i].PasteId != paste) continue;
+                    records.Add(m_undoStack[i]);
+                    m_undoStack.RemoveAt(i);
+                    if (paste == Guid.Empty) break;
+                }
             }
         }
-        if (record == null)
+        if (records.Count == 0)
         {
             m_uiRoot.ToastNotifProvider.ShowFailure(BdtLocalization.UndoNoActionMessage.AsFormatted);
             return;
         }
 
+        foreach (var item in records) UndoOne(item);
+    }
+
+    private void UndoOne(UndoRecord record)
+    {
         if (record.UndoBuildingMove is { } undoMove)
         {
             undoMove();

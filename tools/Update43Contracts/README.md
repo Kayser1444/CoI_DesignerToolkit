@@ -17,6 +17,13 @@ Checks transport cleanup with native lifts, balancers, connectors, and sorters
 at zero, one, and multiple port connections, and verifies the existing belt
 selection rules and area boundaries.
 
+Checks that completed belt sections survive cut filtering and that canceling
+demolition cancels a queued replacement. Quick replace fixtures use native
+transport trajectories to check both single-tile ends, middle cuts, gaps in
+the footprint, mismatched shapes, reversed flow and port facing. They also cover
+fully disconnected belts, independent cancellation and physical balancer port
+priorities across all eight rotations and reflections.
+
 Checks selected-member removal, retained unit order, removal scope limits,
 plain products, transient-buffer transfer quantities and regular/quick removal
 for zippers, lifts, mini-zippers and sorters. The quick-removal fixtures verify

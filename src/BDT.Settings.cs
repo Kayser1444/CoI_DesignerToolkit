@@ -73,6 +73,8 @@ internal static class DesignerToolkitSettings
 
     private const string MARKDOWN_TABLE_LANGUAGE_KEY = "markdown_table_language";
     private const string MARKDOWN_NUMBER_FORMAT_KEY = "markdown_number_format";
+    private const string NORMALIZE_SYMMETRIC_KEY = "normalize_symmetric";
+    private const string QUICK_REPLACE_KEY = "quick_replace";
     private const string MOVE_BUILDINGS_KEY = "move_buildings";
     private const string INSTANT_BUILD_MODE_KEY = "instant_build_mode";
     private const string INFINITE_ZOOM_KEY = "infinite_zoom";
@@ -136,6 +138,8 @@ internal static class DesignerToolkitSettings
     public static MarkdownNumberFormat MarkdownNumberFormat { get; private set; } =
         MarkdownNumberFormat.Auto;
     public static bool InstantBuildModeEnabled { get; private set; }
+    public static bool NormalizeSymmetricEnabled { get; private set; } = true;
+    public static bool QuickReplaceEnabled { get; private set; }
     public static bool MoveBuildingsEnabled { get; private set; }
     public static bool InfiniteZoomEnabled { get; private set; } = true;
     public static bool MatchTransportTierEnabled { get; private set; } = true;
@@ -436,6 +440,8 @@ internal static class DesignerToolkitSettings
 
         MarkdownTableLanguage initialLanguage = FromInt(s_config.GetInt(MARKDOWN_TABLE_LANGUAGE_KEY, 0));
         MarkdownNumberFormat initialNumberFormat = NumberFormatFromInt(s_config.GetInt(MARKDOWN_NUMBER_FORMAT_KEY, 0));
+        NormalizeSymmetricEnabled = s_config.GetBool(NORMALIZE_SYMMETRIC_KEY, true);
+        QuickReplaceEnabled = s_config.GetBool(QUICK_REPLACE_KEY, true);
         MoveBuildingsEnabled = s_config.GetBool(MOVE_BUILDINGS_KEY, false);
         bool initialInstantBuildMode = s_config.GetBool(INSTANT_BUILD_MODE_KEY, false);
         InfiniteZoomEnabled = s_config.GetBool(INFINITE_ZOOM_KEY, true);
@@ -585,14 +591,26 @@ internal static class DesignerToolkitSettings
         }
 
         root.Add(instantBuildToggle);
+        Toggle normalizeToggle = new Toggle(standalone: true)
+            .Label(BdtLocalization.NormalizeSymmetric.AsFormatted)
+            .Tooltip(BdtLocalization.NormalizeSymmetricDescription.AsFormatted)
+            .Value(NormalizeSymmetricEnabled)
+            .OnValueChanged(enabled => NormalizeSymmetricEnabled = enabled);
+        root.Add(normalizeToggle);
+
+        Toggle quickReplaceToggle = new Toggle(standalone: true)
+            .Label(BdtLocalization.QuickReplace.AsFormatted)
+            .Tooltip(BdtLocalization.QuickReplaceDescription.AsFormatted)
+            .Value(QuickReplaceEnabled)
+            .OnValueChanged(enabled => QuickReplaceEnabled = enabled);
+        root.Add(quickReplaceToggle);
+
         Toggle moveBuildingsToggle = new Toggle(standalone: true)
             .Label(BdtLocalization.SettingsMoveBuildings.AsFormatted)
             .Tooltip(BdtLocalization.SettingsMoveBuildingsDescription.AsFormatted)
             .Value(MoveBuildingsEnabled)
             .OnValueChanged(SetMoveBuildings);
         root.Add(moveBuildingsToggle);
-        root.Add(new ButtonText(Button.General, BdtLocalization.SettingsRetargetBuildingMove.AsFormatted, CompletedBuildingCut.RetargetBlockedMove)
-            .Tooltip(BdtLocalization.SettingsRetargetBuildingMoveDescription.AsFormatted));
 
         Toggle matchTransportTierToggle = new Toggle(standalone: true)
             .Label(BdtLocalization.SettingsMatchTransportTier.AsFormatted)
@@ -951,6 +969,8 @@ internal static class DesignerToolkitSettings
             languageDropdown.SetValue(MarkdownTableLanguage);
             numberFormatDropdown.SetValue(MarkdownNumberFormat);
             instantBuildToggle.Value(InstantBuildModeEnabled);
+            normalizeToggle.Value(NormalizeSymmetricEnabled);
+            quickReplaceToggle.Value(QuickReplaceEnabled);
             moveBuildingsToggle.Value(MoveBuildingsEnabled);
             infiniteZoomToggle.Value(InfiniteZoomEnabled);
             matchTransportTierToggle.Value(MatchTransportTierEnabled);
@@ -1099,6 +1119,8 @@ internal static class DesignerToolkitSettings
             MarkdownTableLanguage = MarkdownTableLanguage.English;
             MarkdownNumberFormat = MarkdownNumberFormat.Auto;
             SetInstantBuildMode(false);
+            NormalizeSymmetricEnabled = true;
+            QuickReplaceEnabled = true;
             SetMoveBuildings(false);
             InfiniteZoomEnabled = true;
             MatchTransportTierEnabled = true;
@@ -1159,6 +1181,8 @@ internal static class DesignerToolkitSettings
         [MARKDOWN_TABLE_LANGUAGE_KEY] = (int)MarkdownTableLanguage,
         [MARKDOWN_NUMBER_FORMAT_KEY] = (int)MarkdownNumberFormat,
         [INSTANT_BUILD_MODE_KEY] = InstantBuildModeEnabled,
+        [NORMALIZE_SYMMETRIC_KEY] = NormalizeSymmetricEnabled,
+        [QUICK_REPLACE_KEY] = QuickReplaceEnabled,
         [MOVE_BUILDINGS_KEY] = MoveBuildingsEnabled,
         [INFINITE_ZOOM_KEY] = InfiniteZoomEnabled,
         [MATCH_TRANSPORT_TIER_KEY] = MatchTransportTierEnabled,
@@ -1478,6 +1502,10 @@ internal static class DesignerToolkitSettings
                 MarkdownNumberFormat = NumberFormatFromInt(numberFormat);
             if (TryGetBool(root, "instantBuildMode", out bool instantBuildMode))
                 InstantBuildModeEnabled = instantBuildMode;
+            if (TryGetBool(root, "normalizeSymmetric", out bool normalize))
+                NormalizeSymmetricEnabled = normalize;
+            if (TryGetBool(root, "quickReplace", out bool quickReplace))
+                QuickReplaceEnabled = quickReplace;
             if (TryGetBool(root, "moveBuildings", out bool moveBuildings))
                 MoveBuildingsEnabled = moveBuildings;
             else if (InstantBuildModeEnabled && IsSandbox)
@@ -1564,6 +1592,8 @@ internal static class DesignerToolkitSettings
         writer.Field("markdownTableLanguage", (int)MarkdownTableLanguage);
         writer.Field("markdownNumberFormat", (int)MarkdownNumberFormat);
         writer.Field("instantBuildMode", InstantBuildModeEnabled);
+        writer.Field("normalizeSymmetric", NormalizeSymmetricEnabled);
+        writer.Field("quickReplace", QuickReplaceEnabled);
         writer.Field("moveBuildings", MoveBuildingsEnabled);
         writer.Field("infiniteZoom", InfiniteZoomEnabled);
         writer.Field("matchTransportTier", MatchTransportTierEnabled);

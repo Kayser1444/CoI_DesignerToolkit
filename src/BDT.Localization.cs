@@ -62,12 +62,17 @@ internal static class BdtLocalization
         Loc.Str("DesignerToolkit.SettingsMatchTransportTier", "Match transport tier", "Settings row label for matching belt and pipe tiers while drawing a route.");
     public static readonly LocStr SettingsMatchTransportTierDescription =
         Loc.Str("DesignerToolkit.SettingsMatchTransportTierDescription", "Temporarily matches the tier of belts and pipes you connect to. Turn this off to place a different tier on purpose.", "Settings row description for transport tier matching.");
+    public static readonly LocStr QuickReplace =
+        Loc.Str("DesignerToolkit.QuickReplace", "Quick replace", "Toggle for inserting sorters and balancers into belts.");
+    public static readonly LocStr QuickReplaceDescription =
+        Loc.Str("DesignerToolkit.QuickReplaceDescription", "Replace transports with connectors, balancers, sorters or lifts. Green plugs connect now. Amber plugs connect after replacement. Red plugs cannot connect.", "Quick replace setting tooltip.");
+    public static readonly LocStr NormalizeSymmetric =
+        Loc.Str("DesignerToolkit.NormalizeSymmetric", "Normalize symmetric entities", "Blueprint capture setting");
+    public static readonly LocStr NormalizeSymmetricDescription =
+        Loc.Str("DesignerToolkit.NormalizeSymmetricDescription", "Use standard orientations when capturing blueprints. Turn off to preserve exact rotation and reflection, which can affect which output gets the first item.", "Blueprint capture tooltip");
+
     public static readonly LocStr SettingsMoveBuildings =
         Loc.Str("DesignerToolkit.SettingsMoveBuildings", "Cut buildings", "Settings row label for cutting completed buildings.");
-    public static readonly LocStr SettingsRetargetBuildingMove =
-        Loc.Str("DesignerToolkit.SettingsRetargetBuildingMove", "Retarget blocked move", "Button for changing where a blocked building move will be constructed.");
-    public static readonly LocStr SettingsRetargetBuildingMoveDescription =
-        Loc.Str("DesignerToolkit.SettingsRetargetBuildingMoveDescription", "Pick a new destination for the latest blocked move. Blocked moves automatically retry their current destination.", "Tooltip for the retarget blocked move button.");
     public static readonly LocStr SettingsMoveBuildingsDescription =
         Loc.Str("DesignerToolkit.SettingsMoveBuildingsDescription", "Cut completed buildings and player-laid pavement. Paste the selection to place it elsewhere, or press Esc to drop it. Cutting starts demolition for ordinary buildings. Unique buildings wait until you confirm a destination. Available after Cut research, or immediately in Sandbox. Ctrl+Z undoes a cut or move.", "Settings row description for cutting completed buildings.");
     public static readonly LocStr SettingsInstantBuildModeSandboxOnly =
@@ -374,12 +379,10 @@ internal static class BdtLocalization
 
     public static LocStr UndoSuccessMessage =
         Loc.Str("DesignerToolkit.UndoSuccessMessage", "Undo: Placement reverted successfully.", "Toast or message after undoing a placement.");
-    public static readonly LocStr MoveNoBlocked =
-        Loc.Str("DesignerToolkit.MoveNoBlocked", "There is no blocked move to retarget.", "Unavailable retarget action");
     public static readonly LocStr MoveDestinationBlocked =
         Loc.Str("DesignerToolkit.MoveDestinationBlocked", "The move destination is blocked.", "Paste rejection when the selected destination is obstructed");
     public static readonly LocStr MovePasteOnce =
-        Loc.Str("DesignerToolkit.MovePasteOnce", "A cut can be pasted once.", "Paste rejection for a duplicate instance in a cut");
+        Loc.Str("DesignerToolkit.MovePasteOnce", "A unique building can only be placed once.", "Paste rejection for a duplicate unique building");
     public static readonly LocStr MoveAlreadyInProgress =
         Loc.Str("DesignerToolkit.MoveAlreadyInProgress", "This building belongs to an active cut or move. Undo or finish that move first.", "Cut rejection for a building reserved by another move");
     public static readonly LocStr MoveQueued =

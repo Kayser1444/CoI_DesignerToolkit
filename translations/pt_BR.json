@@ -96,16 +96,24 @@
     "Ajusta temporariamente o nível ao das esteiras e tubulações que você conectar. Desative esta opção para escolher outro nível."
   ],
   [
+    "DesignerToolkit.QuickReplace",
+    "Substituição rápida"
+  ],
+  [
+    "DesignerToolkit.QuickReplaceDescription",
+    "Substitua trechos de transporte por conectores, distribuidores, classificadores ou elevadores. Os plugues verdes se conectam na hora e os amarelos após a substituição. Os vermelhos não podem se conectar."
+  ],
+  [
+    "DesignerToolkit.NormalizeSymmetric",
+    "Normalizar objetos simétricos"
+  ],
+  [
+    "DesignerToolkit.NormalizeSymmetricDescription",
+    "Use a orientação padrão ao criar projetos. Desative para preservar a rotação e o espelhamento exatos, que podem afetar qual saída recebe o primeiro produto."
+  ],
+  [
     "DesignerToolkit.SettingsMoveBuildings",
     "Recortar edifícios"
-  ],
-  [
-    "DesignerToolkit.SettingsRetargetBuildingMove",
-    "Redefinir destino da mudança bloqueada"
-  ],
-  [
-    "DesignerToolkit.SettingsRetargetBuildingMoveDescription",
-    "Escolha um novo destino para a última mudança bloqueada. Mudanças bloqueadas são tentadas novamente de forma automática no destino selecionado."
   ],
   [
     "DesignerToolkit.SettingsMoveBuildingsDescription",
@@ -688,16 +696,12 @@
     "Desfazer: colocação revertida com sucesso."
   ],
   [
-    "DesignerToolkit.MoveNoBlocked",
-    "Nenhuma mudança bloqueada para redefinir."
-  ],
-  [
     "DesignerToolkit.MoveDestinationBlocked",
     "O destino da mudança está bloqueado."
   ],
   [
     "DesignerToolkit.MovePasteOnce",
-    "Uma seleção recortada só pode ser colada uma vez."
+    "Um edifício único só pode ser colocado uma vez."
   ],
   [
     "DesignerToolkit.MoveAlreadyInProgress",

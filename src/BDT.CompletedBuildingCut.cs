@@ -10,6 +10,7 @@ using System.Runtime.CompilerServices;
 using CoI.AutoHelpers.Persistence;
 using HarmonyLib;
 using Mafi;
+using Mafi.Localization;
 using Mafi.Collections;
 using Mafi.Collections.ImmutableCollections;
 using Mafi.Core;
@@ -33,7 +34,7 @@ using Mafi.Unity.Ui.Controllers.Tools;
 
 namespace CoIDesignerToolkit;
 
-internal static class CompletedBuildingCut
+internal static partial class CompletedBuildingCut
 {
     private static readonly Type CutController =
         typeof(BaseEntityCursorInputController<IStaticEntity>).Assembly.GetType("Mafi.Unity.Ui.Controllers.Tools.CutPasteEntityInputController", throwOnError: true);
@@ -61,6 +62,7 @@ internal static class CompletedBuildingCut
 
     private static readonly ConditionalWeakTable<LayoutEntityPreview, MovePreview> s_movePreviews = new();
     private static readonly ConditionalWeakTable<CutEntitiesForPasteCmd, BuildingMoveOrders.Order> s_cutOrders = new();
+    private static readonly ConditionalWeakTable<BatchCreateStaticEntitiesCmd, BuildingMoveOrders.Paste> s_replacements = new();
     private static WeakReference<BaseEntityCursorInputController<IStaticEntity>>? s_controller;
     private static IUnityInputMgr? s_inputManager;
     private static BuildingMoveOrders? s_orders;
@@ -77,6 +79,11 @@ internal static class CompletedBuildingCut
 
     public static void ApplyPatches(Harmony harmony)
     {
+        PatchReplacementPreviews(harmony);
+        harmony.Patch(AccessTools.DeclaredMethod(MassPlacer, nameof(StaticEntityMassPlacer.SetEntitiesFromHistory)),
+            prefix: Patch(nameof(DeactivateMovePreview)));
+        harmony.Patch(AccessTools.DeclaredMethod(typeof(EntitiesCommandsProcessor), nameof(EntitiesCommandsProcessor.Invoke),
+            new[] { typeof(BatchCreateStaticEntitiesCmd) }), prefix: Patch(nameof(ExecuteReplacement)));
         harmony.Patch(AccessTools.DeclaredMethod(CutController, "Matches"),
             transpiler: Patch(nameof(AllowConstructedSelection)));
         harmony.Patch(AccessTools.GetDeclaredConstructors(CutController).Single(ctor => !ctor.IsStatic),
@@ -93,8 +100,7 @@ internal static class CompletedBuildingCut
         harmony.Patch(AccessTools.DeclaredMethod(CutController, nameof(BaseEntityCursorInputController<IStaticEntity>.Deactivate)),
             postfix: Patch(nameof(DropPendingCut)));
         harmony.Patch(AccessTools.DeclaredMethod(CutController, "OnHoverChanged"), transpiler: Patch(nameof(HighlightFinishedPavement)));
-        harmony.Patch(ActivatePlacer, postfix: Patch(nameof(ActivateMovePreview)),
-            transpiler: Patch(nameof(SkipMovePlacementHistory)));
+        harmony.Patch(ActivatePlacer, postfix: Patch(nameof(ActivateMovePreview)));
         harmony.Patch(AccessTools.DeclaredMethod(typeof(StaticEntityMassPlacer), nameof(StaticEntityMassPlacer.InputUpdate)),
             prefix: Patch(nameof(CloseAcceptedPreview)), transpiler: Patch(nameof(RouteMovePlacement)));
         harmony.Patch(AccessTools.DeclaredMethod(typeof(StaticEntityMassPlacer), nameof(StaticEntityMassPlacer.Deactivate)),
@@ -116,6 +122,7 @@ internal static class CompletedBuildingCut
     public static void Initialize(DependencyResolver resolver, IModStateJsonStore store)
     {
         s_inputManager = resolver.Resolve<UiContext>().InputMgr;
+        s_renderer = resolver.Resolve<Mafi.Unity.Ports.Io.IoPortsRenderer>();
         s_orders = new BuildingMoveOrders(resolver, store);
         RefreshAvailability();
     }
@@ -126,6 +133,9 @@ internal static class CompletedBuildingCut
 
     public static void Dispose()
     {
+        ClearPrediction();
+        s_renderer = null;
+        s_colored.Clear();
         s_orders?.Dispose();
         s_orders = null;
         s_inputManager = null;
@@ -153,33 +163,6 @@ internal static class CompletedBuildingCut
     {
         if (s_controller != null && s_controller.TryGetTarget(out var controller) && controller.IsActive)
             s_inputManager?.DeactivateController(controller);
-    }
-
-    public static void RetargetBlockedMove()
-    {
-        if (s_orders is not { } orders)
-            return;
-        if (orders.BlockedOrder is not { Undoing: false, Terminal: false } order)
-        {
-            orders.ShowFailure(BdtLocalization.MoveNoBlocked.TranslatedString);
-            return;
-        }
-        if (s_controller == null || !s_controller.TryGetTarget(out var controller) || s_inputManager == null)
-            return;
-
-        CancelActivePlacement();
-        s_inputManager.ActivateNewController(controller);
-        if (!controller.IsActive)
-            return;
-
-        order.ClosePreview = false;
-        order.EditingTarget = true;
-        s_lastCut = order;
-        var placer = (StaticEntityMassPlacer)PlacerField.GetValue(controller);
-        placer.Activate(controller, CancelActivePlacement, CancelActivePlacement);
-        placer.SetEntitiesToClone(order.Target.Select(config => config.CreateCopy()).ToLyst(),
-            order.TargetSurfaces, order.TargetDecals, StaticEntityMassPlacer.ApplyConfigMode.AlwaysApply, skipAddToHistory: true);
-        ActivateMovePreview(controller);
     }
 
     private static HarmonyMethod Patch(string name) => new HarmonyMethod(typeof(CompletedBuildingCut), name);
@@ -247,21 +230,20 @@ internal static class CompletedBuildingCut
     private static void ApplyFilters(FilterToolbox filter, Lyst<IStaticEntity> entities, Lyst<SubTransport> transports,
         Lyst<TileSurfaceCopyPasteData> surfaces, Lyst<TileSurfaceCopyPasteData> decals)
     {
-        if (!filter.AreEntitiesAllowed)
-        {
-            entities.Clear();
-            transports.Clear();
-        }
-        else
-        {
-            // Vanilla partial cuts destroy the selected section directly. A completed transport
-            // can move through normal demolition only when the whole transport was selected.
-            transports.RemoveWhere(section => section.OriginalTransport.ConstructionState == ConstructionState.Constructed);
-        }
+        FilterEntities(filter.AreEntitiesAllowed, entities, transports);
         if (!filter.AreSurfacesAllowed)
             surfaces.Clear();
         if (!filter.AreDecalsAllowed)
             decals.Clear();
+    }
+
+    private static void FilterEntities(bool allowed, Lyst<IStaticEntity> entities, Lyst<SubTransport> transports)
+    {
+        if (!allowed)
+        {
+            entities.Clear();
+            transports.Clear();
+        }
     }
 
     private static FilterToolbox GetFilter(object controller) =>
@@ -355,7 +337,29 @@ internal static class CompletedBuildingCut
     private static IEnumerable<CodeInstruction> RouteCompletedCut(IEnumerable<CodeInstruction> instructions) =>
         instructions.MethodReplacer(
             AccessTools.DeclaredMethod(typeof(EntitiesManager), nameof(EntitiesManager.TryCutAndDestroy)),
-            AccessTools.DeclaredMethod(typeof(CompletedBuildingCut), nameof(CutBuilding)));
+            AccessTools.DeclaredMethod(typeof(CompletedBuildingCut), nameof(CutBuilding)))
+        .MethodReplacer(typeof(TransportsManager).GetMethods().Single(m => m.Name == nameof(TransportsManager.TryCutOutTransport)),
+            AccessTools.DeclaredMethod(typeof(CompletedBuildingCut), nameof(CutSection)));
+
+    private static bool CutSection(TransportsManager manager, Transport belt, Tile3i from, Tile3i to,
+        bool expand, bool create, out Option<Transport> start, out Option<TransportTrajectory> trajectory,
+        out Option<Transport> end, out LocStrFormatted error)
+    {
+        if (s_runningCut is not { } order || !BuildingMoveOrders.RequiresDemolition(belt))
+            return manager.TryCutOutTransport(belt, from, to, expand, create, out start, out trajectory, out end, out error);
+
+        trajectory = default;
+        start = end = default;
+        // The highlight already includes ramp expansion. Never widen the cut again on execution.
+        if (!belt.Trajectory.CanCutOut(from, to, false, true, out _, out error)
+            || !manager.TryDeconstructSubTransport(belt, from, to, out start, out var section, out end, out error)
+            || !section.HasValue)
+            return false;
+
+        trajectory = section.Value.Trajectory;
+        order.TrackSection(section.Value);
+        return true;
+    }
 
     private static EntityValidationResult CutBuilding(EntitiesManager manager, IStaticEntity entity, EntityRemoveReason reason)
     {
@@ -388,12 +392,25 @@ internal static class CompletedBuildingCut
         }
     }
 
-    private static bool CloseAcceptedPreview(StaticEntityMassPlacer __instance)
+    private static bool CloseAcceptedPreview(StaticEntityMassPlacer __instance, object ___m_dragPlacementHelper)
     {
         if (__instance != s_activePlacer || s_activeOrder?.ClosePreview != true)
             return true;
-        CancelActivePlacement();
+        FinishPreview(__instance, ___m_dragPlacementHelper, s_activeOrder.Confirmed && s_activeOrder.RepeatPlacement);
         return false;
+    }
+
+    private static void FinishPreview(StaticEntityMassPlacer placer, object drag, bool repeat)
+    {
+        if (repeat)
+        {
+            // The first stamp owns the move. Subsequent clicks are ordinary vanilla copies.
+            DeactivateMovePreview(placer);
+            AccessTools.Method(drag.GetType(), "ClearDragPreviews").Invoke(drag, null);
+            AccessTools.Method(MassPlacer, "reactivateForPlacingNextEntity").Invoke(placer, null);
+        }
+        else
+            CancelActivePlacement();
     }
 
     private static void DeactivateMovePreview(StaticEntityMassPlacer __instance)
@@ -410,21 +427,10 @@ internal static class CompletedBuildingCut
         s_activeOrder = null;
     }
 
-    private static IEnumerable<CodeInstruction> SkipMovePlacementHistory(IEnumerable<CodeInstruction> instructions) =>
-        instructions.MethodReplacer(AccessTools.DeclaredMethod(MassPlacer, nameof(StaticEntityMassPlacer.SetEntitiesToClone)),
-            AccessTools.DeclaredMethod(typeof(CompletedBuildingCut), nameof(SetCutPreview)));
-
-    private static void SetCutPreview(StaticEntityMassPlacer placer, Mafi.Collections.ReadonlyCollections.IIndexable<EntityConfigData> configs,
-        ImmutableArray<TileSurfaceCopyPasteData> surfaces, ImmutableArray<TileSurfaceCopyPasteData> decals,
-        StaticEntityMassPlacer.ApplyConfigMode configApplyMode, bool isHeightNormalizedToZero, bool skipAddToHistory,
-        bool removalMode, int overlapDeltaX, int overlapDeltaY, Tile3i? heightAnchor) =>
-        placer.SetEntitiesToClone(configs, surfaces, decals, configApplyMode, isHeightNormalizedToZero,
-            skipAddToHistory || s_lastCut is { Accepted: true } || (s_lastCut?.SourceSurfaces.IsNotEmpty ?? false)
-            || (s_lastCut?.SourceDecals.IsNotEmpty ?? false), removalMode, overlapDeltaX, overlapDeltaY, heightAnchor);
-
     private static IEnumerable<CodeInstruction> RouteMovePlacement(IEnumerable<CodeInstruction> instructions, ILGenerator generator)
     {
         var code = new List<CodeInstruction>(instructions);
+        TagPlacementCommands(code);
         int index = code.FindIndex(instruction => instruction.operand is MethodInfo method && method.Name == "ApplyAdditionalPoles");
         if (index < 0)
             throw new InvalidOperationException("BDT could not find the mass placer confirmation point.");
@@ -434,6 +440,8 @@ internal static class CompletedBuildingCut
         code.InsertRange(index + 1, new[]
         {
             new CodeInstruction(OpCodes.Ldarg_0),
+            new CodeInstruction(OpCodes.Ldarg_0),
+            new CodeInstruction(OpCodes.Ldfld, AccessTools.Field(MassPlacer, "m_shortcutsManager")),
             new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(CompletedBuildingCut), nameof(ConfirmMovePlacement))),
             new CodeInstruction(OpCodes.Brfalse, resume),
             new CodeInstruction(OpCodes.Ldc_I4_1),
@@ -445,17 +453,21 @@ internal static class CompletedBuildingCut
     private static Lyst<KeyValuePair<IStaticEntityPreview, EntityConfigData>> GetPreviews(StaticEntityMassPlacer placer) =>
         (Lyst<KeyValuePair<IStaticEntityPreview, EntityConfigData>>)PreviewsField.GetValue(placer);
 
-    private static bool ConfirmMovePlacement(StaticEntityMassPlacer placer)
+    private static bool ConfirmMovePlacement(StaticEntityMassPlacer placer, ShortcutsManager shortcuts)
     {
         if (placer != s_activePlacer || s_activeOrder is not { } order || s_orders is not { } orders)
             return false;
 
+        if (order.ConfirmationPending)
+            return true;
+        // The simulation may accept this placement after the player releases Shift.
+        order.RepeatPlacement = shortcuts.IsOn(Shortcuts.PlaceMultiple);
         var previews = GetPreviews(placer);
         var surfaces = (Lyst<TileSurfaceCopyPasteData>)SurfacePreviewField.GetValue(placer);
         var decals = (Lyst<TileSurfaceCopyPasteData>)DecalPreviewField.GetValue(placer);
 
         var targets = new Lyst<EntityConfigData>(previews.Count);
-        var seen = new HashSet<EntityId>();
+        var unique = new HashSet<IStaticEntityProto>();
         foreach (var entry in previews)
         {
             IStaticEntityPreview preview = entry.Key;
@@ -466,7 +478,8 @@ internal static class CompletedBuildingCut
                 orders.ShowFailure(BdtLocalization.MoveDestinationBlocked.TranslatedString);
                 return true;
             }
-            if (config.OriginalEntityId is { } source && order.CompletedSources.Contains(source) && !seen.Add(source))
+            // Vanilla clears OriginalEntityId on drag copies, so enforce uniqueness by prototype.
+            if (config.Prototype.ValueOrNull is IStaticEntityProto proto && BuildingMoveOrders.IsUnique(proto) && !unique.Add(proto))
             {
                 orders.ShowFailure(BdtLocalization.MovePasteOnce.TranslatedString);
                 return true;
@@ -497,11 +510,29 @@ internal static class CompletedBuildingCut
     }
 
     private static EntityValidationResult ValidateMovePreview(EntitiesManager manager, IEntityAddRequest request, bool forceRunAll,
-        Lyst<IEntityPreAddValidator>? preAddValidators, LayoutEntityPreview preview) =>
-        s_orders is { } orders && request is LayoutEntityAddRequest layout && s_movePreviews.TryGetValue(preview, out var binding)
-        && ReferenceEquals(binding.Order, s_activeOrder)
-            ? orders.ValidatePreview(binding.Order, binding.Config, layout, forceRunAll, preAddValidators)
-            : manager.CanAdd(request, forceRunAll, preAddValidators);
+        Lyst<IEntityPreAddValidator>? preAddValidators, LayoutEntityPreview preview)
+    {
+        if (s_orders is { } orders && request is LayoutEntityAddRequest layout && s_movePreviews.TryGetValue(preview, out var binding)
+            && ReferenceEquals(binding.Order, s_activeOrder))
+            return orders.ValidatePreview(binding.Order, binding.Config, layout, forceRunAll, preAddValidators);
+
+        if (request is LayoutEntityAddRequest placement && PredictionFor(preview, placement) is { } group)
+            return GroupValidation(group);
+        return manager.CanAdd(request, forceRunAll, preAddValidators);
+    }
+
+    internal static bool IsReplacement(BatchCreateStaticEntitiesCmd command) => s_replacements.TryGetValue(command, out _);
+
+    private static bool ExecuteReplacement(BatchCreateStaticEntitiesCmd cmd)
+    {
+        if (!s_replacements.TryGetValue(cmd, out var plan))
+            return true;
+        if (s_orders?.Replace(plan, cmd) == true)
+            cmd.SetResultSuccess();
+        else
+            cmd.SetResultError(BdtLocalization.MoveDestinationBlocked.TranslatedString);
+        return false;
+    }
 
     private static bool AllowUniqueMovePreview( LayoutEntityAddRequest addRequest, ref EntityValidationResult __result)
     {

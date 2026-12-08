@@ -32,6 +32,14 @@
     "default": false,
     "description": "Initial instant build mode for saves without BDT settings state. When enabled, BDT completes construction and deconstruction automatically in Sandbox."
   },
+  "normalize_symmetric": {
+    "default": true,
+    "description": "Normalize symmetric entity orientations when capturing blueprints."
+  },
+  "quick_replace": {
+    "default": true,
+    "description": "Replace transports with connectors, balancers, sorters or lifts while preserving external connections."
+  },
   "move_buildings": {
     "default": false,
     "description": "Enable Cut buildings for completed buildings and player-laid pavement. Available after Cut research, or immediately in Sandbox."

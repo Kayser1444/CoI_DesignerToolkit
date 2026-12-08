@@ -40,6 +40,7 @@ public static partial class Program
         PillarCleanupContracts(mod);
         FreeLookShortcutContracts(mod);
         BuildingRecutContracts(mod);
+        QuickReplaceContracts(mod);
         BuildingReclassificationContracts(mod);
         BuildingCancellationContracts(mod);
         SurfaceInstantBuildContracts(mod);

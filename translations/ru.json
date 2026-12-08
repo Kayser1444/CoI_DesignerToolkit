@@ -96,16 +96,24 @@
     "Временно подбирает уровень по конвейерам и трубам, к которым вы подключаетесь. Отключите эту настройку, чтобы выбрать другой уровень."
   ],
   [
+    "DesignerToolkit.QuickReplace",
+    "Быстрая замена"
+  ],
+  [
+    "DesignerToolkit.QuickReplaceDescription",
+    "Заменяйте участки транспортных линий узлами, распределителями, сортировщиками или подъёмниками. Зелёные разъёмы подключаются сразу, жёлтые — после замены. Красные подключить нельзя."
+  ],
+  [
+    "DesignerToolkit.NormalizeSymmetric",
+    "Нормализовать симметричные объекты"
+  ],
+  [
+    "DesignerToolkit.NormalizeSymmetricDescription",
+    "Использовать стандартную ориентацию при создании чертежей. Отключите эту настройку, чтобы сохранить исходный поворот и отражение. От них может зависеть, на какой выход поступит первый предмет."
+  ],
+  [
     "DesignerToolkit.SettingsMoveBuildings",
     "Вырезать здания"
-  ],
-  [
-    "DesignerToolkit.SettingsRetargetBuildingMove",
-    "Выбрать новое место для заблокированного переноса"
-  ],
-  [
-    "DesignerToolkit.SettingsRetargetBuildingMoveDescription",
-    "Укажите новое место для последнего заблокированного переноса. Игра автоматически повторяет попытки переноса на выбранное место."
   ],
   [
     "DesignerToolkit.SettingsMoveBuildingsDescription",
@@ -688,16 +696,12 @@
     "Отмена: размещение успешно отменено."
   ],
   [
-    "DesignerToolkit.MoveNoBlocked",
-    "Нет заблокированных переносов, для которых можно выбрать другое место."
-  ],
-  [
     "DesignerToolkit.MoveDestinationBlocked",
     "Место для переноса заблокировано."
   ],
   [
     "DesignerToolkit.MovePasteOnce",
-    "Вырезанное можно вставить только один раз."
+    "Уникальное здание можно разместить только один раз."
   ],
   [
     "DesignerToolkit.MoveAlreadyInProgress",

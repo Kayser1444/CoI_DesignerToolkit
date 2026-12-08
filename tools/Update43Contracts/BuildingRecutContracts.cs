@@ -16,6 +16,13 @@ public static partial class Program
     {
         const BindingFlags hidden = BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
         Assembly bdt = Assembly.LoadFrom(mod);
+        var belt = (Mafi.Core.Factory.Transports.Transport)RuntimeHelpers.GetUninitializedObject(typeof(Mafi.Core.Factory.Transports.Transport));
+        Set(belt, "m_constructionState", ConstructionState.Constructed);
+        var sections = new Lyst<Mafi.Core.Factory.Transports.SubTransport>();
+        sections.Add(new(belt, null!));
+        bdt.GetType("CoIDesignerToolkit.CompletedBuildingCut", true)!.GetMethod("FilterEntities", hidden)!.Invoke(null,
+            new object[] { true, new Lyst<IStaticEntity>(), sections });
+        Check(sections.Count == 1, "cut retains a highlighted section of a completed belt");
         Type ordersType = bdt.GetType("CoIDesignerToolkit.BuildingMoveOrders", throwOnError: true)!;
         Type orderType = ordersType.GetNestedType("Order", BindingFlags.NonPublic)!;
         object CreateOrder() => Activator.CreateInstance(orderType, ImmutableArray<TileSurfaceCopyPasteData>.Empty,

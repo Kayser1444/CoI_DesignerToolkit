@@ -96,16 +96,24 @@
     "Anpassar tillfälligt nivån till de transportband och rör du ansluter till. Stäng av för att kunna välja en annan nivå."
   ],
   [
+    "DesignerToolkit.QuickReplace",
+    "Snabbyte"
+  ],
+  [
+    "DesignerToolkit.QuickReplaceDescription",
+    "Byt ut transportleder mot kopplingar, balanserare, sorterare eller hissar. Gröna kontakter ansluts direkt, gula efter bytet. Röda kontakter kan inte anslutas."
+  ],
+  [
+    "DesignerToolkit.NormalizeSymmetric",
+    "Normalisera symmetriska objekt"
+  ],
+  [
+    "DesignerToolkit.NormalizeSymmetricDescription",
+    "Använd standardorienteringar när du skapar ritningar. Stäng av för att behålla exakt rotation och spegling. De kan påverka vilken utgång som får den första produkten."
+  ],
+  [
     "DesignerToolkit.SettingsMoveBuildings",
     "Klipp ut byggnader"
-  ],
-  [
-    "DesignerToolkit.SettingsRetargetBuildingMove",
-    "Välj nytt mål för blockerad flytt"
-  ],
-  [
-    "DesignerToolkit.SettingsRetargetBuildingMoveDescription",
-    "Välj en ny plats för den senaste blockerade flytten. Blockerade flyttar gör automatiskt nya försök på den valda platsen."
   ],
   [
     "DesignerToolkit.SettingsMoveBuildingsDescription",
@@ -688,16 +696,12 @@
     "Ångra: Placeringen har återställts."
   ],
   [
-    "DesignerToolkit.MoveNoBlocked",
-    "Det finns ingen blockerad flytt att välja en ny plats för."
-  ],
-  [
     "DesignerToolkit.MoveDestinationBlocked",
     "Platsen för flytten är blockerad."
   ],
   [
     "DesignerToolkit.MovePasteOnce",
-    "En urklippt markering kan bara klistras in en gång."
+    "En unik byggnad kan bara placeras en gång."
   ],
   [
     "DesignerToolkit.MoveAlreadyInProgress",

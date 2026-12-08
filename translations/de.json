@@ -96,16 +96,24 @@
     "Passt die Stufe vorübergehend an die Förderbänder und Rohre an, mit denen du eine Verbindung herstellst. Deaktiviere die Option, um eine andere Stufe zu wählen."
   ],
   [
+    "DesignerToolkit.QuickReplace",
+    "Schnellaustausch"
+  ],
+  [
+    "DesignerToolkit.QuickReplaceDescription",
+    "Ersetze Transportwege durch Verbinder, Ausgleicher, Sortierer oder Aufzüge. Grüne Stecker verbinden sich sofort, gelbe nach dem Austausch. Bei roten Steckern ist keine Verbindung möglich."
+  ],
+  [
+    "DesignerToolkit.NormalizeSymmetric",
+    "Symmetrische Objekte vereinheitlichen"
+  ],
+  [
+    "DesignerToolkit.NormalizeSymmetricDescription",
+    "Verwende beim Erstellen von Blaupausen die Standardausrichtung. Deaktiviere diese Option, um Drehung und Spiegelung genau beizubehalten. Sie können bestimmen, welcher Ausgang das erste Produkt erhält."
+  ],
+  [
     "DesignerToolkit.SettingsMoveBuildings",
     "Gebäude ausschneiden"
-  ],
-  [
-    "DesignerToolkit.SettingsRetargetBuildingMove",
-    "Neues Ziel für blockierten Umzug wählen"
-  ],
-  [
-    "DesignerToolkit.SettingsRetargetBuildingMoveDescription",
-    "Wähle einen neuen Standort für den letzten blockierten Umzug. Blockierte Umzüge werden am gewählten Standort automatisch erneut versucht."
   ],
   [
     "DesignerToolkit.SettingsMoveBuildingsDescription",
@@ -688,16 +696,12 @@
     "Rückgängig: Platzierung erfolgreich rückgängig gemacht."
   ],
   [
-    "DesignerToolkit.MoveNoBlocked",
-    "Es gibt keinen blockierten Umzug, für den ein neuer Standort gewählt werden kann."
-  ],
-  [
     "DesignerToolkit.MoveDestinationBlocked",
     "Der Zielort des Umzugs ist blockiert."
   ],
   [
     "DesignerToolkit.MovePasteOnce",
-    "Eine ausgeschnittene Auswahl kann nur einmal eingefügt werden."
+    "Ein einzigartiges Gebäude kann nur einmal platziert werden."
   ],
   [
     "DesignerToolkit.MoveAlreadyInProgress",

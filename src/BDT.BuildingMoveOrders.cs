@@ -57,10 +57,35 @@ internal sealed partial class BuildingMoveOrders : IDisposable
         public volatile bool EditingTarget;
         public volatile bool PreviewDropped;
         public volatile bool ClosePreview;
+        public bool RepeatPlacement;
+        public bool QuickReplace;
+        public Guid PasteId;
+        public bool ApplyConfiguration = true;
         public bool Undoing;
         public int? InitialUniqueSourceCount;
         public volatile string? Blocked;
         public string? CutFailure;
+
+        // Vanilla serializes trajectories in EntityConfigData. Match the split by endpoints
+        // so undo refers to the demolished section rather than the original unsplit belt.
+        private readonly Dictionary<(Tile3i, Tile3i), EntityId> m_sections = new();
+
+        public void TrackSection(Transport section)
+        {
+            CompletedSources.Add(section.Id);
+            DemolitionOrdered.Add(section.Id);
+            m_sections[(section.Trajectory.Pivots.First, section.Trajectory.Pivots.Last)] = section.Id;
+        }
+
+        public void BindSections(Lyst<EntityConfigData>? configs)
+        {
+            if (configs == null || m_sections.Count == 0)
+                return;
+            foreach (var config in configs)
+                if (config.Trajectory.ValueOrNull is { } path && m_sections.TryGetValue((path.Pivots.First, path.Pivots.Last), out var id))
+                    config.OriginalEntityId = id;
+            m_sections.Clear();
+        }
     }
 
     public const string StateConfigKey = "bdtBuildingMoveStateJson";
@@ -85,7 +110,6 @@ internal sealed partial class BuildingMoveOrders : IDisposable
     private HashSet<EntityId> m_canceledDemolitions = new();
     private readonly HashSet<Tile2i> m_protectedDecals = new();
     private int m_retryTick;
-    public Order? BlockedOrder { get; private set; }
 
     [ThreadStatic] private static LayoutEntityAddRequest? s_uniquePreviewRequest;
     private static readonly System.Lazy<AccessTools.FieldRef<LayoutEntityAddRequest, Option<Predicate<EntityId>>>> s_collisionFilter =
@@ -94,6 +118,10 @@ internal sealed partial class BuildingMoveOrders : IDisposable
     public BuildingMoveOrders(DependencyResolver resolver, IModStateJsonStore store)
     {
         m_entities = resolver.Resolve<EntitiesManager>();
+        m_occupancy = resolver.Resolve<TerrainOccupancyManager>();
+        m_ports = resolver.Resolve<Mafi.Core.Ports.Io.IIoPortsManager>();
+        m_transports = resolver.Resolve<TransportsManager>();
+        m_clone = resolver.Resolve<EntitiesCloneConfigHelper>();
         m_construction = resolver.Resolve<IConstructionManager>();
         m_demolish = resolver.Resolve<IAction<StartDeconstructionOfStaticEntityCmd>>();
         m_construct = resolver.Resolve<IAction<BatchCreateStaticEntitiesCmd>>();
@@ -123,7 +151,7 @@ internal sealed partial class BuildingMoveOrders : IDisposable
         foreach (Order order in m_orders)
         {
             if (!order.Undoing)
-                UndoManager.RecordBuildingMove(order, () => Undo(order));
+                UndoManager.RecordBuildingMove(order, () => Undo(order), order.PasteId);
         }
     }
 
@@ -165,6 +193,7 @@ internal sealed partial class BuildingMoveOrders : IDisposable
 
     public void FinishCut(Order order, Lyst<EntityConfigData>? configs)
     {
+        order.BindSections(configs);
         order.Source = configs?.Select(config => config.CreateCopy()).ToImmutableArray() ?? ImmutableArray<EntityConfigData>.Empty;
         if (order.CutFailure is { } failure && !order.PreviewDropped)
             ShowFailure(failure);
@@ -263,7 +292,7 @@ internal sealed partial class BuildingMoveOrders : IDisposable
     public static bool IsPreviewingUniqueSource(LayoutEntityAddRequest request) =>
         ReferenceEquals(request, s_uniquePreviewRequest);
 
-    private static bool IsUnique(IStaticEntityProto proto) =>
+    internal static bool IsUnique(IStaticEntityProto proto) =>
         proto is ILayoutEntityProto { IsUnique: true } || BuildingMoveApi.IsReportedUnique(proto.Id.Value);
 
     private bool TryGetStatic(EntityId id, out IStaticEntity entity) =>
@@ -290,9 +319,10 @@ internal sealed partial class BuildingMoveOrders : IDisposable
 
     private void OnConstructionStateChanged(IStaticEntity entity, ConstructionState state)
     {
-        if (m_orders.Count == 0 || !IsRestoredConstructionState(state) || !IsUnique(entity.Prototype))
+        if (m_orders.Count == 0 || !IsRestoredConstructionState(state))
             return;
-        if (m_orders.Any(order => order.Confirmed && !order.Undoing && order.DemolitionOrdered.Contains(entity.Id)))
+        if (m_orders.Any(order => order.Confirmed && !order.Undoing && order.DemolitionOrdered.Contains(entity.Id)
+            && (order.QuickReplace || IsUnique(entity.Prototype))))
             m_canceledDemolitions.Add(entity.Id);
     }
 
@@ -312,9 +342,16 @@ internal sealed partial class BuildingMoveOrders : IDisposable
 
             var canceled = order.DemolitionOrdered.Where(id => observedCancellations.Contains(id)
                 || (reconcileSourceStates && TryGetStatic(id, out var source)
-                    && IsRestoredConstructionState(source.ConstructionState) && IsUnique(source.Prototype))).ToArray();
+                    && IsRestoredConstructionState(source.ConstructionState) && (order.QuickReplace || IsUnique(source.Prototype)))).ToArray();
             if (canceled.Length == 0)
                 continue;
+
+            if (order.QuickReplace)
+            {
+                CancelReplacement(order, "Demolition was canceled.");
+                Complete(order);
+                continue;
+            }
 
             if (ResolveCanceledDemolition(order, canceled))
             {
@@ -401,6 +438,15 @@ internal sealed partial class BuildingMoveOrders : IDisposable
             return false;
 
         var activeSources = new HashSet<EntityId>(order.CompletedSources.Where(IsStillInWorld));
+        if (order.QuickReplace && !order.Undoing)
+        {
+            if (Obstructed(order))
+            {
+                CancelReplacement(order, "The footprint became obstructed.");
+                return true;
+            }
+            if (activeSources.Count != 0) return false;
+        }
         if (!order.Undoing && order.Target.Any(target => target.OriginalEntityId is { } id && activeSources.Contains(id)
             && target.Prototype.ValueOrNull is IStaticEntityProto proto && IsUnique(proto)))
             return false;
@@ -419,7 +465,9 @@ internal sealed partial class BuildingMoveOrders : IDisposable
 
         if (order.Target.IsNotEmpty)
         {
-            var command = new BatchCreateStaticEntitiesCmd(order.Target, applyConfiguration: true);
+            var command = new BatchCreateStaticEntitiesCmd(order.Target,
+                order.QuickReplace ? BuildMiniZippersMode.Never : BuildMiniZippersMode.DeferToProto,
+                applyConfiguration: order.Undoing || order.ApplyConfiguration);
             var placedNow = new HashSet<EntityId>();
             UndoManager.RunForBuildingMove(placedNow, () => m_construct.Invoke(command));
             if (!order.Undoing)
@@ -441,7 +489,8 @@ internal sealed partial class BuildingMoveOrders : IDisposable
         PlaceTerrain(order.TargetSurfaces, order.TargetDecals);
         order.TerrainPlaced = !order.Undoing;
         ClearBlocked(order);
-        ShowSuccess(order.Undoing ? BdtLocalization.UndoCutSuccessMessage.TranslatedString : BdtLocalization.MoveConstructionOrdered.TranslatedString);
+        if (!order.QuickReplace)
+            ShowSuccess(order.Undoing ? BdtLocalization.UndoCutSuccessMessage.TranslatedString : BdtLocalization.MoveConstructionOrdered.TranslatedString);
         return true;
     }
 
@@ -459,7 +508,6 @@ internal sealed partial class BuildingMoveOrders : IDisposable
         if (order.Blocked != reason)
         {
             order.Blocked = reason;
-            BlockedOrder = order;
             ShowFailure(BdtLocalization.MoveBlocked.Format(reason).ToString());
         }
         return false;
@@ -468,8 +516,6 @@ internal sealed partial class BuildingMoveOrders : IDisposable
     private void ClearBlocked(Order order)
     {
         order.Blocked = null;
-        if (ReferenceEquals(BlockedOrder, order))
-            BlockedOrder = m_orders.LastOrDefault(candidate => candidate.Blocked != null);
     }
 
     private string? ValidateBuildings(ImmutableArray<EntityConfigData> configs, HashSet<EntityId>? ignore, bool preview)

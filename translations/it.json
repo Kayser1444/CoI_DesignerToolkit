@@ -96,16 +96,24 @@
     "Adatta temporaneamente il livello a quello dei nastri e dei tubi a cui ti colleghi. Disattiva l’opzione per scegliere un altro livello."
   ],
   [
+    "DesignerToolkit.QuickReplace",
+    "Sostituzione rapida"
+  ],
+  [
+    "DesignerToolkit.QuickReplaceDescription",
+    "Sostituisci i tratti di trasporto con connettori, bilanciatori, smistatori o elevatori. Le spine verdi si collegano subito, quelle ambrate dopo la sostituzione. Quelle rosse non si possono collegare."
+  ],
+  [
+    "DesignerToolkit.NormalizeSymmetric",
+    "Normalizza gli oggetti simmetrici"
+  ],
+  [
+    "DesignerToolkit.NormalizeSymmetricDescription",
+    "Usa l’orientamento standard quando crei i progetti. Disattiva questa opzione per conservare la rotazione e la specchiatura esatte, che possono determinare quale uscita riceve il primo prodotto."
+  ],
+  [
     "DesignerToolkit.SettingsMoveBuildings",
     "Taglia edifici"
-  ],
-  [
-    "DesignerToolkit.SettingsRetargetBuildingMove",
-    "Scegli un'altra destinazione"
-  ],
-  [
-    "DesignerToolkit.SettingsRetargetBuildingMoveDescription",
-    "Scegli una nuova destinazione per l'ultimo spostamento bloccato. Gli spostamenti bloccati vengono riprovati automaticamente nella destinazione scelta."
   ],
   [
     "DesignerToolkit.SettingsMoveBuildingsDescription",
@@ -688,16 +696,12 @@
     "Annulla: posizionamento annullato correttamente."
   ],
   [
-    "DesignerToolkit.MoveNoBlocked",
-    "Non ci sono spostamenti bloccati da riposizionare."
-  ],
-  [
     "DesignerToolkit.MoveDestinationBlocked",
     "La destinazione dello spostamento è bloccata."
   ],
   [
     "DesignerToolkit.MovePasteOnce",
-    "Una selezione tagliata può essere incollata una sola volta."
+    "Un edificio unico può essere posizionato una sola volta."
   ],
   [
     "DesignerToolkit.MoveAlreadyInProgress",
