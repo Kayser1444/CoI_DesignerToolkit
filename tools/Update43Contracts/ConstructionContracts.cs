@@ -69,20 +69,37 @@ public static partial class Program
         int Open(int index, bool removing) => (int)rows[index]!.GetType()
             .GetMethod("Open")!.Invoke(rows[index], new object[] { removing })!;
 
+        void CheckSpan(bool removing, int left, int width, int total)
+        {
+            var span = ((Percent left, Percent width))type
+                .GetMethod("ReservationSpan", BindingFlags.Static | BindingFlags.NonPublic)!
+                .Invoke(null, new object[] { rows, removing })!;
+            Check(span.left == Percent.FromRatio(left, total) && span.width == Percent.FromRatio(width, total),
+                $"reservation strip expected offset {left}/{total} and width {width}/{total}");
+        }
+
+        CheckSpan(false, 0, 0, 1);
+        Site(parts, 50, 0, 50);
+        CheckSpan(false, 0, 50, 50);
+        rows.Clear();
+        trucks.Clear();
         Site(parts, 60, 30, 20);
         Site(parts, 40, 0, 20);
         Site(steel, 2, 0, 0);
         Check(rows.Count == 2 && Open(0, false) == 30 && Open(1, false) == 2, "mixed materials aggregate by product");
+        CheckSpan(false, 30, 40, 102);
         Check(trucks.SetEquals(new[] { 401 }), "one assigned truck across two sections");
         rows.Clear();
         trucks.Clear();
         Site(parts, 60, 20, 10, true);
         Site(parts, 40, 10, 20, true);
         Check(Open(0, true) == 10 && trucks.Count == 1, "pickups deduplicate and clamp to each section");
+        CheckSpan(true, 10, 20, 100);
         rows.Clear();
         trucks.Clear();
         Site(parts, 60, 30, 0);
         Check(Open(0, false) == 30 && trucks.Count == 0, "canceled assignment leaves unassigned materials");
+        CheckSpan(false, 30, 0, 60);
         rows.Clear();
         bind.Invoke(null, new object[] { native });
         try

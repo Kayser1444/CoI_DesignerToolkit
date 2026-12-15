@@ -4,7 +4,7 @@ This private changelog tracks in-progress and alpha changes for maintainers and 
 
 ## v0.14.1 [unreleased]
 
-- Show assigned deliveries and pickups below construction progress, with per-material colors and a shared tooltip that counts each truck once.
+- Show assigned deliveries and pickups directly under construction progress using the storage indicator style. Hover for quantities by material, pending reservations and a count of distinct trucks.
 
 - Separate player preferences, world settings and new-world defaults. Migrate personal choices to PlayerPrefs and add per-setting resets and confirmed bulk resets.
 

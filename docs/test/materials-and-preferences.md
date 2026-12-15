@@ -21,10 +21,18 @@ wrapped in the game's grouped progress object. The managed test process
 closed normally. The temporary instrumentation was removed before the final
 build. Direct buffer lookup was added after the live check and tested offline.
 
+## Storage-style indicator
+
+The revised strip uses a single reservation span. Offline tests cover a full
+delivery of 50 units, mixed materials with 30 on site and 40 incoming out of
+102, a canceled delivery, no materials and pickups from a partially cleared
+site. The earlier live checks predate the change to the strip's appearance.
+
 ## Remaining visual checks
 
-- Inspect a mixed-material upgrade at several UI scales and hover a small
-  segment. Verify the colors and alignment against the product icons.
+- Compare the strip with storage at several UI scales. Check the inset,
+  position and opacity. Hover an empty area of the strip on a mixed-material
+  upgrade and check each product's delivered, incoming and pending counts.
 - Follow a grouped belt or rail selection through assignment, cancellation,
   delivery and completion. Verify that the line disappears on full delivery.
 - Dismantle a structure and watch the pickup segments shrink. Check the

@@ -21,11 +21,11 @@ using Mafi.Core.Vehicles.Trucks;
 using Mafi.Localization;
 using Mafi.Unity.Ui.Inspectors;
 using Mafi.Unity.Ui.Library;
+using Mafi.Unity.Ui.Library.Inspectors;
 using Mafi.Unity.UiToolkit;
 using Mafi.Unity.UiToolkit.Component;
 using Mafi.Unity.UiToolkit.Library;
 using Mafi.Unity.UiToolkit.Library.FloatingPanel;
-using UnityEngine;
 using L = CoIDesignerToolkit.BdtLocalization;
 
 namespace CoIDesignerToolkit;
@@ -75,7 +75,10 @@ internal sealed class ConstructionMaterials
         }
     }
 
-    private readonly Row m_line = new Row(1.px()).Height(6.px()).MarginBottom(1.pt()).AlignItemsStretch().Hide();
+    // Cancel ConstructionUi's bottom margin only while the strip is visible.
+    private readonly Row m_line = new Row().AlignSelfStretch().Padding(1.px()).Height(7.px())
+        .MarginTop(-1.pt()).TranslateY(-1.px()).MarginBottom(1.pt()).Class(Cls.displayBgCompact).Hide();
+    private readonly Row m_reservation = new Row().AlignSelfStretch().Height(80.Percent()).IgnoreInputPicking();
     private readonly List<Material> m_rows = new();
     private readonly List<Material> m_next = new();
     private readonly HashSet<int> m_trucks = new();
@@ -84,6 +87,7 @@ internal sealed class ConstructionMaterials
 
     private ConstructionMaterials()
     {
+        m_line.Add(m_reservation, new UiComponent().Class(Cls.displayGlass).Opacity(0.6f).IgnoreInputPicking());
         m_line.Floater(() =>
         {
             var body = new Column(3.px()).Padding(4.pt()).AlignItemsStretch();
@@ -215,90 +219,60 @@ internal sealed class ConstructionMaterials
         }
     }
 
+    // Match storage: incoming reservations extend from the on-site quantity.
+    // Pickups occupy the last reserved portion of the materials still on site.
+    private static (Percent left, Percent width) ReservationSpan(List<Material> rows, bool removing)
+    {
+        long total = 0, present = 0, assigned = 0;
+        foreach (var row in rows)
+        {
+            total += row.Total;
+            present += row.Present;
+            assigned += row.Assigned;
+        }
+        if (total == 0) return (Percent.Zero, Percent.Zero);
+        Percent quantity = Percent.FromRatio(present, total);
+        Percent width = Percent.FromRatio(assigned, total).Min(removing ? quantity : quantity.InverseTo100());
+        return (removing ? quantity - width : quantity, width);
+    }
+
     private void Draw()
     {
-        m_line.Clear();
-        foreach (var row in m_rows)
-        {
-            // Reserve a small selectable width for every material, then share remaining space by cost.
-            var segment = new Row().AlignItemsStretch().MinWidth(6.px());
-            segment.Element.style.flexBasis = 6;
-            segment.Element.style.flexGrow = row.Total;
-            Color color = ProductColor(row.Product);
-            segment.Element.style.backgroundColor = new Color(.09f, .10f, .12f);
-            int dim = m_removing ? row.Open(true) : row.Present;
-            // Keep the outside edge of each pickup segment aligned with the quantity still on site.
-            AddPart(dim, new Color(color.r, color.g, color.b, .47f));
-            AddPart(row.Assigned, color);
-            AddPart(row.Total - dim - row.Assigned, Color.clear);
-            m_line.Add(segment);
-
-            void AddPart(int amount, Color fill)
-            {
-                if (amount <= 0) return;
-                var part = new UiComponent();
-                part.Element.style.flexBasis = 0;
-                part.Element.style.flexGrow = amount;
-                part.Element.style.backgroundColor = fill;
-                segment.Add(part);
-            }
-        }
+        var (left, width) = ReservationSpan(m_rows, m_removing);
+        m_reservation.Background(m_removing
+            ? BufferWithSlider.PENDING_REMOVAL_BAR_CLR
+            : BufferWithSlider.PENDING_DELIVERY_BAR_CLR);
+        m_reservation.Width(width).AbsolutePosition(left: left, nullSkipsClear: true);
+        m_reservation.Visible(width.IsPositive);
     }
 
     private void FillTooltip(Column body)
     {
         body.Clear();
         var title = m_removing ? L.Pickups : L.Deliveries;
-        body.Add(new Title(new LocStrFormatted(title.TranslatedString + " · " +
-            L.AssignedTrucks.TranslatedString + " " + m_count)).NoBorder());
-        var header = new Row(6.px()).AlignItemsCenter();
-        header.Add(new Label(L.Material.AsFormatted).FontBold().FlexGrow(1f));
+        var heading = TooltipRow();
+        heading.Add(new Title(title.AsFormatted).NoBorder().PaddingLeft(0.px()).MarginLeft(0.px()).TextLeftMiddle(),
+            new Label(L.AssignedTrucks.AsFormatted).TextLeftMiddle().MarginLeft(6.px()),
+            new Display(m_count.ToLocCached()).MinDigits(2).AlignTextLeft());
+        body.Add(heading);
+
+        var header = TooltipRow();
+        header.Add(new Label(L.Material.AsFormatted).TextLeftMiddle().FontBold().FlexGrow(1f));
         header.Add(Cell((m_removing ? L.Collected : L.Delivered).AsFormatted).FontBold());
         header.Add(Cell((m_removing ? L.Assigned : L.Incoming).AsFormatted).FontBold());
-        header.Add(Cell((m_removing ? L.Awaiting : L.Missing).AsFormatted).FontBold());
+        header.Add(Cell((m_removing ? L.Awaiting : L.Pending).AsFormatted).FontBold());
         body.Add(header);
         foreach (var item in m_rows)
         {
-            var line = new Row(6.px()).AlignItemsCenter();
-            var swatch = new UiComponent().Width(5.px()).Height(18.px());
-            swatch.Element.style.backgroundColor = ProductColor(item.Product);
-            line.Add(swatch, new Icon(item.Product, noTooltip: true).Size(24.px()),
-                new Label(item.Product.Strings.Name.AsFormatted).MinWidth(134.px()).FlexGrow(1f));
+            var line = TooltipRow();
+            line.Add(new Icon(item.Product, noTooltip: true).Size(24.px()),
+                new Label(item.Product.Strings.Name.AsFormatted).TextLeftMiddle().MinWidth(134.px()).FlexGrow(1f));
             line.Add(Cell((m_removing ? item.Total - item.Present : item.Present).ToLocCached()),
                 Cell(item.Assigned.ToLocCached()), Cell(item.Open(m_removing).ToLocCached()));
             body.Add(line);
         }
 
-        static Label Cell(LocStrFormatted value) => new Label(value).Width(96.px());
-    }
-
-    private static Color ProductColor(ProductProto product)
-    {
-        // Unit products frequently have no usable graphics tint. Keep their tiers distinct.
-        int rgb = product.Id.Value switch
-        {
-            "ConstructionParts" => 0xD6DBDF,
-            "ConstructionParts2" => 0xFFBD44,
-            "ConstructionParts3" => 0xF46954,
-            "ConstructionParts4" => 0x56A9FF,
-            "Steel" => 0x9CC1D6,
-            "Rubber" => 0x9C91AD,
-            "Electronics" => 0x61D581,
-            "Electronics2" => 0x47DCC8,
-            "Electronics3" => 0xB588FF,
-            "Electronics4" => 0xF886CC,
-            "Wood" => 0xCD9259,
-            "Iron" => 0xC0B6A9,
-            "Copper" => 0xEA8D58,
-            "ConcreteSlab" => 0xC8C5AB,
-            _ => 0
-        };
-        if (rgb != 0) return new Color32((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb, 255);
-        var tint = product.Graphics.Color;
-        if (!tint.IsEmpty && !tint.Equals(ColorRgba.Magenta))
-            return Color.Lerp(new Color32(tint.R, tint.G, tint.B, 255), Color.white, .22f);
-        uint hash = 0;
-        foreach (char c in product.Id.Value) hash = unchecked(31 * hash + c);
-        return Color.HSVToRGB(hash % 360 / 360f, .54f, .94f);
+        static Row TooltipRow() => new Row(6.px()).JustifyItemsStart().AlignItemsCenter();
+        static Label Cell(LocStrFormatted value) => new Label(value).TextLeftMiddle().Width(96.px());
     }
 }

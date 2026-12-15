@@ -268,9 +268,9 @@ BDT includes a **Legacy Belt Configurations** setting for designers who want Upd
 
 ### Material deliveries and pickups
 
-Select a building, upgrade, belt, pipe or railway track to see a thin materials line below construction progress. Each product gets a segment sized by quantity, with at least six pixels for small requirements. Dim color shows materials on site, bright color shows assigned deliveries (including trucks still heading to collect cargo), and the gap shows how much still needs a truck. The line disappears when all materials arrive.
+Select a building, upgrade, belt, pipe or railway track to see a narrow strip directly under the progress bar. It uses the same colors as storage. The green segment starts at the share of materials already delivered and covers the share assigned to trucks, including trucks still heading to collect cargo. The strip stays empty while no trucks are assigned and disappears when all materials arrive.
 
-During dismantling, dim color shows materials waiting for pickup, bright color shows assigned pickups and the gap shows what has left the site. Hover anywhere on the line for product icons, counts and the number of distinct trucks across the selection. Turn **Show material deliveries and pickups** off under **Player preferences** to hide both indicators.
+During dismantling, the pickup segment ends at the share of materials still on site. Hover anywhere on the strip for quantities by product and a count of distinct trucks across the selection. **Pending** shows how many units still need a delivery reservation. Turn off **Show material deliveries and pickups** under **Player preferences** to hide both indicators.
 
 ### Mod settings
 

@@ -15,7 +15,7 @@ internal static partial class BdtLocalization
     public static readonly LocStr MaterialIndicator =
         Loc.Str("DesignerToolkit.MaterialsMaterialIndicator", "Show material deliveries and pickups", "Construction material indicator.");
     public static readonly LocStr MaterialIndicatorDescription =
-        Loc.Str("DesignerToolkit.MaterialsMaterialIndicatorDescription", "Show materials on site and assigned to trucks below construction and deconstruction progress.", "Construction material indicator.");
+        Loc.Str("DesignerToolkit.MaterialsMaterialIndicatorDescription", "Show assigned deliveries and pickups below the progress bar. Hover over the strip for quantities by material.", "Construction material indicator.");
     public static readonly LocStr Deliveries =
         Loc.Str("DesignerToolkit.MaterialsDeliveries", "Incoming materials", "Construction material indicator.");
     public static readonly LocStr Pickups =
@@ -32,8 +32,8 @@ internal static partial class BdtLocalization
         Loc.Str("DesignerToolkit.MaterialsIncoming", "Incoming", "Construction material indicator.");
     public static readonly LocStr Assigned =
         Loc.Str("DesignerToolkit.MaterialsAssigned", "Assigned", "Construction material indicator.");
-    public static readonly LocStr Missing =
-        Loc.Str("DesignerToolkit.MaterialsMissing", "Missing", "Construction material indicator.");
+    public static readonly LocStr Pending =
+        Loc.Str("DesignerToolkit.MaterialsPending", "Pending", "Construction materials still waiting for a truck reservation.");
     public static readonly LocStr Awaiting =
         Loc.Str("DesignerToolkit.MaterialsAwaiting", "Unassigned", "Construction material indicator.");
 }
