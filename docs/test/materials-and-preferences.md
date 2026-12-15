@@ -45,7 +45,9 @@ Player preferences tab's reset availability.
 - Set pollution and radiation to zero, step up and enter a value directly.
   Verify that each reset arrow restores the value shown on hover.
 - Check that Restore defaults disables after the last change is reset. On
-  World settings, check the compact save button against the right edge.
+  World settings, open and cancel reset confirmation. Verify that the compact
+  save button stays on the same row at the right edge and remains available
+  when Restore defaults is disabled. Check a long translation such as German.
 
 - Compare the strip with storage at several UI scales. Check the inset,
   position and opacity. Hover an empty area of the strip on a mixed-material

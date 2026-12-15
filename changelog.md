@@ -6,7 +6,7 @@ This private changelog tracks in-progress and alpha changes for maintainers and 
 
 - Restore the 0–360 day range for pollution and radiation on both settings tabs. Missing upper bounds clamped edits to zero and rejected nonzero resets.
 
-- Keep reset arrows in a dedicated margin, disable Restore defaults when no editable setting differs from its target and right-align the compact Save as new world defaults button.
+- Keep reset arrows in a dedicated margin and disable Restore defaults when no editable setting differs from its target. Place the compact Save as new world defaults button at the right end of the reset row.
 
 - Remove the migrated external settings file only after a later game launch verifies the file, imported preferences and reset markers.
 

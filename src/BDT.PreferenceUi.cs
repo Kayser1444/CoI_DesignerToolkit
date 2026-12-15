@@ -111,19 +111,21 @@ internal static partial class DesignerToolkitSettings
                 if (page == Page.Player) RememberFolder("");
                 s_preferences.Flush();
             });
-        root.Add(restore.Enabled(HasChanges(page)));
+        var actions = new Row(2.pt()).AlignItemsCenter().JustifyItemsSpaceBetween();
+        root.Add(actions);
+        actions.Add(restore.NoShrink().Enabled(HasChanges(page)));
         root.Observe(() => HasChanges(page)).Do(changed => restore.Enabled(changed));
         if (page == Page.World)
         {
             var status = new Label(LocStrFormatted.Empty);
-            root.Add(new ButtonText(Button.Primary, L.SaveDefaults.AsFormatted, () =>
+            actions.Add(new ButtonText(Button.Primary, L.SaveDefaults.AsFormatted, () =>
             {
                 // Startup-only fields have their own editor. Never copy transient orders or entity state.
                 foreach (var item in s_settings)
                     if (item.Scope == Scope.World) Apply(Page.Defaults, item, item.Current());
                 s_preferences.Flush();
                 status.Value(L.SavedDefaults.AsFormatted);
-            }).Compact().AlignSelfEnd());
+            }).Compact().FlexShrink(1f).TextOverflow(TextOverflow.Wrap));
             root.Add(status.AlignSelfEnd());
         }
         return root;
