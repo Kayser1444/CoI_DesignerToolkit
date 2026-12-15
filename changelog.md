@@ -2,6 +2,8 @@
 
 This private changelog tracks in-progress and alpha changes for maintainers and testers. Public release notes still live in `changelog.txt` and are updated only when packaging or releasing.
 
+## v0.15.2 [unreleased]
+
 ## v0.15.1 [released]
 
 - Identify a game launch with a GUID during settings migration, removing the need to read the game process ID and start time.
