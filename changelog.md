@@ -4,6 +4,8 @@ This private changelog tracks in-progress and alpha changes for maintainers and 
 
 ## v0.15.1 [unreleased]
 
+- Identify a game launch with a GUID during settings migration, removing the need to read the game process ID and start time.
+
 ## v0.15.0 [released]
 
 - Restore the 0–360 day range for pollution and radiation on both settings tabs. Missing upper bounds clamped edits to zero and rejected nonzero resets.

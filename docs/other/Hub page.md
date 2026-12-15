@@ -387,6 +387,8 @@ Hover over a changed setting's arrow to see the value it will restore. World set
 
 BDT automatically imports settings from `ModConfigs/DesignerToolkit/BDTsettings.json` into player preferences. It removes the old file only after a later launch verifies the imported values and confirms that the file is unchanged.
 
+Starting with 0.15.1, BDT uses a random identifier to tell a game restart from a save reload. It no longer reads the game's process ID or start time for this check.
+
 ## 📌 Notes
 
 - Compatible with vanilla saves.

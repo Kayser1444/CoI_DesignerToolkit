@@ -1,3 +1,7 @@
+v0.15.1 | 2026-12-15
+
+* BDT now uses a random identifier for each game launch when migrating settings. It no longer reads the game's process ID or start time
+
 v0.15.0 | 2026-12-15
 
 * See assigned material deliveries and pickups just below the progress bar on buildings, upgrades, belts, pipes and railway tracks
