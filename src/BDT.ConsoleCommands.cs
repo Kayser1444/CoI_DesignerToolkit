@@ -38,6 +38,6 @@ public sealed class BdtConsoleCommands
         if (!DesignerToolkitSettings.TrySetPollutionGlowColor(value, out string error))
             return $"[BDT] {error}";
 
-        return $"[BDT] Pollution glow color set to {DesignerToolkitSettings.FormatPollutionGlowColor()}. It will be saved with the current game.";
+        return $"[BDT] Pollution glow color set to {DesignerToolkitSettings.FormatPollutionGlowColor()}. This preference applies to all worlds.";
     }
 }

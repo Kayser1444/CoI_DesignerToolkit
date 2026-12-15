@@ -4,6 +4,8 @@ This private changelog tracks in-progress and alpha changes for maintainers and 
 
 ## v0.14.1 [unreleased]
 
+- Separate player preferences, world settings and new-world defaults. Migrate personal choices to PlayerPrefs and add per-setting resets and confirmed bulk resets.
+
 ## v0.14.0 [released]
 
 - Add Quick replace for connectors, sorters, balancers and lifts over belts, existing buildings and construction ghosts. Check each group’s external connections and preview available, pending and incompatible ports.

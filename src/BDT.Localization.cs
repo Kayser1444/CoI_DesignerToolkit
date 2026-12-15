@@ -10,7 +10,7 @@ using Mafi.Localization;
 
 namespace CoIDesignerToolkit;
 
-internal static class BdtLocalization
+internal static partial class BdtLocalization
 {
     public static LocStr ModName =
         Loc.Str("DesignerToolkit.ModName", "Blueprint Designer's Toolkit", "Blueprint Designer's Toolkit mod name.");

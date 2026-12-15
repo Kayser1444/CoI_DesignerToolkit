@@ -105,7 +105,7 @@ public sealed class DesignerToolkitMod : IMod, IDisposable
         // Enabling it can hide a vanilla blueprint portability issue from authors.
         // BlueprintTransportExactPasteFix.ApplyPatches(m_harmony);
         BlueprintRecycleBin.ApplyPatches(m_harmony);
-        FolderPersistence.ApplyPatches(m_harmony, JsonConfig);
+        FolderPersistence.ApplyPatches(m_harmony);
         BlueprintStats.ApplyPatches(m_harmony);
         BlueprintExport.ApplyPatches(m_harmony);
         NormalizeSymmetric.ApplyPatches(m_harmony);
@@ -159,7 +159,8 @@ public sealed class DesignerToolkitMod : IMod, IDisposable
         m_settingsStateStore = ModStateJsonStores.CreateDefault(JsonConfig, DesignerToolkitSettings.SettingsStateConfigKey);
         DesignerToolkitSettings.SetDifficultyConfig(resolver.Resolve<Mafi.Core.Game.GameDifficultyConfig>());
         DesignerToolkitSettings.Initialize(JsonConfig, m_settingsStateStore,
-            resolver.Resolve<IFileSystemHelper>().GameDataRootDirPath, gameWasLoaded);
+            resolver.Resolve<IFileSystemHelper>().GameDataRootDirPath, gameWasLoaded, m_legacyConfig);
+        m_legacyConfig = null;
         DesignerToolkitSettings.SetBlueprintsLibraryProvider(() => resolver.Resolve<Mafi.Core.Entities.Blueprints.BlueprintsLibrary>());
         CompletedBuildingCut.Initialize(resolver, ModStateJsonStores.CreateDefault(JsonConfig, BuildingMoveOrders.StateConfigKey));
         m_gameLoopEvents.SyncUpdate.AddNonSaveable(this, CompletedBuildingCut.RefreshAvailabilityIfChanged);
@@ -296,13 +297,17 @@ public sealed class DesignerToolkitMod : IMod, IDisposable
             resolver.Resolve<HudController>(),
             resolver.Resolve<UiRoot>(),
             resolver.Resolve<IRootEscapeManager>());
-        ModSettings.RegisterTab(DesignerToolkitSettings.BuildSettingsTab(resolver));
+        DesignerToolkitSettings.RegisterTabs();
 
         InitializeNewGameOptions(resolver, gameWasLoaded);
     }
 
+    private Dict<string, object>? m_legacyConfig;
+
     public void MigrateJsonConfig(VersionSlim savedVersion, Dict<string, object> savedValues)
     {
+        // Vanilla drops keys removed from the shipped schema after this callback.
+        m_legacyConfig = savedValues;
     }
 
     public void Dispose()
@@ -483,7 +488,6 @@ public sealed class DesignerToolkitMod : IMod, IDisposable
         IGameLoopEvents gameLoopEvents = resolver.Resolve<IGameLoopEvents>();
         gameLoopEvents.RegisterRendererInitState(this, () =>
         {
-            DesignerToolkitSettings.LoadFromStore();
             s_log.Info($"New game initialization (renderer init): startNewGamePaused={startNewGamePaused}, saveGameOnFirstDayAs='{saveGameOnFirstDayAs}', gameWasLoaded={gameWasLoaded}, isFirstUnpausePending={DesignerToolkitSettings.IsFirstUnpausePending}");
 
             if (!gameWasLoaded && startNewGamePaused)

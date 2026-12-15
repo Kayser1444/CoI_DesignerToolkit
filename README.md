@@ -54,7 +54,7 @@ This is meant for the usual blueprint-authoring loop: find a small mistake, fix 
 
 BDT remembers the last blueprint book folder you opened and restores it the next time the blueprint window is created.
 
-The folder path is stored in `config.json`. If a folder is renamed or removed, BDT gracefully falls back to the deepest folder it can still find.
+The last folder follows your player profile across worlds. If a folder is renamed or removed, BDT gracefully falls back to the deepest folder it can still find.
 
 ### Blueprint recycle bin
 
@@ -271,7 +271,13 @@ BDT adds a mod settings panel for feature toggles, hotkeys, Markdown export beha
 
 When **Free look mode** uses Alt, Shift, or Ctrl alone, the same modifier can still be used in keyboard shortcuts. Free look retains control during mouse gestures.
 
-Settings are stored per save. **Save as config** also stores defaults for future worlds in `%APPDATA%\Captain of Industry\ModConfigs\DesignerToolkit\BDTsettings.json` on Windows. The shipped `config.json` declares the available settings and built-in defaults. Designer Toolkit imports customized defaults from an older install when the old file is still available.
+- **Player preferences** follow you across worlds. These include building tools, Markdown formatting, overlay colors and the blueprint recycle bin.
+- **World settings** remember active overlays, pollution filters, averaging periods, the height limit, legacy belt configurations and Sandbox instant build. **Save as new world defaults** copies these choices for future games.
+- **New world defaults** lets you edit those defaults, the initial pause and the first save name independently. A non-default choice in vanilla's setup screen takes precedence. Selecting the shipped value is indistinguishable from leaving it untouched.
+
+Hover the reset arrow on a changed row to see its target. World settings reset to your preferred defaults. The other tabs reset to factory values. Bulk resets require confirmation and leave shortcuts, entity settings and active orders alone.
+
+BDT stores personal choices and new-world overrides in PlayerPrefs. It reads legacy `ModConfigs/DesignerToolkit/BDTsettings.json` values once, then falls back to the first existing save for missing personal preferences. It leaves the old file and the shipped `config.json` untouched.
 
 ### Blueprint decoder tool
 

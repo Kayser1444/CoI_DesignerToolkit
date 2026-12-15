@@ -18,22 +18,19 @@ using CoI.AutoHelpers.Logging;
 namespace CoIDesignerToolkit;
 
 /// <summary>
-/// Persists the last-open folder in the blueprint book to config.json and
+/// Persists the last-open folder in the blueprint book in PlayerPrefs and
 /// restores it when the window is constructed.
 /// </summary>
 internal static class FolderPersistence
 {
     private static readonly ModLogger s_log = new ModLogger("BDT.FolderPersist");
 
-    internal const string CONFIG_KEY = "last_blueprint_folder";
     private const char PATH_SEP = '>';
 
-    private static ModJsonConfig? s_config;
     private static MethodInfo? s_setFolderMethod;
 
-    internal static void ApplyPatches(Harmony harmony, ModJsonConfig config)
+    internal static void ApplyPatches(Harmony harmony)
     {
-        s_config = config;
 
         try
         {
@@ -80,12 +77,12 @@ internal static class FolderPersistence
         try
         {
             s_log.Info("CtorPostfix: entered");
-            if (s_config == null || s_setFolderMethod == null)
+            if (s_setFolderMethod == null)
             {
-                s_log.Warning("CtorPostfix: s_config or s_setFolderMethod is null — aborting");
+                s_log.Warning("CtorPostfix: s_setFolderMethod is null — aborting");
                 return;
             }
-            string savedPath = s_config.GetString(CONFIG_KEY, "");
+            string savedPath = DesignerToolkitSettings.LastFolder;
             s_log.Info($"CtorPostfix: savedPath='{savedPath}'");
             if (string.IsNullOrEmpty(savedPath))
                 return;
@@ -110,16 +107,14 @@ internal static class FolderPersistence
         }
     }
 
-    // Runs after setFolder completes. Serializes the new CurrentFolder path to config.
+    // Runs after setFolder completes. Serializes the new CurrentFolder path to PlayerPrefs.
     private static void SetFolderPostfix(object __instance)
     {
         try
         {
-            if (s_config == null) return;
             BlueprintsLibrary library = GameApiCompat.GetBlueprintsLibrary(__instance);
             string path = BuildPath(GameApiCompat.GetCurrentFolder(__instance), library.Root);
-            bool ok = s_config.TrySetValue(CONFIG_KEY, path, out string err);
-            s_log.Info($"SetFolderPostfix: saved path='{path}', ok={ok}" + (ok ? "" : $", err={err}"));
+            DesignerToolkitSettings.RememberFolder(path);
         }
         catch (Exception ex)
         {

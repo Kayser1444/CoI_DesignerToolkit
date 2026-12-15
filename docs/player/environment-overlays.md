@@ -14,7 +14,7 @@ Radiation sources include supported machines and storage buffers, connectors, li
 
 Labels use the translationless `#N.D#` format. With the glow option enabled, the configurable heat-map glow is applied to the source entity or vehicle, not to the label. Stronger sources receive a proportionally stronger glow relative to the strongest currently visible source; the radiation heat map uses zero as its baseline.
 
-The pollution glow color defaults to white. Set `pollution_glow_color` in BDT's `config.json` to `white`, `brown`, `purple`, or a six-digit RGB value such as `#8B4513`. During a game, use `bdt_set_pollution_glow_color white|brown|purple|#RRGGBB`; omitting the value reports the current color. The command changes the current game's setting immediately, and it is saved with the BDT settings state.
+Choose **Pollution glow color** under **Player preferences** or run `bdt_set_pollution_glow_color white|brown|purple|#RRGGBB`. Omit the value to see the current color. The color applies to all worlds and defaults to white. Visibility, source filters and averaging periods stay with each save.
 
 ### Settings
 
