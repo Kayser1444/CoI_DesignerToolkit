@@ -176,6 +176,8 @@ Press `Esc` to drop the selection. Demolition already ordered continues. Press `
 
 ### 🔄 Quick replace
 
+![image.png](/content-images/5a4d38c0deec979320cc1f98b36145f194feb176546c91b32c4e51a35f910dc0/image.png)*Quick build allows queueing a build after a demolish.*
+
 Place a connector, balancer, sorter or lift over an existing belt, building of one of these types, or construction ghost. A single belt end works too. Each replacement group must keep all connections to the outside. Internal connections may change.
 
 Green plugs connect immediately. Amber plugs connect after replacement. Red plugs show incompatible ports. A red building preview marks an invalid group and highlights any outside ports that would lose their connection. Hold `Shift` to skip invalid groups. One `Ctrl+Z` undoes the successful parts of a paste together.
