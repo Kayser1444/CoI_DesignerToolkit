@@ -7,7 +7,7 @@ BDT can remove disconnected belts, pipes, lifts, balancers, connectors, and sort
 - `Alt+Del`: arm transport cleanup mode by default
 - `Esc` or right-click: cancel the armed mode
 
-The tool hotkey can be changed in BDT's mod settings or seeded through `config.json`. In mod settings, click a keybinding field to edit it or right-click the field to clear it.
+Change the shortcut under **Settings | Controls**.
 
 After arming the mode, drag a rectangle over the entities you want to check. Eligible entities highlight red, and the HUD lists their names and counts. Release the mouse over the world to remove the selection.
 

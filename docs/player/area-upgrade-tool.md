@@ -8,7 +8,7 @@ BDT can upgrade or downgrade matching buildings inside a dragged screen rectangl
 - `Ctrl+PgDn`: arm area downgrade mode by default
 - `Esc` or right-click: cancel the armed mode
 
-The tool hotkeys can be changed in BDT's mod settings or seeded through `config.json`. In mod settings, click a keybinding field to edit it or right-click the field to clear it.
+Change the shortcuts under **Settings | Controls**.
 
 After arming a mode, drag a rectangle over buildings in the world. BDT immediately starts and finishes the matching upgrades or downgrades without materials, workers, or unity.
 

@@ -118,9 +118,9 @@ public static partial class Program
                 return spec.Color;
             }
             if (pendingFirst) Lookup(replacement);
-            Check(Lookup(normal).Equals(normal.Color), "ordinary belt plug inherited amber from Quick replace");
+            Check(Lookup(normal).Equals(normal.Color), "ordinary belt plug inherited blue from Quick replace");
             Check(Lookup(replacement).Equals(normal.Color), "pending icon must request the unmodified vanilla material");
-            Check(!pending.HighlightColor!.Value.Equals(IoPortsRenderer.HIGHLIGHT_OK), "pending highlight must remain distinct");
+            Check(pending.HighlightColor!.Value.Equals(new ColorRgba(48, 120, 255)), "pending highlight must be blue");
         }
         Console.WriteLine("PASS: ordinary belt plugs stay green in both icon cache orders.");
     }

@@ -101,7 +101,7 @@
   ],
   [
     "DesignerToolkit.QuickReplaceDescription",
-    "Ersetze Transportwege durch Verbinder, Ausgleicher, Sortierer oder Aufzüge. Grüne Stecker verbinden sich sofort, gelbe nach dem Austausch. Bei roten Steckern ist keine Verbindung möglich."
+    "Ersetze Transportwege durch Verbinder, Ausgleicher, Sortierer oder Aufzüge. Grüne Stecker verbinden sich sofort, blaue nach dem Austausch. Bei roten Steckern ist keine Verbindung möglich."
   ],
   [
     "DesignerToolkit.NormalizeSymmetric",
@@ -384,20 +384,8 @@
     "Stellt die globalen Mod-Standardwerte für alle Einstellungen wieder her."
   ],
   [
-    "DesignerToolkit.SettingsSaveAsGlobal",
-    "Als config.json speichern"
-  ],
-  [
-    "DesignerToolkit.SettingsSaveAsGlobalTooltip",
-    "Speichert diese Einstellungen in BDTsettings.json. Sie werden als Standardwerte für alle neuen Spiele verwendet."
-  ],
-  [
     "DesignerToolkit.SettingsRestoredDefaults",
     "Eingebaute Standardwerte im Speicher wiederhergestellt."
-  ],
-  [
-    "DesignerToolkit.SettingsSavedToConfig",
-    "In BDTsettings.json gespeichert."
   ],
   [
     "DesignerToolkit.SettingsSaveFailed",
@@ -986,5 +974,133 @@
   [
     "DesignerToolkit.GroundwaterTrackingNotice",
     "Aufzeichnung läuft ({0}/{1} Monate erfasst)"
+  ],
+  [
+    "DesignerToolkit.PreferencePlayer",
+    "Spielereinstellungen"
+  ],
+  [
+    "DesignerToolkit.PreferenceWorld",
+    "Welteinstellungen"
+  ],
+  [
+    "DesignerToolkit.PreferenceDefaults",
+    "Vorgaben für neue Welten"
+  ],
+  [
+    "DesignerToolkit.PreferenceSaveDefaults",
+    "Als Standard für neue Welten speichern"
+  ],
+  [
+    "DesignerToolkit.PreferenceSavedDefaults",
+    "Vorgaben für neue Welten gespeichert."
+  ],
+  [
+    "DesignerToolkit.PreferenceConfirmReset",
+    "Zurücksetzen bestätigen"
+  ],
+  [
+    "DesignerToolkit.PreferenceCancel",
+    "Abbrechen"
+  ],
+  [
+    "DesignerToolkit.PreferenceResetValue",
+    "Auf Standardwert zurücksetzen"
+  ],
+  [
+    "DesignerToolkit.PreferenceOn",
+    "Ein"
+  ],
+  [
+    "DesignerToolkit.PreferenceOff",
+    "Aus"
+  ],
+  [
+    "DesignerToolkit.PreferenceBlank",
+    "Deaktiviert"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsStartupHeading",
+    "Welterstellung"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsStartPaused",
+    "Pausiert starten"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsStartPausedDescription",
+    "Pausiert das Spiel zu Beginn einer neuen Partie."
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsInitialSaveName",
+    "Name des ersten Spielstands"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsInitialSaveNameDescription",
+    "Speichert beim ersten Aufheben der Pause. Zum Deaktivieren leer lassen."
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsThroughputHeatmapDescription",
+    "Lege fest, wie Durchsatzwerte eingefärbt werden."
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsPollutionGlowColor",
+    "Leuchtfarbe der Verschmutzungsanzeige"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsPollutionGlowColorDescription",
+    "Gib white, brown, purple oder #RRGGBB ein."
+  ],
+  [
+    "DesignerToolkit.PreferenceInvalid",
+    "Gib einen gültigen Wert ein."
+  ],
+  [
+    "DesignerToolkit.MaterialsMaterialIndicator",
+    "Materiallieferungen und -abholungen anzeigen"
+  ],
+  [
+    "DesignerToolkit.MaterialsMaterialIndicatorDescription",
+    "Zeigt zugewiesene Lieferungen und Abholungen unter dem Fortschrittsbalken an. Bewege den Mauszeiger über den Streifen, um die Mengen je Material zu sehen."
+  ],
+  [
+    "DesignerToolkit.MaterialsDeliveries",
+    "Eingehende Materialien"
+  ],
+  [
+    "DesignerToolkit.MaterialsPickups",
+    "Materialabholung"
+  ],
+  [
+    "DesignerToolkit.MaterialsAssignedTrucks",
+    "Zugewiesene Lastwagen"
+  ],
+  [
+    "DesignerToolkit.MaterialsMaterial",
+    "Material"
+  ],
+  [
+    "DesignerToolkit.MaterialsDelivered",
+    "Geliefert"
+  ],
+  [
+    "DesignerToolkit.MaterialsCollected",
+    "Abgeholt"
+  ],
+  [
+    "DesignerToolkit.MaterialsIncoming",
+    "Unterwegs"
+  ],
+  [
+    "DesignerToolkit.MaterialsAssigned",
+    "Zugewiesen"
+  ],
+  [
+    "DesignerToolkit.MaterialsPending",
+    "Ausstehend"
+  ],
+  [
+    "DesignerToolkit.MaterialsAwaiting",
+    "Nicht zugewiesen"
   ]
 ]

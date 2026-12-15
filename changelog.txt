@@ -1,3 +1,15 @@
+v0.15.0 | 2026-12-15
+
+* See assigned material deliveries and pickups just below the progress bar on buildings, upgrades, belts, pipes and railway tracks
+* Hover over the strip for a breakdown by material and a live count of assigned trucks. **Pending** shows how many units still need a truck
+* Turn both indicators on or off under **Player preferences**
+* **Player preferences** now carry your tool choices, overlay colors, display formats and last blueprint folder across worlds
+* **World settings** keep overlay visibility, filters, averaging periods, legacy belts and Sandbox instant build with each save
+* Use **Save as new world defaults** to reuse world settings in future games. Set the initial pause and first save name under **New world defaults**
+* Reset a changed setting with its arrow or restore an entire tab after confirmation
+* BDT imports your previous settings automatically and removes the old settings file only after verifying the migration on a later launch
+* Blue plugs in **Quick replace** show connections that will become available after replacement
+
 v0.14.0 | 2026-12-08
 
 * Added **Quick replace** for placing connectors, balancers, sorters and lifts over belts or other supported buildings while preserving outside connections

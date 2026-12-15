@@ -5,9 +5,9 @@ Layout Box Mode provides a 3D visualization overlay that helps designers see the
 ## Controls
 
 - `Alt + B` (default): Toggles Layout Box Mode on and off.
-- The mode can also be toggled via the Mod Settings window (under **LAYOUT**).
+- Toggle the overlay for the current save under **World settings**.
 
-These hotkeys and options can be customized in BDT's mod settings or configured in `config.json`.
+Change the shortcut under **Settings | Controls**. Choose the starting visibility for future games under **New world defaults**.
 
 ## Visual Elements
 

@@ -20,6 +20,7 @@ Some BDT features are useful in normal play. Features considered cheats require 
 - [⚡ Instant build mode](#instant-build-mode)
 - [✂️ Cut buildings](#cut-buildings)
 - [🔄 Quick replace](#quick-replace)
+- [🚚 Material deliveries and pickups](#material-deliveries-and-pickups)
 - [🔍 Infinite zoom](#infinite-zoom)
 - [🔗 Match transport tier](#match-transport-tier)
 - [🎨 Pre-color pipes](#pre-color-pipes)
@@ -54,7 +55,7 @@ This is meant for the usual blueprint-authoring loop: find a small mistake, fix 
 
 ![remembered-blueprint-folder.png](/content-images/bd11e3f67062aa6a456a334fd50decd89667a29c4f4eda166bfff902f968fc91/remembered-blueprint-folder.png)
 
-BDT remembers the last blueprint book folder you opened and restores it the next time the blueprint window is created. The folder path is stored in the vanilla save file. This allows you to store different currently open blueprint book page in different save games.
+The blueprint book reopens in the last folder you used, even when you switch worlds. If you rename or remove that folder, BDT opens the closest parent folder it can find.
 
 ### ↩️ Undo place blueprint
 
@@ -180,11 +181,19 @@ Press `Esc` to drop the selection. Demolition already ordered continues. Press `
 
 Place a connector, balancer, sorter or lift over an existing belt, building of one of these types, or construction ghost. A single belt end works too. Each replacement group must keep all connections to the outside. Internal connections may change.
 
-Green plugs connect immediately. Amber plugs connect after replacement. Red plugs show incompatible ports. A red building preview marks an invalid group and highlights any outside ports that would lose their connection. Hold `Shift` to skip invalid groups. One `Ctrl+Z` undoes the successful parts of a paste together.
+Green plugs connect immediately. Blue plugs connect after replacement. Red plugs show incompatible ports. A red building preview marks an invalid group and highlights any outside ports that would lose their connection. Hold `Shift` to skip invalid groups. One `Ctrl+Z` undoes the successful parts of a paste together.
 
 BDT queues construction after normal demolition. The queue survives reloading with BDT enabled. A new obstacle cancels the affected group and stops its pending demolitions. Undo can restore parts already removed.
 
 Direct placement respects rotation and reflection. A blueprint can reconfigure an equivalent building in place. In Sandbox, **Instant build** also applies cosmetic rotations and flips. Copied settings take precedence. When you exclude settings, same-type replacements keep priorities on the same physical ports and other buildings use the game defaults.
+
+### 🚚 Material deliveries and pickups
+
+Select a building, upgrade, belt, pipe or railway track. The thin strip under the progress bar works like the one on storage. Green starts where delivered materials end and shows the share assigned to trucks. During demolition, the strip shows assigned pickups.
+
+Hover anywhere on the strip to see quantities by material and a live count of assigned trucks. **Pending** shows how many units still need a delivery reservation. A truck serving several sections counts once.
+
+Both indicators are on by default. To hide them, turn off **Show material deliveries and pickups** under **Player preferences**.
 
 ### 🔍 Infinite zoom
 
@@ -208,7 +217,7 @@ Enable **Pre-color pipes** under **BUILD BEHAVIORS** in Mod Settings. The affect
 
 Press `Alt+Del` and drag an area to preview which entities will be demolished. The preview shows the selected entities and their counts by type. Cleanup picks up disconnected belts and pipes, along with lifts, balancers, connectors, and sorters with fewer than two connected ports. To keep input and output transports out of the selection, terminate them with a source or sink.
 
-The hotkey can be changed in BDT's mod settings under **TRANSPORT CLEANUP**.
+Change the shortcut under **Settings | Controls**.
 
 Migrated from Moriarty's Utilities++, with permission. (Thanks @Mori!)
 
@@ -245,7 +254,7 @@ The **Transport visibility** policy has three modes:
 - **Medium** (default): a majority of the inflection points must be at or below the threshold layer.
 - **High**: at least one inflection point must be at or below the threshold layer.
 
-These hotkeys can be customized in BDT's mod settings under **HEIGHT FILTER** or in the vanilla **Settings | Controls** menu. The transport and pillar visibility modes are configured in BDT's mod settings. Hidden entities are protected from selection to prevent accidental demolition or interaction.
+Change shortcuts under **Settings | Controls**. Each world remembers its height limit. Choose how transports and pillars respond to the filter under **Player preferences**. Hidden entities are protected from selection to prevent accidental demolition or interaction.
 
 The **Pillar visibility** mode controls how support pillars respond to height filtering:
 
@@ -343,7 +352,7 @@ This allows you to test your designs thoroughly before capturing the blueprint.
 
 ![image.png](/content-images/a0db078ba7b3b8e3eb9344de8f0b42b07db4e840078c19c9af54decd9c2ec688/image.png)
 
-The Mod Settings menu now features an option to enable Update 1 style transport construction. Turning on "Allow curvy incline belts" permits transports to turn and incline/decline on the exact same tile, restoring the ability to build tight, curvy vertical belts.
+Turn on **Allow curvy incline belts** under **World settings** to let a transport turn and change height on the same tile, as in Update 1. Each world remembers its own choice.
 
 Before, U1-style belts were only possible to integrate in modern designs through tedious copy-pasting from an older blueprint or save file.
 
@@ -370,9 +379,13 @@ BDT adds a **Mod Settings** panel, accessible from the top-right **M** button in
 | **English separators** | Force English separators everywhere |
 | **Local separators** | Force current-language separators everywhere |
 
-Settings are stored per save file. **Save as config** writes your defaults to `ModConfigs/DesignerToolkit/BDTsettings.json`, outside the mod installation. BDT uses these defaults for new games and saves without stored BDT settings.
+- **Player preferences** follow you across worlds. Choose your building tools, Markdown format, overlay colors and whether throughput appears as a number or a percentage.
+- **World settings** stay with each save. These include active overlays, pollution filters, averaging periods, height limits, legacy belts and Sandbox instant build. Use **Save as new world defaults** to reuse those choices in future games.
+- **New world defaults** lets you change those starting values, the initial pause and the first save name. A non-default choice on the game's setup screen takes precedence.
 
-The **Throughput** settings control the global overlay, overlay hotkey, default averaging period, heat-map mode, colorblind-friendly colors, percent display, and the Throughput Area Tool hotkey.
+Hover over a changed setting's arrow to see the value it will restore. World settings reset to your preferred defaults. The other tabs reset to their original values. Resetting a whole tab requires confirmation.
+
+BDT automatically imports settings from `ModConfigs/DesignerToolkit/BDTsettings.json` into player preferences. It removes the old file only after a later launch verifies the imported values and confirms that the file is unchanged.
 
 ## 📌 Notes
 

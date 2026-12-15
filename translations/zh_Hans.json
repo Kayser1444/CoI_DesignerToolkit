@@ -101,7 +101,7 @@
   ],
   [
     "DesignerToolkit.QuickReplaceDescription",
-    "用连接器、平衡器、分拣器或升降机替换运输线路。绿色插头表示可立即连接，琥珀色表示替换后可连接，红色表示无法连接。"
+    "用连接器、平衡器、分拣器或升降机替换运输线路。绿色插头表示可立即连接，蓝色表示替换后可连接，红色表示无法连接。"
   ],
   [
     "DesignerToolkit.NormalizeSymmetric",
@@ -384,20 +384,8 @@
     "恢复所有设置的全局模组默认值。"
   ],
   [
-    "DesignerToolkit.SettingsSaveAsGlobal",
-    "保存为 config.json"
-  ],
-  [
-    "DesignerToolkit.SettingsSaveAsGlobalTooltip",
-    "将这些设置保存到 BDTsettings.json。它们将用作所有新游戏的默认设置。"
-  ],
-  [
     "DesignerToolkit.SettingsRestoredDefaults",
     "已在内存中恢复内置默认值。"
-  ],
-  [
-    "DesignerToolkit.SettingsSavedToConfig",
-    "已保存到 BDTsettings.json。"
   ],
   [
     "DesignerToolkit.SettingsSaveFailed",
@@ -986,5 +974,133 @@
   [
     "DesignerToolkit.GroundwaterTrackingNotice",
     "正在记录（已记录 {0}/{1} 个月）"
+  ],
+  [
+    "DesignerToolkit.PreferencePlayer",
+    "玩家偏好"
+  ],
+  [
+    "DesignerToolkit.PreferenceWorld",
+    "世界设置"
+  ],
+  [
+    "DesignerToolkit.PreferenceDefaults",
+    "新世界默认设置"
+  ],
+  [
+    "DesignerToolkit.PreferenceSaveDefaults",
+    "保存为新世界的默认设置"
+  ],
+  [
+    "DesignerToolkit.PreferenceSavedDefaults",
+    "已保存新世界的默认设置。"
+  ],
+  [
+    "DesignerToolkit.PreferenceConfirmReset",
+    "确认重置"
+  ],
+  [
+    "DesignerToolkit.PreferenceCancel",
+    "取消"
+  ],
+  [
+    "DesignerToolkit.PreferenceResetValue",
+    "恢复默认值"
+  ],
+  [
+    "DesignerToolkit.PreferenceOn",
+    "开启"
+  ],
+  [
+    "DesignerToolkit.PreferenceOff",
+    "关闭"
+  ],
+  [
+    "DesignerToolkit.PreferenceBlank",
+    "已禁用"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsStartupHeading",
+    "创建世界"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsStartPaused",
+    "开局时暂停"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsStartPausedDescription",
+    "开始新游戏时自动暂停。"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsInitialSaveName",
+    "首次存档名称"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsInitialSaveNameDescription",
+    "首次解除暂停时保存游戏。留空可禁用此功能。"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsThroughputHeatmapDescription",
+    "选择吞吐量数值的着色方式。"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsPollutionGlowColor",
+    "污染高亮颜色"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsPollutionGlowColorDescription",
+    "输入 white、brown、purple 或 #RRGGBB。"
+  ],
+  [
+    "DesignerToolkit.PreferenceInvalid",
+    "请输入有效值。"
+  ],
+  [
+    "DesignerToolkit.MaterialsMaterialIndicator",
+    "显示物资运送和回收情况"
+  ],
+  [
+    "DesignerToolkit.MaterialsMaterialIndicatorDescription",
+    "在进度条下方显示已分配给卡车的运送和回收任务。将鼠标悬停在细条上可查看各类物资的数量。"
+  ],
+  [
+    "DesignerToolkit.MaterialsDeliveries",
+    "运入物资"
+  ],
+  [
+    "DesignerToolkit.MaterialsPickups",
+    "物资回收"
+  ],
+  [
+    "DesignerToolkit.MaterialsAssignedTrucks",
+    "被指派的卡车"
+  ],
+  [
+    "DesignerToolkit.MaterialsMaterial",
+    "物资"
+  ],
+  [
+    "DesignerToolkit.MaterialsDelivered",
+    "已送达"
+  ],
+  [
+    "DesignerToolkit.MaterialsCollected",
+    "已回收"
+  ],
+  [
+    "DesignerToolkit.MaterialsIncoming",
+    "运送中"
+  ],
+  [
+    "DesignerToolkit.MaterialsAssigned",
+    "已分配"
+  ],
+  [
+    "DesignerToolkit.MaterialsPending",
+    "待分配"
+  ],
+  [
+    "DesignerToolkit.MaterialsAwaiting",
+    "未分配"
   ]
 ]

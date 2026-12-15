@@ -101,7 +101,7 @@
   ],
   [
     "DesignerToolkit.QuickReplaceDescription",
-    "Substitua trechos de transporte por conectores, distribuidores, classificadores ou elevadores. Os plugues verdes se conectam na hora e os amarelos após a substituição. Os vermelhos não podem se conectar."
+    "Substitua trechos de transporte por conectores, distribuidores, classificadores ou elevadores. Os plugues verdes se conectam na hora e os azuis após a substituição. Os vermelhos não podem se conectar."
   ],
   [
     "DesignerToolkit.NormalizeSymmetric",
@@ -384,20 +384,8 @@
     "Restaurar os padrões globais do mod para todas as configurações."
   ],
   [
-    "DesignerToolkit.SettingsSaveAsGlobal",
-    "Salvar como config.json"
-  ],
-  [
-    "DesignerToolkit.SettingsSaveAsGlobalTooltip",
-    "Salvar estas configurações em BDTsettings.json. Elas serão usadas como padrão para todos os novos jogos."
-  ],
-  [
     "DesignerToolkit.SettingsRestoredDefaults",
     "Padrões internos restaurados na memória."
-  ],
-  [
-    "DesignerToolkit.SettingsSavedToConfig",
-    "Salvo em BDTsettings.json."
   ],
   [
     "DesignerToolkit.SettingsSaveFailed",
@@ -986,5 +974,133 @@
   [
     "DesignerToolkit.GroundwaterTrackingNotice",
     "Monitoramento em andamento ({0}/{1} meses registrados)"
+  ],
+  [
+    "DesignerToolkit.PreferencePlayer",
+    "Preferências do jogador"
+  ],
+  [
+    "DesignerToolkit.PreferenceWorld",
+    "Configurações do mundo"
+  ],
+  [
+    "DesignerToolkit.PreferenceDefaults",
+    "Padrões para novos mundos"
+  ],
+  [
+    "DesignerToolkit.PreferenceSaveDefaults",
+    "Salvar como padrão para novos mundos"
+  ],
+  [
+    "DesignerToolkit.PreferenceSavedDefaults",
+    "Configurações padrão para novos mundos salvas."
+  ],
+  [
+    "DesignerToolkit.PreferenceConfirmReset",
+    "Confirmar redefinição"
+  ],
+  [
+    "DesignerToolkit.PreferenceCancel",
+    "Cancelar"
+  ],
+  [
+    "DesignerToolkit.PreferenceResetValue",
+    "Restaurar valor padrão"
+  ],
+  [
+    "DesignerToolkit.PreferenceOn",
+    "Ligado"
+  ],
+  [
+    "DesignerToolkit.PreferenceOff",
+    "Desligado"
+  ],
+  [
+    "DesignerToolkit.PreferenceBlank",
+    "Desabilitado"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsStartupHeading",
+    "Criação do mundo"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsStartPaused",
+    "Iniciar em pausa"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsStartPausedDescription",
+    "Pausa o jogo ao iniciar uma nova partida."
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsInitialSaveName",
+    "Nome do primeiro salvamento"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsInitialSaveNameDescription",
+    "Salva o jogo ao sair da pausa pela primeira vez. Deixe em branco para desativar."
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsThroughputHeatmapDescription",
+    "Escolha como colorir os valores de produtividade."
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsPollutionGlowColor",
+    "Cor do brilho da poluição"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsPollutionGlowColorDescription",
+    "Digite white, brown, purple ou #RRGGBB."
+  ],
+  [
+    "DesignerToolkit.PreferenceInvalid",
+    "Insira um valor válido."
+  ],
+  [
+    "DesignerToolkit.MaterialsMaterialIndicator",
+    "Mostrar entregas e coletas de materiais"
+  ],
+  [
+    "DesignerToolkit.MaterialsMaterialIndicatorDescription",
+    "Mostra as entregas e coletas atribuídas abaixo da barra de progresso. Passe o cursor sobre a faixa para ver as quantidades de cada material."
+  ],
+  [
+    "DesignerToolkit.MaterialsDeliveries",
+    "Materiais a caminho"
+  ],
+  [
+    "DesignerToolkit.MaterialsPickups",
+    "Coleta de materiais"
+  ],
+  [
+    "DesignerToolkit.MaterialsAssignedTrucks",
+    "Caminhões atribuídos"
+  ],
+  [
+    "DesignerToolkit.MaterialsMaterial",
+    "Material"
+  ],
+  [
+    "DesignerToolkit.MaterialsDelivered",
+    "Entregue"
+  ],
+  [
+    "DesignerToolkit.MaterialsCollected",
+    "Coletado"
+  ],
+  [
+    "DesignerToolkit.MaterialsIncoming",
+    "A caminho"
+  ],
+  [
+    "DesignerToolkit.MaterialsAssigned",
+    "Atribuído"
+  ],
+  [
+    "DesignerToolkit.MaterialsPending",
+    "Pendente"
+  ],
+  [
+    "DesignerToolkit.MaterialsAwaiting",
+    "Não atribuído"
   ]
 ]

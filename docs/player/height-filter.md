@@ -9,7 +9,7 @@ The Height Filter allows players to adjust the visible rendering level of transp
 - `Shift+PageUp`: steps the transport visibility policy towards **High**
 - `Shift+PageDown`: steps the transport visibility policy towards **Low**
 
-These hotkeys can be customized in BDT's mod settings under **HEIGHT FILTER** or in the vanilla **Settings | Controls** menu.
+Change shortcuts under **Settings | Controls**. Each world remembers the visible height limit. Choose how transports and pillars respond to the filter under **Player preferences**.
 
 ## Visible layers
 

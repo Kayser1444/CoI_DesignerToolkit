@@ -10,7 +10,7 @@ using Mafi.Localization;
 
 namespace CoIDesignerToolkit;
 
-internal static partial class BdtLocalization
+internal static class BdtLocalization
 {
     public static LocStr ModName =
         Loc.Str("DesignerToolkit.ModName", "Blueprint Designer's Toolkit", "Blueprint Designer's Toolkit mod name.");
@@ -65,7 +65,7 @@ internal static partial class BdtLocalization
     public static readonly LocStr QuickReplace =
         Loc.Str("DesignerToolkit.QuickReplace", "Quick replace", "Toggle for inserting sorters and balancers into belts.");
     public static readonly LocStr QuickReplaceDescription =
-        Loc.Str("DesignerToolkit.QuickReplaceDescription", "Replace transports with connectors, balancers, sorters or lifts. Green plugs connect now. Amber plugs connect after replacement. Red plugs cannot connect.", "Quick replace setting tooltip.");
+        Loc.Str("DesignerToolkit.QuickReplaceDescription", "Replace transports with connectors, balancers, sorters or lifts. Green plugs connect now. Blue plugs connect after replacement. Red plugs cannot connect.", "Quick replace setting tooltip.");
     public static readonly LocStr NormalizeSymmetric =
         Loc.Str("DesignerToolkit.NormalizeSymmetric", "Normalize symmetric entities", "Blueprint capture setting");
     public static readonly LocStr NormalizeSymmetricDescription =
@@ -216,14 +216,8 @@ internal static partial class BdtLocalization
         Loc.Str("DesignerToolkit.SettingsRestoreDefaults", "Restore defaults", "Button label for restoring default settings.");
     public static LocStr SettingsRestoreDefaultsTooltip =
         Loc.Str("DesignerToolkit.SettingsRestoreDefaultsTooltip", "Restore the global mod defaults for all settings.", "Tooltip for restoring default settings.");
-    public static LocStr SettingsSaveAsGlobal =
-        Loc.Str("DesignerToolkit.SettingsSaveAsGlobal", "Save as config", "Button label for saving settings as config default.");
-    public static LocStr SettingsSaveAsGlobalTooltip =
-        Loc.Str("DesignerToolkit.SettingsSaveAsGlobalTooltip", "Save these settings to BDTsettings.json. They will be used as the defaults for all new games.", "Tooltip for saving settings as config default.");
     public static LocStr SettingsRestoredDefaults =
         Loc.Str("DesignerToolkit.SettingsRestoredDefaults", "Restored built-in defaults in memory.", "Status message after settings are restored to defaults.");
-    public static LocStr SettingsSavedToConfig =
-        Loc.Str("DesignerToolkit.SettingsSavedToConfig", "Saved to BDTsettings.json.", "Status message after settings are saved.");
     public static LocStr SettingsSaveFailed =
         Loc.Str("DesignerToolkit.SettingsSaveFailed", "Save failed: {0}", "Status message after settings save fails. {0} = error message.");
     public static LocStr SettingsStoreNotInitialized =
@@ -534,5 +528,71 @@ internal static partial class BdtLocalization
         Loc.Str("DesignerToolkit.GroundwaterTrendIdle", "Idle / No draw recorded", "Indicator when no pump draw was recorded in last full month.");
     public static LocStr2 GroundwaterTrackingNotice =
         Loc.Str2("DesignerToolkit.GroundwaterTrackingNotice", "Tracking in progress ({0}/{1} months recorded)", "Notice when less than 12 months of data have been tracked since mod start.");
+
+    public static readonly LocStr Player =
+        Loc.Str("DesignerToolkit.PreferencePlayer", "Player preferences", "Designer Toolkit settings panel.");
+    public static readonly LocStr World =
+        Loc.Str("DesignerToolkit.PreferenceWorld", "World settings", "Designer Toolkit settings panel.");
+    public static readonly LocStr Defaults =
+        Loc.Str("DesignerToolkit.PreferenceDefaults", "New world defaults", "Designer Toolkit settings panel.");
+    public static readonly LocStr SaveDefaults =
+        Loc.Str("DesignerToolkit.PreferenceSaveDefaults", "Save as new world defaults", "Designer Toolkit settings panel.");
+    public static readonly LocStr SavedDefaults =
+        Loc.Str("DesignerToolkit.PreferenceSavedDefaults", "New world defaults saved.", "Designer Toolkit settings panel.");
+    public static readonly LocStr ConfirmReset =
+        Loc.Str("DesignerToolkit.PreferenceConfirmReset", "Confirm reset", "Designer Toolkit settings panel.");
+    public static readonly LocStr Cancel =
+        Loc.Str("DesignerToolkit.PreferenceCancel", "Cancel", "Designer Toolkit settings panel.");
+    public static readonly LocStr ResetValue =
+        Loc.Str("DesignerToolkit.PreferenceResetValue", "Reset to default", "Designer Toolkit settings panel.");
+    public static readonly LocStr On =
+        Loc.Str("DesignerToolkit.PreferenceOn", "On", "Designer Toolkit settings panel.");
+    public static readonly LocStr Off =
+        Loc.Str("DesignerToolkit.PreferenceOff", "Off", "Designer Toolkit settings panel.");
+    public static readonly LocStr Blank =
+        Loc.Str("DesignerToolkit.PreferenceBlank", "Disabled", "Designer Toolkit settings panel.");
+    public static readonly LocStr SettingsStartupHeading =
+        Loc.Str("DesignerToolkit.PreferenceSettingsStartupHeading", "World creation", "Designer Toolkit settings panel.");
+    public static readonly LocStr SettingsStartPaused =
+        Loc.Str("DesignerToolkit.PreferenceSettingsStartPaused", "Start paused", "Designer Toolkit settings panel.");
+    public static readonly LocStr SettingsStartPausedDescription =
+        Loc.Str("DesignerToolkit.PreferenceSettingsStartPausedDescription", "Pause at the start of a new game.", "Designer Toolkit settings panel.");
+    public static readonly LocStr SettingsInitialSaveName =
+        Loc.Str("DesignerToolkit.PreferenceSettingsInitialSaveName", "Initial save name", "Designer Toolkit settings panel.");
+    public static readonly LocStr SettingsInitialSaveNameDescription =
+        Loc.Str("DesignerToolkit.PreferenceSettingsInitialSaveNameDescription", "Save on the first unpause. Leave blank to disable.", "Designer Toolkit settings panel.");
+    public static readonly LocStr SettingsThroughputHeatmapDescription =
+        Loc.Str("DesignerToolkit.PreferenceSettingsThroughputHeatmapDescription", "Choose how to color throughput values.", "Designer Toolkit settings panel.");
+    public static readonly LocStr SettingsPollutionGlowColor =
+        Loc.Str("DesignerToolkit.PreferenceSettingsPollutionGlowColor", "Pollution glow color", "Designer Toolkit settings panel.");
+    public static readonly LocStr SettingsPollutionGlowColorDescription =
+        Loc.Str("DesignerToolkit.PreferenceSettingsPollutionGlowColorDescription", "Enter white, brown, purple or #RRGGBB.", "Designer Toolkit settings panel.");
+    public static readonly LocStr Invalid =
+        Loc.Str("DesignerToolkit.PreferenceInvalid", "Enter a valid value.", "Designer Toolkit settings panel.");
+
+    public static readonly LocStr MaterialIndicator =
+        Loc.Str("DesignerToolkit.MaterialsMaterialIndicator", "Show material deliveries and pickups", "Construction material indicator.");
+    public static readonly LocStr MaterialIndicatorDescription =
+        Loc.Str("DesignerToolkit.MaterialsMaterialIndicatorDescription", "Show assigned deliveries and pickups below the progress bar. Hover over the strip for quantities by material.", "Construction material indicator.");
+    public static readonly LocStr Deliveries =
+        Loc.Str("DesignerToolkit.MaterialsDeliveries", "Incoming materials", "Construction material indicator.");
+    public static readonly LocStr Pickups =
+        Loc.Str("DesignerToolkit.MaterialsPickups", "Material pickups", "Construction material indicator.");
+    public static readonly LocStr AssignedTrucks =
+        Loc.Str("DesignerToolkit.MaterialsAssignedTrucks", "Assigned trucks", "Construction material indicator.");
+    public static readonly LocStr Material =
+        Loc.Str("DesignerToolkit.MaterialsMaterial", "Material", "Construction material indicator.");
+    public static readonly LocStr Delivered =
+        Loc.Str("DesignerToolkit.MaterialsDelivered", "Delivered", "Construction material indicator.");
+    public static readonly LocStr Collected =
+        Loc.Str("DesignerToolkit.MaterialsCollected", "Collected", "Construction material indicator.");
+    public static readonly LocStr Incoming =
+        Loc.Str("DesignerToolkit.MaterialsIncoming", "Incoming", "Construction material indicator.");
+    public static readonly LocStr Assigned =
+        Loc.Str("DesignerToolkit.MaterialsAssigned", "Assigned", "Construction material indicator.");
+    public static readonly LocStr Pending =
+        Loc.Str("DesignerToolkit.MaterialsPending", "Pending", "Construction materials still waiting for a truck reservation.");
+    public static readonly LocStr Awaiting =
+        Loc.Str("DesignerToolkit.MaterialsAwaiting", "Unassigned", "Construction material indicator.");
 }
 

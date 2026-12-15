@@ -101,7 +101,7 @@
   ],
   [
     "DesignerToolkit.QuickReplaceDescription",
-    "Replace transports with connectors, balancers, sorters or lifts. Green plugs connect now. Amber plugs connect after replacement. Red plugs cannot connect."
+    "Replace transports with connectors, balancers, sorters or lifts. Green plugs connect now. Blue plugs connect after replacement. Red plugs cannot connect."
   ],
   [
     "DesignerToolkit.NormalizeSymmetric",
@@ -384,20 +384,8 @@
     "Restore the global mod defaults for all settings."
   ],
   [
-    "DesignerToolkit.SettingsSaveAsGlobal",
-    "Save as config"
-  ],
-  [
-    "DesignerToolkit.SettingsSaveAsGlobalTooltip",
-    "Save these settings to BDTsettings.json. They will be used as the defaults for all new games."
-  ],
-  [
     "DesignerToolkit.SettingsRestoredDefaults",
     "Restored built-in defaults in memory."
-  ],
-  [
-    "DesignerToolkit.SettingsSavedToConfig",
-    "Saved to BDTsettings.json."
   ],
   [
     "DesignerToolkit.SettingsSaveFailed",
@@ -986,5 +974,133 @@
   [
     "DesignerToolkit.GroundwaterTrackingNotice",
     "Tracking in progress ({0}/{1} months recorded)"
+  ],
+  [
+    "DesignerToolkit.PreferencePlayer",
+    "Player preferences"
+  ],
+  [
+    "DesignerToolkit.PreferenceWorld",
+    "World settings"
+  ],
+  [
+    "DesignerToolkit.PreferenceDefaults",
+    "New world defaults"
+  ],
+  [
+    "DesignerToolkit.PreferenceSaveDefaults",
+    "Save as new world defaults"
+  ],
+  [
+    "DesignerToolkit.PreferenceSavedDefaults",
+    "New world defaults saved."
+  ],
+  [
+    "DesignerToolkit.PreferenceConfirmReset",
+    "Confirm reset"
+  ],
+  [
+    "DesignerToolkit.PreferenceCancel",
+    "Cancel"
+  ],
+  [
+    "DesignerToolkit.PreferenceResetValue",
+    "Reset to default"
+  ],
+  [
+    "DesignerToolkit.PreferenceOn",
+    "On"
+  ],
+  [
+    "DesignerToolkit.PreferenceOff",
+    "Off"
+  ],
+  [
+    "DesignerToolkit.PreferenceBlank",
+    "Disabled"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsStartupHeading",
+    "World creation"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsStartPaused",
+    "Start paused"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsStartPausedDescription",
+    "Pause at the start of a new game."
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsInitialSaveName",
+    "Initial save name"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsInitialSaveNameDescription",
+    "Save on the first unpause. Leave blank to disable."
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsThroughputHeatmapDescription",
+    "Choose how to color throughput values."
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsPollutionGlowColor",
+    "Pollution glow color"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsPollutionGlowColorDescription",
+    "Enter white, brown, purple or #RRGGBB."
+  ],
+  [
+    "DesignerToolkit.PreferenceInvalid",
+    "Enter a valid value."
+  ],
+  [
+    "DesignerToolkit.MaterialsMaterialIndicator",
+    "Show material deliveries and pickups"
+  ],
+  [
+    "DesignerToolkit.MaterialsMaterialIndicatorDescription",
+    "Show assigned deliveries and pickups below the progress bar. Hover over the strip for quantities by material."
+  ],
+  [
+    "DesignerToolkit.MaterialsDeliveries",
+    "Incoming materials"
+  ],
+  [
+    "DesignerToolkit.MaterialsPickups",
+    "Material pickups"
+  ],
+  [
+    "DesignerToolkit.MaterialsAssignedTrucks",
+    "Assigned trucks"
+  ],
+  [
+    "DesignerToolkit.MaterialsMaterial",
+    "Material"
+  ],
+  [
+    "DesignerToolkit.MaterialsDelivered",
+    "Delivered"
+  ],
+  [
+    "DesignerToolkit.MaterialsCollected",
+    "Collected"
+  ],
+  [
+    "DesignerToolkit.MaterialsIncoming",
+    "Incoming"
+  ],
+  [
+    "DesignerToolkit.MaterialsAssigned",
+    "Assigned"
+  ],
+  [
+    "DesignerToolkit.MaterialsPending",
+    "Pending"
+  ],
+  [
+    "DesignerToolkit.MaterialsAwaiting",
+    "Unassigned"
   ]
 ]

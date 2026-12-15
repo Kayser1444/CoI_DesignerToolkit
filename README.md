@@ -161,7 +161,7 @@ See [Cut buildings](docs/player/move-buildings.md) for selection, unique buildin
 
 Place a connector, balancer, sorter or lift over a belt or another supported building. You can replace a single belt end, a disconnected building or a construction ghost. Each group must preserve every existing external connection. Connections inside a group may change.
 
-Green plugs show available connections. Amber plugs show connections that require replacement first. Red plugs mark incompatible ports. A red building preview blocks that group and marks any outside connections it would strand. Hold `Shift` to skip invalid groups. One `Ctrl+Z` undoes the successful parts of a paste together.
+Green plugs show available connections. Blue plugs show connections that require replacement first. Red plugs mark incompatible ports. A red building preview blocks that group and marks any outside connections it would strand. Hold `Shift` to skip invalid groups. One `Ctrl+Z` undoes the successful parts of a paste together.
 
 Direct placement respects the requested orientation. A blueprint can update an equivalent building in place, keeping priorities on the correct physical ports. **Instant build mode** also applies cosmetic rotations and reflections across the blueprint. Identical orientations never require demolition. With settings copying suppressed, same-type replacements retain their settings by physical port and new or different buildings use game defaults.
 
@@ -233,7 +233,7 @@ The **Transport visibility** policy controls how transports spanning multiple le
 - **Medium** (default): a majority of inflection points must be at or below the threshold.
 - **High**: at least one inflection point must be at or below the threshold.
 
-These hotkeys can be customized in BDT's mod settings (under **HEIGHT FILTER**) or in the vanilla **Settings | Controls** menu. The transport and pillar visibility modes are configured in BDT's mod settings. Hidden entities are protected from selection to prevent accidental demolition or interaction.
+Change shortcuts under **Settings | Controls**. Each world remembers its height limit. Choose how transports and pillars respond to the filter under **Player preferences**. Hidden entities are protected from selection to prevent accidental demolition or interaction.
 
 The **Pillar visibility** mode controls how support pillars respond to height filtering:
 
@@ -274,7 +274,7 @@ During dismantling, the pickup segment ends at the share of materials still on s
 
 ### Mod settings
 
-BDT adds a mod settings panel for feature toggles, hotkeys, Markdown export behavior, throughput display behavior, and recycle bin behavior.
+Open BDT settings with `Alt+M`. Change keyboard shortcuts under **Settings | Controls**.
 
 When **Free look mode** uses Alt, Shift, or Ctrl alone, the same modifier can still be used in keyboard shortcuts. Free look retains control during mouse gestures.
 
@@ -284,7 +284,7 @@ When **Free look mode** uses Alt, Shift, or Ctrl alone, the same modifier can st
 
 Hover the reset arrow on a changed row to see its target. World settings reset to your preferred defaults. The other tabs reset to factory values. Bulk resets require confirmation and leave shortcuts, entity settings and active orders alone.
 
-BDT stores personal choices and new-world overrides in PlayerPrefs. It reads legacy `ModConfigs/DesignerToolkit/BDTsettings.json` values once, then falls back to the first existing save for missing personal preferences. It leaves the old file and the shipped `config.json` untouched.
+BDT stores personal choices and new-world overrides in PlayerPrefs. It reads legacy `ModConfigs/DesignerToolkit/BDTsettings.json` values once, then falls back to the first existing save for missing personal preferences. On a later game launch, BDT removes the old file only after verifying that the imported values persisted and the file is unchanged. The shipped `config.json` remains untouched.
 
 ### Blueprint decoder tool
 

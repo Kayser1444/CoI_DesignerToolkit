@@ -101,7 +101,7 @@
   ],
   [
     "DesignerToolkit.QuickReplaceDescription",
-    "Byt ut transportleder mot kopplingar, balanserare, sorterare eller hissar. Gröna kontakter ansluts direkt, gula efter bytet. Röda kontakter kan inte anslutas."
+    "Byt ut transportleder mot kopplingar, balanserare, sorterare eller hissar. Gröna kontakter ansluts direkt, blå efter bytet. Röda kontakter kan inte anslutas."
   ],
   [
     "DesignerToolkit.NormalizeSymmetric",
@@ -384,20 +384,8 @@
     "Återställer moddens globala standardvärden för alla inställningar."
   ],
   [
-    "DesignerToolkit.SettingsSaveAsGlobal",
-    "Spara till config.json"
-  ],
-  [
-    "DesignerToolkit.SettingsSaveAsGlobalTooltip",
-    "Sparar dessa inställningar till BDTsettings.json. De kommer att användas som standard för alla nya spel."
-  ],
-  [
     "DesignerToolkit.SettingsRestoredDefaults",
     "Inbyggda standardvärden återställda i minnet."
-  ],
-  [
-    "DesignerToolkit.SettingsSavedToConfig",
-    "Sparat i BDTsettings.json."
   ],
   [
     "DesignerToolkit.SettingsSaveFailed",
@@ -986,5 +974,133 @@
   [
     "DesignerToolkit.GroundwaterTrackingNotice",
     "Mätning pågår ({0}/{1} månader registrerade)"
+  ],
+  [
+    "DesignerToolkit.PreferencePlayer",
+    "Spelarinställningar"
+  ],
+  [
+    "DesignerToolkit.PreferenceWorld",
+    "Världsinställningar"
+  ],
+  [
+    "DesignerToolkit.PreferenceDefaults",
+    "Standard för nya världar"
+  ],
+  [
+    "DesignerToolkit.PreferenceSaveDefaults",
+    "Spara som standard för nya världar"
+  ],
+  [
+    "DesignerToolkit.PreferenceSavedDefaults",
+    "Standardinställningarna för nya världar har sparats."
+  ],
+  [
+    "DesignerToolkit.PreferenceConfirmReset",
+    "Bekräfta återställning"
+  ],
+  [
+    "DesignerToolkit.PreferenceCancel",
+    "Avbryt"
+  ],
+  [
+    "DesignerToolkit.PreferenceResetValue",
+    "Återställ till standard"
+  ],
+  [
+    "DesignerToolkit.PreferenceOn",
+    "På"
+  ],
+  [
+    "DesignerToolkit.PreferenceOff",
+    "Av"
+  ],
+  [
+    "DesignerToolkit.PreferenceBlank",
+    "Inaktiverat"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsStartupHeading",
+    "Skapa värld"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsStartPaused",
+    "Starta pausat"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsStartPausedDescription",
+    "Pausa spelet när en ny omgång börjar."
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsInitialSaveName",
+    "Namn på första sparfilen"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsInitialSaveNameDescription",
+    "Spara första gången du häver pausen. Lämna tomt för att stänga av."
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsThroughputHeatmapDescription",
+    "Välj hur värden för genomströmning ska färgkodas."
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsPollutionGlowColor",
+    "Färg på föroreningarnas glödeffekt"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsPollutionGlowColorDescription",
+    "Ange white, brown, purple eller #RRGGBB."
+  ],
+  [
+    "DesignerToolkit.PreferenceInvalid",
+    "Ange ett giltigt värde."
+  ],
+  [
+    "DesignerToolkit.MaterialsMaterialIndicator",
+    "Visa leveranser och hämtningar av material"
+  ],
+  [
+    "DesignerToolkit.MaterialsMaterialIndicatorDescription",
+    "Visa tilldelade leveranser och hämtningar under förloppsindikatorn. Håll pekaren över raden för att se mängden av varje material."
+  ],
+  [
+    "DesignerToolkit.MaterialsDeliveries",
+    "Inkommande material"
+  ],
+  [
+    "DesignerToolkit.MaterialsPickups",
+    "Hämtning av material"
+  ],
+  [
+    "DesignerToolkit.MaterialsAssignedTrucks",
+    "Tilldelade lastbilar"
+  ],
+  [
+    "DesignerToolkit.MaterialsMaterial",
+    "Material"
+  ],
+  [
+    "DesignerToolkit.MaterialsDelivered",
+    "Levererat"
+  ],
+  [
+    "DesignerToolkit.MaterialsCollected",
+    "Hämtat"
+  ],
+  [
+    "DesignerToolkit.MaterialsIncoming",
+    "På väg"
+  ],
+  [
+    "DesignerToolkit.MaterialsAssigned",
+    "Tilldelat"
+  ],
+  [
+    "DesignerToolkit.MaterialsPending",
+    "Väntar"
+  ],
+  [
+    "DesignerToolkit.MaterialsAwaiting",
+    "Ej tilldelat"
   ]
 ]

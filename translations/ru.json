@@ -101,7 +101,7 @@
   ],
   [
     "DesignerToolkit.QuickReplaceDescription",
-    "Заменяйте участки транспортных линий узлами, распределителями, сортировщиками или подъёмниками. Зелёные разъёмы подключаются сразу, жёлтые — после замены. Красные подключить нельзя."
+    "Заменяйте участки транспортных линий узлами, распределителями, сортировщиками или подъёмниками. Зелёные разъёмы подключаются сразу, синие — после замены. Красные подключить нельзя."
   ],
   [
     "DesignerToolkit.NormalizeSymmetric",
@@ -384,20 +384,8 @@
     "Восстановить глобальные настройки мода по умолчанию для всех параметров."
   ],
   [
-    "DesignerToolkit.SettingsSaveAsGlobal",
-    "Сохранить как конфиг"
-  ],
-  [
-    "DesignerToolkit.SettingsSaveAsGlobalTooltip",
-    "Сохраняет эти настройки в «BDTsettings.json». Они будут использоваться как значения по умолчанию для всех новых игр."
-  ],
-  [
     "DesignerToolkit.SettingsRestoredDefaults",
     "Встроенные значения по умолчанию восстановлены в памяти."
-  ],
-  [
-    "DesignerToolkit.SettingsSavedToConfig",
-    "Сохранено в «BDTsettings.json»."
   ],
   [
     "DesignerToolkit.SettingsSaveFailed",
@@ -986,5 +974,133 @@
   [
     "DesignerToolkit.GroundwaterTrackingNotice",
     "Идёт наблюдение (записано месяцев: {0}/{1})"
+  ],
+  [
+    "DesignerToolkit.PreferencePlayer",
+    "Настройки игрока"
+  ],
+  [
+    "DesignerToolkit.PreferenceWorld",
+    "Настройки мира"
+  ],
+  [
+    "DesignerToolkit.PreferenceDefaults",
+    "Настройки новых миров"
+  ],
+  [
+    "DesignerToolkit.PreferenceSaveDefaults",
+    "Сохранить как настройки по умолчанию для новых миров"
+  ],
+  [
+    "DesignerToolkit.PreferenceSavedDefaults",
+    "Настройки по умолчанию для новых миров сохранены."
+  ],
+  [
+    "DesignerToolkit.PreferenceConfirmReset",
+    "Подтвердить сброс"
+  ],
+  [
+    "DesignerToolkit.PreferenceCancel",
+    "Отмена"
+  ],
+  [
+    "DesignerToolkit.PreferenceResetValue",
+    "Сбросить до значения по умолчанию"
+  ],
+  [
+    "DesignerToolkit.PreferenceOn",
+    "Включено"
+  ],
+  [
+    "DesignerToolkit.PreferenceOff",
+    "Отключено"
+  ],
+  [
+    "DesignerToolkit.PreferenceBlank",
+    "Отключено"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsStartupHeading",
+    "Создание мира"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsStartPaused",
+    "Начинать на паузе"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsStartPausedDescription",
+    "Ставить игру на паузу в начале новой партии."
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsInitialSaveName",
+    "Имя первого сохранения"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsInitialSaveNameDescription",
+    "Сохранить игру при первом снятии с паузы. Оставьте поле пустым, чтобы отключить сохранение."
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsThroughputHeatmapDescription",
+    "Выберите способ окраски значений пропускной способности."
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsPollutionGlowColor",
+    "Цвет подсветки загрязнения"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsPollutionGlowColorDescription",
+    "Введите white, brown, purple или #RRGGBB."
+  ],
+  [
+    "DesignerToolkit.PreferenceInvalid",
+    "Введите допустимое значение."
+  ],
+  [
+    "DesignerToolkit.MaterialsMaterialIndicator",
+    "Показывать доставку и вывоз материалов"
+  ],
+  [
+    "DesignerToolkit.MaterialsMaterialIndicatorDescription",
+    "Под полосой прогресса показаны назначенные рейсы по доставке и вывозу. Наведите курсор на полоску, чтобы увидеть количество каждого материала."
+  ],
+  [
+    "DesignerToolkit.MaterialsDeliveries",
+    "Доставка материалов"
+  ],
+  [
+    "DesignerToolkit.MaterialsPickups",
+    "Вывоз материалов"
+  ],
+  [
+    "DesignerToolkit.MaterialsAssignedTrucks",
+    "Назначенные грузовики"
+  ],
+  [
+    "DesignerToolkit.MaterialsMaterial",
+    "Материал"
+  ],
+  [
+    "DesignerToolkit.MaterialsDelivered",
+    "Доставлено"
+  ],
+  [
+    "DesignerToolkit.MaterialsCollected",
+    "Вывезено"
+  ],
+  [
+    "DesignerToolkit.MaterialsIncoming",
+    "В пути"
+  ],
+  [
+    "DesignerToolkit.MaterialsAssigned",
+    "Назначено"
+  ],
+  [
+    "DesignerToolkit.MaterialsPending",
+    "Ожидает"
+  ],
+  [
+    "DesignerToolkit.MaterialsAwaiting",
+    "Не назначено"
   ]
 ]

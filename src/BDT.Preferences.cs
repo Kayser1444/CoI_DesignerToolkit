@@ -221,7 +221,12 @@ internal static partial class DesignerToolkitSettings
         string path = ModSettingsFile.GetPath(gameDataRoot, config.ModId, GLOBAL_SETTINGS_FILE);
         try
         {
-            if (File.Exists(path)) legacy = ParseSettings(File.ReadAllText(path));
+            if (s_preferences.NeedsLegacyImport && File.Exists(path))
+            {
+                string json = File.ReadAllText(path);
+                legacy = ParseSettings(json);
+                s_preferences.BeginLegacyImport(json);
+            }
         }
         catch (Exception ex) { s_log.Warning($"Cannot read legacy settings: {ex.Message}"); }
 
@@ -253,6 +258,7 @@ internal static partial class DesignerToolkitSettings
         oldConfig?.TryGetValue("last_blueprint_folder", out folder);
         LastFolder = (string)s_preferences.Import("last_blueprint_folder", false, "", _ => true,
             null, folder, hasPreviousSettings);
+        s_preferences.FinishLegacyImport(path, message => s_log.Warning(message));
         s_preferences.Flush();
     }
 

@@ -101,7 +101,7 @@
   ],
   [
     "DesignerToolkit.QuickReplaceDescription",
-    "Sostituisci i tratti di trasporto con connettori, bilanciatori, smistatori o elevatori. Le spine verdi si collegano subito, quelle ambrate dopo la sostituzione. Quelle rosse non si possono collegare."
+    "Sostituisci i tratti di trasporto con connettori, bilanciatori, smistatori o elevatori. Le spine verdi si collegano subito, quelle blu dopo la sostituzione. Quelle rosse non si possono collegare."
   ],
   [
     "DesignerToolkit.NormalizeSymmetric",
@@ -384,20 +384,8 @@
     "Ripristina i valori predefiniti globali della mod per tutte le impostazioni."
   ],
   [
-    "DesignerToolkit.SettingsSaveAsGlobal",
-    "Salva come config.json"
-  ],
-  [
-    "DesignerToolkit.SettingsSaveAsGlobalTooltip",
-    "Salva queste impostazioni in BDTsettings.json. Verranno utilizzate come predefinite per tutte le nuove partite."
-  ],
-  [
     "DesignerToolkit.SettingsRestoredDefaults",
     "Predefiniti integrati ripristinati in memoria."
-  ],
-  [
-    "DesignerToolkit.SettingsSavedToConfig",
-    "Salvato in BDTsettings.json."
   ],
   [
     "DesignerToolkit.SettingsSaveFailed",
@@ -986,5 +974,133 @@
   [
     "DesignerToolkit.GroundwaterTrackingNotice",
     "Monitoraggio in corso ({0}/{1} mesi registrati)"
+  ],
+  [
+    "DesignerToolkit.PreferencePlayer",
+    "Preferenze del giocatore"
+  ],
+  [
+    "DesignerToolkit.PreferenceWorld",
+    "Impostazioni del mondo"
+  ],
+  [
+    "DesignerToolkit.PreferenceDefaults",
+    "Predefiniti per nuovi mondi"
+  ],
+  [
+    "DesignerToolkit.PreferenceSaveDefaults",
+    "Salva come predefiniti per i nuovi mondi"
+  ],
+  [
+    "DesignerToolkit.PreferenceSavedDefaults",
+    "Impostazioni predefinite per i nuovi mondi salvate."
+  ],
+  [
+    "DesignerToolkit.PreferenceConfirmReset",
+    "Conferma ripristino"
+  ],
+  [
+    "DesignerToolkit.PreferenceCancel",
+    "Annulla"
+  ],
+  [
+    "DesignerToolkit.PreferenceResetValue",
+    "Ripristina valore predefinito"
+  ],
+  [
+    "DesignerToolkit.PreferenceOn",
+    "Attivo"
+  ],
+  [
+    "DesignerToolkit.PreferenceOff",
+    "Disattivo"
+  ],
+  [
+    "DesignerToolkit.PreferenceBlank",
+    "Disattivato"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsStartupHeading",
+    "Creazione del mondo"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsStartPaused",
+    "Avvia in pausa"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsStartPausedDescription",
+    "Mette in pausa il gioco all'inizio di una nuova partita."
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsInitialSaveName",
+    "Nome del primo salvataggio"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsInitialSaveNameDescription",
+    "Salva la partita la prima volta che togli la pausa. Lascia vuoto per disattivare."
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsThroughputHeatmapDescription",
+    "Scegli come colorare i valori di produttività."
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsPollutionGlowColor",
+    "Colore del bagliore dell'inquinamento"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsPollutionGlowColorDescription",
+    "Inserisci white, brown, purple o #RRGGBB."
+  ],
+  [
+    "DesignerToolkit.PreferenceInvalid",
+    "Inserisci un valore valido."
+  ],
+  [
+    "DesignerToolkit.MaterialsMaterialIndicator",
+    "Mostra consegne e ritiri di materiali"
+  ],
+  [
+    "DesignerToolkit.MaterialsMaterialIndicatorDescription",
+    "Mostra le consegne e i ritiri assegnati sotto la barra di avanzamento. Passa il puntatore sulla striscia per vedere le quantità di ogni materiale."
+  ],
+  [
+    "DesignerToolkit.MaterialsDeliveries",
+    "Materiali in arrivo"
+  ],
+  [
+    "DesignerToolkit.MaterialsPickups",
+    "Ritiro dei materiali"
+  ],
+  [
+    "DesignerToolkit.MaterialsAssignedTrucks",
+    "Camion assegnati"
+  ],
+  [
+    "DesignerToolkit.MaterialsMaterial",
+    "Materiale"
+  ],
+  [
+    "DesignerToolkit.MaterialsDelivered",
+    "Consegnato"
+  ],
+  [
+    "DesignerToolkit.MaterialsCollected",
+    "Ritirato"
+  ],
+  [
+    "DesignerToolkit.MaterialsIncoming",
+    "In arrivo"
+  ],
+  [
+    "DesignerToolkit.MaterialsAssigned",
+    "Assegnato"
+  ],
+  [
+    "DesignerToolkit.MaterialsPending",
+    "In attesa"
+  ],
+  [
+    "DesignerToolkit.MaterialsAwaiting",
+    "Non assegnato"
   ]
 ]

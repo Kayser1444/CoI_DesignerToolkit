@@ -2,11 +2,19 @@
 
 This private changelog tracks in-progress and alpha changes for maintainers and testers. Public release notes still live in `changelog.txt` and are updated only when packaging or releasing.
 
-## v0.14.1 [unreleased]
+## v0.15.0 [unreleased]
 
-- Show assigned deliveries and pickups directly under construction progress using the storage indicator style. Hover for quantities by material, pending reservations and a count of distinct trucks.
+- Remove the migrated external settings file only after a later game launch verifies the file, imported preferences and reset markers.
+
+- Show assigned deliveries and pickups directly under construction progress using the storage indicator style. Hover for left-aligned quantities by material, pending reservations and a live count of distinct trucks. The player preference controls both indicators and defaults to on.
 
 - Separate player preferences, world settings and new-world defaults. Migrate personal choices to PlayerPrefs and add per-setting resets and confirmed bulk resets.
+
+- Remember the last blueprint folder, display formats and tool preferences across worlds. Keep overlay visibility, filters, averaging periods, legacy belts and Sandbox instant build in the save.
+
+- Save the current world's settings as defaults for future worlds. Configure the initial pause and first save name separately. Explicit non-default choices during game setup take precedence over stored defaults.
+
+- Change Quick replace plugs from amber to blue to distinguish pending connections from warnings.
 
 ## v0.14.0 [released]
 

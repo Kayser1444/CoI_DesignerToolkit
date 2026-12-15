@@ -235,14 +235,14 @@ internal static partial class CompletedBuildingCut
     private static readonly Dictionary<PortPreview, (Prediction Kind, PortHighlightData Mark)> s_colored = new();
     private static class PortIcons
     {
-        private static readonly ColorRgba Amber = new ColorRgba(255, 180, 25);
+        private static readonly ColorRgba PendingBlue = new ColorRgba(48, 120, 255);
         internal static PortHighlightSpec Plug(Prediction kind)
         {
             if (kind == Prediction.Blocked)
                 return new PortHighlightSpec(IoPortsRenderer.HIGHLIGHT_ERR, null, IoPortsRenderer.ICON_PORT_CAN_NOT_CONNECT);
             var icon = IoPortsRenderer.ICON_PORT_CAN_CONNECT;
             return kind == Prediction.Pending
-                ? new PortHighlightSpec(Amber, null, icon)
+                ? new PortHighlightSpec(PendingBlue, null, icon)
                 : new PortHighlightSpec(IoPortsRenderer.HIGHLIGHT_OK, null, icon);
         }
 
@@ -254,7 +254,7 @@ internal static partial class CompletedBuildingCut
         {
             var renderer = icon.GetComponent<UnityEngine.MeshRenderer>();
             if (s_pending == null)
-                s_pending = new UnityEngine.Material(renderer.sharedMaterial) { color = Amber.ToColor() };
+                s_pending = new UnityEngine.Material(renderer.sharedMaterial) { color = PendingBlue.ToColor() };
             renderer.sharedMaterial = s_pending;
         }
 

@@ -4,7 +4,7 @@ BDT can protect blueprint book edits by copying deleted or updated blueprints/fo
 
 ## Enable It
 
-Open BDT's mod settings and enable **Use recycle bin** under **RECYCLE BIN**.
+Open **Player preferences** in BDT and enable **Use recycle bin**. The setting and folder name apply across worlds.
 
 The default folder name is `Recycle Bin`. You can change it in settings. Folder names must be non-empty, non-whitespace, and no longer than 60 characters.
 

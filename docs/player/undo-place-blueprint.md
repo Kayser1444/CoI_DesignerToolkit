@@ -6,7 +6,7 @@ BDT adds an in-memory undo stack for recent blueprint placement, copy/paste, and
 
 - `Ctrl+Z`: undo the most recent supported action by default
 
-The hotkey can be changed in BDT's mod settings or seeded through `config.json`.
+Change the shortcut under **Settings | Controls**.
 
 ## Supported Actions
 
