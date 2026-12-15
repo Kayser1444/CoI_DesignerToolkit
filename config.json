@@ -45,6 +45,8 @@
   "pollution_days_to_average": {
     "default": 360,
     "is_integer": true,
+    "min": 0,
+    "max": 360,
     "description": "Initial pollution days to average (0-360, 0 disables data collection)."
   },
   "pollution_show_air": {
@@ -78,6 +80,8 @@
   "radiation_days_to_average": {
     "default": 30,
     "is_integer": true,
+    "min": 0,
+    "max": 360,
     "description": "Initial radiation days to average (0-360, 0 disables data collection)."
   },
   "dtkSettingsStateJson": {

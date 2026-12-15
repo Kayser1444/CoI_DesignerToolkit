@@ -4,6 +4,10 @@ This private changelog tracks in-progress and alpha changes for maintainers and 
 
 ## v0.15.0 [unreleased]
 
+- Restore the 0–360 day range for pollution and radiation on both settings tabs. Missing upper bounds clamped edits to zero and rejected nonzero resets.
+
+- Keep reset arrows in a dedicated margin, disable Restore defaults when no editable setting differs from its target and right-align the compact Save as new world defaults button.
+
 - Remove the migrated external settings file only after a later game launch verifies the file, imported preferences and reset markers.
 
 - Show assigned deliveries and pickups directly under construction progress using the storage indicator style. Hover for left-aligned quantities by material, pending reservations and a live count of distinct trucks. The player preference controls both indicators and defaults to on.

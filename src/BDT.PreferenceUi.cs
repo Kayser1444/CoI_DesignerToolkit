@@ -59,6 +59,22 @@ internal static partial class DesignerToolkitSettings
     private static object Target(Page page, Setting item) =>
         page == Page.World ? item.Preferred : item.Factory;
 
+    private static object ValueOnPage(Page page, Setting item) =>
+        page == Page.Defaults ? item.Preferred : item.Current();
+
+    private static bool Restricted(Page page, Setting item) =>
+        page == Page.World && item.Key == "instant_build_mode" && !IsSandbox;
+
+    private static bool CanReset(Page page, Setting item) =>
+        !Restricted(page, item) && !Equals(ValueOnPage(page, item), Target(page, item));
+
+    private static bool HasChanges(Page page)
+    {
+        foreach (var item in s_settings)
+            if (Includes(page, item) && CanReset(page, item)) return true;
+        return false;
+    }
+
     private static void Apply(Page page, Setting item, object value)
     {
         if (!item.Valid(value)) return;
@@ -74,7 +90,7 @@ internal static partial class DesignerToolkitSettings
     private static UiComponent BuildPage(Page page)
     {
         var root = new Column(SETTINGS_OPTIONS_GAP).AlignItemsStretch()
-            .PaddingLeft(SETTINGS_SECTION_INDENT).Width(SETTINGS_COLUMN_WIDTH);
+            .PaddingLeft(SETTINGS_SECTION_INDENT).Width(100.Percent());
         LocStr? lastHeading = null;
         foreach (var item in s_settings)
         {
@@ -87,14 +103,16 @@ internal static partial class DesignerToolkitSettings
             root.Add(BuildSettingRow(page, item));
         }
 
-        root.Add(PreferenceUi.ConfirmReset(L.SettingsRestoreDefaults.AsFormatted, L.ConfirmReset.AsFormatted,
+        var restore = PreferenceUi.ConfirmReset(L.SettingsRestoreDefaults.AsFormatted, L.ConfirmReset.AsFormatted,
             L.Cancel.AsFormatted, () =>
             {
                 foreach (var item in s_settings)
-                    if (Includes(page, item)) Apply(page, item, Target(page, item));
+                    if (Includes(page, item) && CanReset(page, item)) Apply(page, item, Target(page, item));
                 if (page == Page.Player) RememberFolder("");
                 s_preferences.Flush();
-            }));
+            });
+        root.Add(restore.Enabled(HasChanges(page)));
+        root.Observe(() => HasChanges(page)).Do(changed => restore.Enabled(changed));
         if (page == Page.World)
         {
             var status = new Label(LocStrFormatted.Empty);
@@ -105,26 +123,27 @@ internal static partial class DesignerToolkitSettings
                     if (item.Scope == Scope.World) Apply(Page.Defaults, item, item.Current());
                 s_preferences.Flush();
                 status.Value(L.SavedDefaults.AsFormatted);
-            }));
-            root.Add(status);
+            }).Compact().AlignSelfEnd());
+            root.Add(status.AlignSelfEnd());
         }
         return root;
     }
 
     private static Row BuildSettingRow(Page page, Setting item)
     {
-        object Get() => page == Page.Defaults ? item.Preferred : item.Current();
+        object Get() => ValueOnPage(page, item);
         void Set(object value)
         {
             Apply(page, item, value);
             s_preferences.Flush();
         }
 
-        var row = new Row(2.pt()).AlignItemsCenter();
-        bool restricted = page == Page.World && item.Key == "instant_build_mode" && !IsSandbox;
+        var row = new Row(2.pt()).AlignItemsCenter().PaddingRight(SETTINGS_RESET_MARGIN);
+        bool restricted = Restricted(page, item);
         row.Tooltip(restricted ? L.SettingsInstantBuildModeSandboxOnly.AsFormatted : item.Description.AsFormatted);
         if (item.Factory is bool)
         {
+            row.MinHeight(26.px());
             var toggle = new Toggle(standalone: true).Label(item.Label.AsFormatted)
                 .Value((bool)Get()).OnValueChanged(b => Set(b));
             row.Observe(() => (bool)Get()).Do(b => toggle.Value(b));
@@ -181,7 +200,11 @@ internal static partial class DesignerToolkitSettings
             else row.Add(NumberControl(item, () => (int)Get(), n => Set(n)));
         }
 
-        PreferenceUi.AddReset(row, () => !Equals(Get(), Target(page, item)),
+        // Keep the arrow out of the flex layout, including the row's height calculation.
+        var margin = new Row().AbsolutePosition(top: 0.px(), right: 0.px(), bottom: 0.px())
+            .Width(SETTINGS_RESET_MARGIN).AlignItemsCenter().JustifyItemsCenter();
+        row.Add(margin);
+        PreferenceUi.AddReset(margin, () => CanReset(page, item),
             () => new LocStrFormatted(L.ResetValue.TranslatedString + "\n" + Display(item, Target(page, item)).Value),
             () => Set(Target(page, item)));
         if (restricted) row.Enabled(false);

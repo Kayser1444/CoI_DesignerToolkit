@@ -86,7 +86,7 @@ internal static partial class DesignerToolkitSettings
     private const int SETTINGS_SCHEMA_VERSION = 1;
     private const string SETTINGS_TAB_ICON_ASSET =
         "Assets/Unity/UserInterface/Toolbar/Blueprints.svg";
-    private static readonly Percent SETTINGS_COLUMN_WIDTH = 96.Percent();
+    private static readonly Px SETTINGS_RESET_MARGIN = 28.px();
     private static readonly Px SETTINGS_SECTION_INDENT = 4.pt();
     private static readonly Px SETTINGS_OPTIONS_GAP = 2.pt();
     private static readonly Px SETTINGS_CONTROL_WIDTH = 140.px();
