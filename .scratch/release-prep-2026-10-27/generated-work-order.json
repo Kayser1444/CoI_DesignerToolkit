@@ -1,0 +1,1937 @@
+{
+  "mod": "DesignerToolkit",
+  "source_file": "src\\BDT.Localization.cs",
+  "total_keys": 211,
+  "skip_keys": [
+    "dtk.mod.name",
+    "dtk.rate_limit.items_per_min",
+    "dtk.settings.language.hybrid",
+    "dtk.settings.language.local",
+    "dtk.settings.number_format.auto"
+  ],
+  "keys": {
+    "dtk.legacy_stacker.unsupported": {
+      "en": "The stacker's legs are not sufficiently supported by terrain.",
+      "context": "Placement error when a legacy stacker's support vertices would make it collapse after construction.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Stacker": "Empileur"
+        }
+      }
+    },
+    "dtk.legacy_stacker.alert_full.tooltip": {
+      "en": "Alert when the stack is full.",
+      "context": "Tooltip for the legacy stacker's full-alert toggle.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Full": "Plein"
+        }
+      }
+    },
+    "dtk.settings.tab.markdown": {
+      "en": "Settings",
+      "context": "Settings tab title for BDT settings.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Settings": "Paramètres"
+        }
+      }
+    },
+    "dtk.settings.markdown_copy.heading": {
+      "en": "Markdown Copy",
+      "context": "Settings section heading for Markdown copy/export settings.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Copy": "Copier"
+        }
+      }
+    },
+    "dtk.settings.markdown_table_language.label": {
+      "en": "Markdown table language",
+      "context": "Settings row label for Markdown table language.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Language": "Langue"
+        }
+      }
+    },
+    "dtk.settings.markdown_table_language.description": {
+      "en": "Controls which language Markdown table headers and product/entity names should use.",
+      "context": "Settings row description for Markdown table language.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Controls": "Contrôles",
+          "Language": "Langue",
+          "AND": "Et"
+        }
+      }
+    },
+    "dtk.settings.markdown_table_language.pending": {
+      "en": "English, Local, Both, and Hybrid are wired into Markdown export.",
+      "context": "Settings note for Markdown table language implementation status.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "AND": "Et"
+        }
+      }
+    },
+    "dtk.settings.markdown_number_format.label": {
+      "en": "Markdown number format",
+      "context": "Settings row label for Markdown number formatting.",
+      "fr": null
+    },
+    "dtk.settings.markdown_number_format.description": {
+      "en": "Controls decimal and thousands separators in Markdown exports. Auto follows the rendered table language: English tables use en-US separators and local tables use the current game locale.",
+      "context": "Settings row description for Markdown number formatting.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Controls": "Contrôles",
+          "Game": "Partie",
+          "Language": "Langue",
+          "AND": "Et"
+        }
+      }
+    },
+    "dtk.settings.language.english": {
+      "en": "English",
+      "context": "Dropdown option for English Markdown table language.",
+      "fr": null
+    },
+    "dtk.settings.language.both": {
+      "en": "Both",
+      "context": "Dropdown option for bilingual Markdown table language.",
+      "fr": null
+    },
+    "dtk.settings.number_format.english": {
+      "en": "English separators",
+      "context": "Dropdown option for en-US Markdown number formatting.",
+      "fr": null
+    },
+    "dtk.settings.number_format.local": {
+      "en": "Local separators",
+      "context": "Dropdown option for local Markdown number formatting.",
+      "fr": null
+    },
+    "dtk.settings.build_behaviors.heading": {
+      "en": "BUILD BEHAVIORS",
+      "context": "Settings section heading for build behavior settings.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Build": "Construction"
+        }
+      }
+    },
+    "dtk.settings.instant_build_mode.label": {
+      "en": "Instant build mode",
+      "context": "Settings row label for instant build mode.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Build": "Construction"
+        }
+      }
+    },
+    "dtk.settings.instant_build_mode.description": {
+      "en": "Automatically and instantly completes construction, deconstruction, upgrades, and downgrades without materials, workers, or unity (even while paused). Enabling this also turns off the game's insta-build toggle.",
+      "context": "Settings row description for instant build mode.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Build": "Construction",
+          "Off": "Désactivé",
+          "Deconstruction": "Déconstruction",
+          "Paused": "En pause",
+          "Game": "Partie",
+          "AND": "Et",
+          "Downgrade": "Rétrograder",
+          "Upgrade": "Mise à jour"
+        }
+      }
+    },
+    "dtk.settings.instant_build_mode.sandbox_only": {
+      "en": "Sod off to the sandbox, you lazy git!",
+      "context": "Tooltip for instant build mode when the game is not in sandbox mode.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Off": "Désactivé",
+          "Sandbox": "Bac à sable"
+        }
+      }
+    },
+    "dtk.settings.legacy_belt_configurations.label": {
+      "en": "Allow curvy incline belts",
+      "context": "Settings row label for allowing legacy belt configurations (curvy incline belts).",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Allow": "Autoriser"
+        }
+      }
+    },
+    "dtk.settings.legacy_belt_configurations.description": {
+      "en": "Enables Update 1 style transport construction, allowing transports to turn and incline/decline on the same tile (making curvy incline belts possible to construct directly).",
+      "context": "Settings row description for allowing legacy belt configurations (curvy incline belts).",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Update": "Mettre à jour",
+          "AND": "Et",
+          "Allow": "Autoriser"
+        }
+      }
+    },
+    "dtk.settings.pre_color_pipes.label": {
+      "en": "Pre-color pipes",
+      "context": "Settings row label for pre-coloring empty pipes.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Color": "Couleur",
+          "Pipes": "Tuyaux"
+        }
+      }
+    },
+    "dtk.settings.pre_color_pipes.description": {
+      "en": "Colors empty pipes from their connected upstream sources. Multiple fluids are blended equally. Actual transport flow takes over the color while they contain products.",
+      "context": "Settings row description for pre-coloring empty pipes.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Empty": "Vide",
+          "Color": "Couleur",
+          "Fluid": "Fluide",
+          "Products": "Produits",
+          "Pipes": "Tuyaux"
+        }
+      }
+    },
+    "dtk.rate_limit.title": {
+      "en": "Throughput Limiter",
+      "context": "Panel title for the throughput limiter inspector.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Throughput": "Débit"
+        }
+      }
+    },
+    "dtk.rate_limit.enable": {
+      "en": "Limit throughput",
+      "context": "Checkbox label to enable the throughput limiter.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Throughput": "Débit"
+        }
+      }
+    },
+    "dtk.rate_limit.sandbox_only": {
+      "en": "Throughput limiting is only available in sandbox mode.",
+      "context": "Tooltip explaining that the throughput limiter requires sandbox mode.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Available": "Disponible",
+          "Sandbox": "Bac à sable",
+          "Throughput": "Débit",
+          "available": "disponible"
+        }
+      }
+    },
+    "dtk.height_routing.tooltip": {
+      "en": "Hold or press the shortcut key to toggle lazy height matching. By default belts & pipes match target height as soon as possible. When this is enabled, belts & pipes will stay at their starting height for as long as possible before changing elevation.",
+      "context": "Tooltip for lazy height matching shortcut in transport placement tool.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Hold": "Maintenir",
+          "Default": "Par défaut",
+          "Enabled": "Autorisée",
+          "Pipes": "Tuyaux"
+        }
+      }
+    },
+    "dtk.settings.height_filter.heading": {
+      "en": "HEIGHT FILTER",
+      "context": "Settings section heading for height filter settings.",
+      "fr": null
+    },
+    "dtk.settings.height_filter_max_visible.label": {
+      "en": "Visible layers",
+      "context": "Settings row label for visible layers.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Layers": "Strates"
+        }
+      }
+    },
+    "dtk.settings.height_filter_max_visible.description": {
+      "en": "Limits the height level of transports, structures, and pillars rendered in the world.",
+      "context": "Settings row description for max visible layer.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "AND": "Et",
+          "World": "Monde",
+          "Pillar": "Pilier"
+        }
+      }
+    },
+    "dtk.settings.height_filter_transport_visibility.label": {
+      "en": "Transport visibility",
+      "context": "Settings row label for height filter transport visibility mode.",
+      "fr": null
+    },
+    "dtk.settings.height_filter_transport_visibility.description": {
+      "en": "Controls how transport visibility is evaluated when filtering height layers.",
+      "context": "Settings row description for height filter transport visibility mode.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Controls": "Contrôles",
+          "Layers": "Strates"
+        }
+      }
+    },
+    "dtk.settings.height_filter_transport_visibility.tooltip": {
+      "en": "Controls the threshold requirement for transport inflection points against the visible layer.",
+      "context": "Settings tooltip for height filter transport visibility options.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Controls": "Contrôles"
+        }
+      }
+    },
+    "dtk.settings.height_filter_transport_visibility.low": {
+      "en": "Low",
+      "context": "Dropdown option for low height filter transport visibility.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Low": "Basse"
+        }
+      }
+    },
+    "dtk.settings.height_filter_transport_visibility.low.tooltip": {
+      "en": "All inflection points of the transport must be at or below the threshold layer.",
+      "context": "Tooltip for Low transport visibility option.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "All": "Tous"
+        }
+      }
+    },
+    "dtk.settings.height_filter_transport_visibility.medium": {
+      "en": "Medium",
+      "context": "Dropdown option for medium height filter transport visibility.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Medium": "Moyenne"
+        }
+      }
+    },
+    "dtk.settings.height_filter_transport_visibility.medium.tooltip": {
+      "en": "A majority of the inflection points of the transport must be at or below the threshold layer.",
+      "context": "Tooltip for Medium transport visibility option.",
+      "fr": null
+    },
+    "dtk.settings.height_filter_transport_visibility.high": {
+      "en": "High",
+      "context": "Dropdown option for high height filter transport visibility.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "High": "Haute"
+        }
+      }
+    },
+    "dtk.settings.height_filter_transport_visibility.high.tooltip": {
+      "en": "At least one inflection point of the transport must be at or below the threshold layer.",
+      "context": "Tooltip for High transport visibility option.",
+      "fr": null
+    },
+    "dtk.settings.height_filter_pillar_visibility.label": {
+      "en": "Pillar visibility",
+      "context": "Settings row label for height filter pillar visibility mode.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Pillar": "Pilier"
+        }
+      }
+    },
+    "dtk.settings.height_filter_pillar_visibility.description": {
+      "en": "Controls how pillar visibility is evaluated when filtering height layers.",
+      "context": "Settings row description for height filter pillar visibility mode.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Controls": "Contrôles",
+          "Layers": "Strates",
+          "Pillar": "Pilier"
+        }
+      }
+    },
+    "dtk.settings.height_filter_pillar_visibility.detached": {
+      "en": "Detached",
+      "context": "Dropdown option for detached height filter pillar visibility.",
+      "fr": null
+    },
+    "dtk.settings.height_filter_pillar_visibility.detached.tooltip": {
+      "en": "Evaluates each pillar's height independently against the active layer.",
+      "context": "Tooltip for Detached pillar visibility option.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "active": "actif",
+          "Pillar": "Pilier"
+        }
+      }
+    },
+    "dtk.settings.height_filter_pillar_visibility.attached": {
+      "en": "Attached",
+      "context": "Dropdown option for attached height filter pillar visibility.",
+      "fr": null
+    },
+    "dtk.settings.height_filter_pillar_visibility.attached.tooltip": {
+      "en": "Shows pillars whenever at least one visible transport or elevated structure is attached.",
+      "context": "Tooltip for Attached pillar visibility option.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Pillar": "Pilier"
+        }
+      }
+    },
+    "dtk.settings.height_filter_pillar_visibility.top": {
+      "en": "Top",
+      "context": "Dropdown option for top layer height filter pillar visibility.",
+      "fr": null
+    },
+    "dtk.settings.height_filter_pillar_visibility.top.tooltip": {
+      "en": "Controls pillar visibility based on whether its top layer is at or below the visible height limit.",
+      "context": "Tooltip for Top pillar visibility option.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Controls": "Contrôles",
+          "Pillar": "Pilier"
+        }
+      }
+    },
+    "dtk.settings.height_filter_pillar_visibility.off": {
+      "en": "Off",
+      "context": "Dropdown option for off height filter pillar visibility.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Off": "Désactivé"
+        }
+      }
+    },
+    "dtk.settings.height_filter_pillar_visibility.off.tooltip": {
+      "en": "Hides all pillars whenever any height layer is filtered out.",
+      "context": "Tooltip for Off pillar visibility option.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "All": "Tous",
+          "Any": "Tout",
+          "OUT": "SORTIE",
+          "Pillar": "Pilier"
+        }
+      }
+    },
+    "dtk.settings.global_hotkey.description": {
+      "en": "This keybind is registered with the game's controls system and can be configured in the vanilla Settings | Controls menu.",
+      "context": "Settings row description for global hotkeys.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Controls": "Contrôles",
+          "Game": "Partie",
+          "AND": "Et",
+          "Settings": "Paramètres"
+        }
+      }
+    },
+    "Kb_Bdt_TransportCleanup__label": {
+      "en": "Transport cleanup tool",
+      "context": "Label for the BDT transport cleanup control.",
+      "fr": null
+    },
+    "Kb_Bdt_TransportCleanup__tooltip": {
+      "en": "Activates the transport cleanup selection tool",
+      "context": "Tooltip for the BDT transport cleanup control.",
+      "fr": null
+    },
+    "Kb_Bdt_HeightFilterShowLayer__label": {
+      "en": "Height filter show layer",
+      "context": "Label for the BDT height filter show-layer control.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "show": "Afficher"
+        }
+      }
+    },
+    "Kb_Bdt_HeightFilterShowLayer__tooltip": {
+      "en": "Increases the maximum visible height filter layer",
+      "context": "Tooltip for the BDT height filter show-layer control.",
+      "fr": null
+    },
+    "Kb_Bdt_HeightFilterHideLayer__label": {
+      "en": "Height filter hide layer",
+      "context": "Label for the BDT height filter hide-layer control.",
+      "fr": null
+    },
+    "Kb_Bdt_HeightFilterHideLayer__tooltip": {
+      "en": "Decreases the maximum visible height filter layer",
+      "context": "Tooltip for the BDT height filter hide-layer control.",
+      "fr": null
+    },
+    "Kb_Bdt_HeightFilterTransportVisibilityHigh__label": {
+      "en": "Height filter transport visibility (high)",
+      "context": "Label for the BDT height filter transport-visibility step towards High control.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "High": "Haute"
+        }
+      }
+    },
+    "Kb_Bdt_HeightFilterTransportVisibilityHigh__tooltip": {
+      "en": "Steps transport visibility towards High",
+      "context": "Tooltip for the BDT height filter transport-visibility step towards High control.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "High": "Haute"
+        }
+      }
+    },
+    "Kb_Bdt_HeightFilterTransportVisibilityLow__label": {
+      "en": "Height filter transport visibility (low)",
+      "context": "Label for the BDT height filter transport-visibility step towards Low control.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Low": "Basse"
+        }
+      }
+    },
+    "Kb_Bdt_HeightFilterTransportVisibilityLow__tooltip": {
+      "en": "Steps transport visibility towards Low",
+      "context": "Tooltip for the BDT height filter transport-visibility step towards Low control.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Low": "Basse"
+        }
+      }
+    },
+    "Kb_Bdt_ThroughputOverlayToggle__label": {
+      "en": "Toggle throughput overlay",
+      "context": "Label for the BDT throughput-overlay control.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Throughput": "Débit"
+        }
+      }
+    },
+    "Kb_Bdt_ThroughputOverlayToggle__tooltip": {
+      "en": "Toggles the throughput overlay",
+      "context": "Tooltip for the BDT throughput-overlay control.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Throughput": "Débit"
+        }
+      }
+    },
+    "Kb_Bdt_ThroughputAoETool__label": {
+      "en": "Throughput tool",
+      "context": "Label for the BDT throughput area tool control.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Throughput": "Débit"
+        }
+      }
+    },
+    "Kb_Bdt_ThroughputAoETool__tooltip": {
+      "en": "Activates the throughput area selection tool",
+      "context": "Tooltip for the BDT throughput area tool control.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Throughput": "Débit"
+        }
+      }
+    },
+    "Kb_Bdt_TransportProductRemovalAoETool__label": {
+      "en": "Remove products in area",
+      "context": "Label for the BDT area product-removal control.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Remove": "Enlever",
+          "Products": "Produits"
+        }
+      }
+    },
+    "Kb_Bdt_TransportProductRemovalAoETool__tooltip": {
+      "en": "Activates the area product-removal tool",
+      "context": "Tooltip for the BDT area product-removal control.",
+      "fr": null
+    },
+    "Kb_Bdt_PollutionOverlayToggle__label": {
+      "en": "Toggle pollution overlay",
+      "context": "Label for the BDT pollution-overlay control.",
+      "fr": null
+    },
+    "Kb_Bdt_PollutionOverlayToggle__tooltip": {
+      "en": "Toggles the pollution overlay",
+      "context": "Tooltip for the BDT pollution-overlay control.",
+      "fr": null
+    },
+    "Kb_Bdt_RadiationOverlayToggle__label": {
+      "en": "Toggle radiation overlay",
+      "context": "Label for the BDT radiation-overlay control.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Radiation": "Rayonnement"
+        }
+      }
+    },
+    "Kb_Bdt_RadiationOverlayToggle__tooltip": {
+      "en": "Toggles the radiation overlay",
+      "context": "Tooltip for the BDT radiation-overlay control.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Radiation": "Rayonnement"
+        }
+      }
+    },
+    "Kb_Bdt_LayoutBoxMode__label": {
+      "en": "Toggle layout box overlay",
+      "context": "Label for the BDT layout-box overlay control.",
+      "fr": null
+    },
+    "Kb_Bdt_LayoutBoxMode__tooltip": {
+      "en": "Toggles layout box overlay",
+      "context": "Tooltip for the BDT layout-box overlay control.",
+      "fr": null
+    },
+    "Kb_Bdt_UndoPlacement__label": {
+      "en": "Undo placement",
+      "context": "Label for the BDT undo-placement control.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Place": "Placer",
+          "Undo": "Annuler",
+          "Cement": "Ciment"
+        }
+      }
+    },
+    "Kb_Bdt_UndoPlacement__tooltip": {
+      "en": "Undoes the last BDT placement action",
+      "context": "Tooltip for the BDT undo-placement control.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Place": "Placer",
+          "Cement": "Ciment"
+        }
+      }
+    },
+    "Kb_Bdt_TransportLazyHeight__label": {
+      "en": "Transport lazy height routing",
+      "context": "Label for the BDT transport lazy-height control.",
+      "fr": null
+    },
+    "Kb_Bdt_TransportLazyHeight__tooltip": {
+      "en": "Holds lazy height matching mode while placing transports (Alt)",
+      "context": "Tooltip for the BDT transport lazy-height control.",
+      "fr": null
+    },
+    "dtk.settings.action.restore_defaults": {
+      "en": "Restore defaults",
+      "context": "Button label for restoring default settings.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Default": "Par défaut",
+          "Restore defaults": "Rétablir les valeurs par défaut"
+        }
+      }
+    },
+    "dtk.settings.action.restore_defaults.tooltip": {
+      "en": "Restore the global mod defaults for all settings.",
+      "context": "Tooltip for restoring default settings.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "All": "Tous",
+          "Default": "Par défaut",
+          "Settings": "Paramètres",
+          "All set": "Tout est prêt"
+        }
+      }
+    },
+    "dtk.settings.action.save_as_global": {
+      "en": "Save as config",
+      "context": "Button label for saving settings as config default.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Save": "Sauvegarde"
+        }
+      }
+    },
+    "dtk.settings.action.save_as_global.tooltip": {
+      "en": "Save these settings to config.json. They will be used as the defaults for all new games.",
+      "context": "Tooltip for saving settings as config default.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "All": "Tous",
+          "New": "Nouveau",
+          "Default": "Par défaut",
+          "New game": "Nouvelle partie",
+          "Settings": "Paramètres",
+          "Save": "Sauvegarde"
+        }
+      }
+    },
+    "dtk.settings.status.restored_defaults": {
+      "en": "Restored built-in defaults in memory.",
+      "context": "Status message after settings are restored to defaults.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Default": "Par défaut",
+          "Stored": "Stocké"
+        }
+      }
+    },
+    "dtk.settings.status.saved_to_config": {
+      "en": "Saved to config.json.",
+      "context": "Status message after settings are saved.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Saved": "Sauvegardé"
+        }
+      }
+    },
+    "dtk.settings.status.save_failed": {
+      "en": "Save failed: {0}",
+      "context": "Status message after settings save fails. {0} = error message.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Save": "Sauvegarde"
+        }
+      }
+    },
+    "dtk.settings.status.store_not_initialized": {
+      "en": "Save failed: settings store is not initialized.",
+      "context": "Status message when settings store is not initialized.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Settings": "Paramètres",
+          "Save": "Sauvegarde"
+        }
+      }
+    },
+    "dtk.blueprint.copy_as_markdown.button": {
+      "en": "Copy as Markdown",
+      "context": "Button label for copying blueprint information as Markdown.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Copy": "Copier"
+        }
+      }
+    },
+    "dtk.blueprint.copy_as_markdown.tooltip": {
+      "en": "Copy blueprint stats as a Markdown table to the clipboard, ready to paste into the Hub.",
+      "context": "Tooltip for copying one blueprint as Markdown.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Ready": "Prêt",
+          "Copy": "Copier",
+          "Paste": "Coller",
+          "Blueprint": "Plan"
+        }
+      }
+    },
+    "dtk.blueprint.copy_folder_as_markdown.tooltip": {
+      "en": "Copy folder blueprint list as a Markdown table to the clipboard.",
+      "context": "Tooltip for copying a blueprint folder as Markdown.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Copy": "Copier",
+          "Blueprint": "Plan"
+        }
+      }
+    },
+    "dtk.blueprint.construction_cost": {
+      "en": "Construction cost:",
+      "context": "Label for construction cost in the blueprint statistics panel.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Cost:": "Coût :"
+        }
+      }
+    },
+    "dtk.blueprint.operational_cost": {
+      "en": "Operational cost:",
+      "context": "Label for operational cost in the blueprint statistics panel.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Cost:": "Coût :"
+        }
+      }
+    },
+    "dtk.markdown.components.heading": {
+      "en": "Components",
+      "context": "Markdown section heading for component counts.",
+      "fr": null
+    },
+    "dtk.markdown.construction.heading": {
+      "en": "Construction",
+      "context": "Markdown section heading for construction costs.",
+      "fr": null
+    },
+    "dtk.markdown.operational.heading": {
+      "en": "Operational",
+      "context": "Markdown section heading for operational stats.",
+      "fr": null
+    },
+    "dtk.markdown.entity.header": {
+      "en": "Entity",
+      "context": "Markdown table header for entity names.",
+      "fr": null
+    },
+    "dtk.markdown.count.header": {
+      "en": "Count",
+      "context": "Markdown table header for counts.",
+      "fr": null
+    },
+    "dtk.markdown.product.header": {
+      "en": "Product",
+      "context": "Markdown table header for product names.",
+      "fr": null
+    },
+    "dtk.markdown.quantity.header": {
+      "en": "Quantity",
+      "context": "Markdown table header for quantities.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Quantity": "Quantité"
+        }
+      }
+    },
+    "dtk.markdown.property.header": {
+      "en": "Property",
+      "context": "Markdown table header for property names.",
+      "fr": null
+    },
+    "dtk.markdown.value.header": {
+      "en": "Value",
+      "context": "Markdown table header for values.",
+      "fr": null
+    },
+    "dtk.markdown.blueprint.header": {
+      "en": "Blueprint",
+      "context": "Markdown table header for blueprint names.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Blueprint": "Plan"
+        }
+      }
+    },
+    "dtk.markdown.folder.header": {
+      "en": "Folder",
+      "context": "Markdown table header for folder names.",
+      "fr": null
+    },
+    "dtk.markdown.entities.stat": {
+      "en": "Entities",
+      "context": "Markdown operational stat label for entity count.",
+      "fr": null
+    },
+    "dtk.markdown.per_month.suffix": {
+      "en": "/ mo",
+      "context": "Markdown suffix for monthly maintenance columns.",
+      "fr": null
+    },
+    "dtk.throughput.title": {
+      "en": "Throughput",
+      "context": "Panel title for the throughput inspector.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Throughput": "Débit"
+        }
+      }
+    },
+    "dtk.throughput.display": {
+      "en": "Display throughput",
+      "context": "Checkbox label to enable display of throughput in the world.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Throughput": "Débit"
+        }
+      }
+    },
+    "dtk.throughput.days_to_average": {
+      "en": "days to average",
+      "context": "Label for the days to average setting.",
+      "fr": null
+    },
+    "dtk.settings.throughput.heading": {
+      "en": "THROUGHPUT",
+      "context": "Settings section heading for throughput settings.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Throughput": "Débit"
+        }
+      }
+    },
+    "dtk.settings.throughput_toggle.label": {
+      "en": "Throughput overlay",
+      "context": "Settings row label for throughput overlay toggle.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Throughput": "Débit"
+        }
+      }
+    },
+    "dtk.settings.throughput_toggle.description": {
+      "en": "Enables/disables the in-world throughput overlays. Individual entities' toggle must still be switched on in inspector or by the throughput tool.",
+      "context": "Settings row description for throughput overlay visibility.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Inspect": "Inspecter",
+          "Throughput": "Débit",
+          "World": "Monde",
+          "Overlays": "Calques"
+        }
+      }
+    },
+    "dtk.settings.throughput_glow.label": {
+      "en": "Enable heatmap glow effect",
+      "context": "Settings row label for heatmap glow toggle.",
+      "fr": null
+    },
+    "dtk.settings.throughput_glow.description": {
+      "en": "Cast a glowing light onto the ground matching the heatmap color. Operates independently of the text overlay. Disable if causing lag.",
+      "context": "Settings row description for heatmap glow.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Color": "Couleur"
+        }
+      }
+    },
+    "dtk.settings.throughput_heatmap.label": {
+      "en": "Throughput coloring (heat map)",
+      "context": "Settings row label for throughput heat-map.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Color": "Couleur",
+          "Map": "Carte",
+          "Throughput": "Débit",
+          "Heat": "Chaleur"
+        }
+      }
+    },
+    "dtk.settings.throughput_colorblind.label": {
+      "en": "Colorblind-friendly colors",
+      "context": "Settings row label for colorblind-friendly heatmap colors.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Color": "Couleur"
+        }
+      }
+    },
+    "dtk.settings.throughput_colorblind.description": {
+      "en": "Changes the heat-map gradients from Green-Orange-Red to Blue-Yellow-Red for better visibility.",
+      "context": "Settings row description / tooltip for colorblind heatmap colors.",
+      "fr": null
+    },
+    "dtk.settings.throughput_show_as_percent.label": {
+      "en": "Show throughput as percent",
+      "context": "Settings row label for showing throughput as percentage of capacity.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Throughput": "Débit",
+          "show": "Afficher"
+        }
+      }
+    },
+    "dtk.settings.throughput_show_as_percent.description": {
+      "en": "Switches the in-world throughput display format from absolute numbers (items/min) to a percentage of the entity's maximum capacity.",
+      "context": "Settings row description for showing throughput as percent.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Throughput": "Débit",
+          "World": "Monde",
+          "Capacity": "Capacité"
+        }
+      }
+    },
+    "dtk.throughput.aoe_tool.name": {
+      "en": "Throughput Area Tool",
+      "context": "Name of the throughput AoE tool.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Throughput": "Débit"
+        }
+      }
+    },
+    "dtk.throughput.aoe_tool.tooltip": {
+      "en": "Click and drag to select an area, then configure throughput display settings for all selected entities by type.",
+      "context": "Tooltip for the throughput AoE tool button.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "All": "Tous",
+          "AND": "Et",
+          "Throughput": "Débit",
+          "Settings": "Paramètres"
+        }
+      }
+    },
+    "dtk.throughput.aoe_tool.window_title": {
+      "en": "Configure Throughput in Area",
+      "context": "Title of the throughput configuration tool window.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Throughput": "Débit"
+        }
+      }
+    },
+    "dtk.throughput.aoe_tool.apply": {
+      "en": "Apply",
+      "context": "Button label to apply changes.",
+      "fr": null
+    },
+    "dtk.throughput.aoe_tool.close": {
+      "en": "Close",
+      "context": "Button label to close window.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Close": "Fermer"
+        }
+      }
+    },
+    "dtk.throughput.aoe_tool.no_change": {
+      "en": "No change",
+      "context": "Dropdown option to keep existing throughput display settings.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "No change": "Aucun changement"
+        }
+      }
+    },
+    "dtk.throughput.aoe_tool.enable": {
+      "en": "Enable",
+      "context": "Dropdown option to force enable throughput display.",
+      "fr": null
+    },
+    "dtk.throughput.aoe_tool.disable": {
+      "en": "Disable",
+      "context": "Dropdown option to force disable throughput display.",
+      "fr": null
+    },
+    "dtk.throughput.aoe_tool.override_days_label": {
+      "en": "Set averaging period",
+      "context": "Label for setting the throughput averaging period in the AoE tool bulk panel.",
+      "fr": null
+    },
+    "dtk.throughput.days": {
+      "en": "days",
+      "context": "Label for days unit.",
+      "fr": null
+    },
+    "dtk.throughput.aoe_tool.global_header": {
+      "en": "Batch settings",
+      "context": "Header for the bulk action settings section.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Settings": "Paramètres"
+        }
+      }
+    },
+    "dtk.throughput.aoe_tool.global_display": {
+      "en": "Display state: ",
+      "context": "Label for global display state setting.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "State": "État"
+        }
+      }
+    },
+    "dtk.throughput.aoe_tool.select_all_label": {
+      "en": "Select / deselect all",
+      "context": "Label next to the master checkbox to toggle all items.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "All": "Tous"
+        }
+      }
+    },
+    "dtk.transport_product_removal.aoe_tool.name": {
+      "en": "Remove products in area",
+      "context": "Name of the transport product-removal AoE tool.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Remove": "Enlever",
+          "Products": "Produits"
+        }
+      }
+    },
+    "dtk.transport_product_removal.aoe_tool.window_title": {
+      "en": "Remove products in area",
+      "context": "Title of the transport product-removal AoE window.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Remove": "Enlever",
+          "Products": "Produits"
+        }
+      }
+    },
+    "dtk.transport_product_removal.aoe_tool.select_all": {
+      "en": "Select / deselect all entity types",
+      "context": "Label for the AoE product-removal entity-type master toggle.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "All": "Tous"
+        }
+      }
+    },
+    "dtk.transport_product_removal.aoe_tool.connector": {
+      "en": "Connector",
+      "context": "Player-facing name for mini-zippers in the AoE product-removal entity-type list.",
+      "fr": null
+    },
+    "dtk.transport_product_removal.aoe_tool.balancer": {
+      "en": "Balancer",
+      "context": "Player-facing name for zippers in the AoE product-removal entity-type list.",
+      "fr": null
+    },
+    "dtk.transport_product_removal.aoe_tool.remove_count": {
+      "en": "Remove ({0})",
+      "context": "Regular AoE product-removal button. {0} = entity count eligible for a regular removal request.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Remove": "Enlever"
+        }
+      }
+    },
+    "dtk.transport_product_removal.aoe_tool.cancel_count": {
+      "en": "Cancel ({0})",
+      "context": "Cancel regular AoE product-removal button. {0} = active order count.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Cancel": "Annuler"
+        }
+      }
+    },
+    "dtk.transport_product_removal.aoe_tool.quick_remove": {
+      "en": "Quick remove",
+      "context": "Quick AoE product-removal button label.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Remove": "Enlever",
+          "Quick remove": "Retrait rapide"
+        }
+      }
+    },
+    "dtk.transport_product_removal.aoe_tool.remove_tooltip": {
+      "en": "Sends remove orders for all products in the selected entities.",
+      "context": "Tooltip for the regular AoE product-removal button.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "All": "Tous",
+          "Remove": "Enlever",
+          "Orders": "Ordres",
+          "Products": "Produits",
+          "All Products": "Tous les produits"
+        }
+      }
+    },
+    "dtk.transport_product_removal.aoe_tool.quick_remove_tooltip": {
+      "en": "Immediately removes all products from the selected entities for the shown Unity cost.",
+      "context": "Tooltip for the quick AoE product-removal button.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "All": "Tous",
+          "Remove": "Enlever",
+          "Products": "Produits",
+          "All Products": "Tous les produits"
+        }
+      }
+    },
+    "dtk.transport_product_removal.aoe_tool.cancel_tooltip": {
+      "en": "Cancels the current remove orders.",
+      "context": "Tooltip for the enabled cancel AoE product-removal button.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Cancel": "Annuler",
+          "Remove": "Enlever",
+          "Orders": "Ordres"
+        }
+      }
+    },
+    "dtk.transport_product_removal.aoe_tool.nothing_to_cancel_tooltip": {
+      "en": "No current remove orders to cancel.",
+      "context": "Tooltip for the disabled cancel AoE product-removal button.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Cancel": "Annuler",
+          "Remove": "Enlever",
+          "Orders": "Ordres"
+        }
+      }
+    },
+    "dtk.transport_product_removal.aoe_tool.no_entities_tooltip": {
+      "en": "No entities are targeted.",
+      "context": "Tooltip when an AoE product-removal action has no targeted entities.",
+      "fr": null
+    },
+    "dtk.transport_product_removal.aoe_tool.no_products_tooltip": {
+      "en": "No products to remove.",
+      "context": "Tooltip when an AoE product-removal action has no products to remove.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "to remove": "pour supprimer",
+          "Remove": "Enlever",
+          "Products": "Produits"
+        }
+      }
+    },
+    "dtk.transport_product_removal.aoe_tool.not_enough_unity_tooltip": {
+      "en": "Not enough Unity to quick remove the selected products.",
+      "context": "Tooltip when the quick AoE product-removal action is unaffordable.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Remove": "Enlever",
+          "Not enough Unity": "Pas assez d'Unity",
+          "Products": "Produits",
+          "Quick remove": "Retrait rapide"
+        }
+      }
+    },
+    "dtk.transport_product_removal.aoe_tool.products_to_remove": {
+      "en": "Products to remove ({0} total)",
+      "context": "AoE product preview title. {0} = total buffered product quantity.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "to remove": "pour supprimer",
+          "Remove": "Enlever",
+          "Products": "Produits"
+        }
+      }
+    },
+    "dtk.settings.layout_box.heading": {
+      "en": "LAYOUT",
+      "context": "Settings section heading for layout box mode.",
+      "fr": null
+    },
+    "dtk.settings.layout_box.label": {
+      "en": "Toggle layout box overlay",
+      "context": "Settings row label for layout box mode.",
+      "fr": null
+    },
+    "dtk.settings.layout_box.description": {
+      "en": "Enables an X-Ray overlay rendering voxel bounding boxes around buildings to show their layout and clearance.",
+      "context": "Settings description for layout box mode.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Build": "Construction",
+          "AND": "Et",
+          "Clear": "Retirer",
+          "Rendering": "Le rendu",
+          "show": "Afficher",
+          "Buildings": "Bâtiments"
+        }
+      }
+    },
+    "dtk.settings.recycle_bin.heading": {
+      "en": "RECYCLE BIN",
+      "context": "Settings section heading for Recycle Bin settings.",
+      "fr": null
+    },
+    "dtk.settings.use_recycle_bin.label": {
+      "en": "Use recycle bin",
+      "context": "Settings checkbox label for enabling recycle bin.",
+      "fr": null
+    },
+    "dtk.settings.use_recycle_bin.description": {
+      "en": "When enabled, blueprints and folders are copied to the recycle bin before deletion or updates, and the delete confirmation popup is suppressed.",
+      "context": "Settings checkbox description for enabling recycle bin.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Delete": "Supprimer",
+          "Confirm": "Valider",
+          "Blueprints": "Plans",
+          "Enabled": "Autorisée",
+          "Update": "Mettre à jour",
+          "AND": "Et",
+          "Blueprint": "Plan"
+        }
+      }
+    },
+    "dtk.settings.recycle_bin_folder_name.label": {
+      "en": "Folder name",
+      "context": "Settings text field label for recycle bin folder name.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Name": "Nom"
+        }
+      }
+    },
+    "dtk.settings.recycle_bin_folder_name.description": {
+      "en": "The folder name under the blueprint book root to use as the Recycle Bin.",
+      "context": "Settings text field description for recycle bin folder name.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Name": "Nom",
+          "Blueprint": "Plan"
+        }
+      }
+    },
+    "dtk.settings.recycle_bin_folder_name.invalid": {
+      "en": "Invalid folder name. Must not be empty and under 60 characters.",
+      "context": "Validation message for an invalid recycle bin folder name.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Empty": "Vide",
+          "AND": "Et",
+          "Name": "Nom",
+          "Characters": "Caractères"
+        }
+      }
+    },
+    "dtk.undo.success": {
+      "en": "Undo: Placement reverted successfully.",
+      "context": "Toast or message after undoing a placement.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Place": "Placer",
+          "Revert": "Rétrograder",
+          "Undo": "Annuler",
+          "Cement": "Ciment"
+        }
+      }
+    },
+    "dtk.undo.no_action": {
+      "en": "Undo: No placement actions to revert.",
+      "context": "Toast or message when undo queue is empty.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Place": "Placer",
+          "Revert": "Rétrograder",
+          "Undo": "Annuler",
+          "Cement": "Ciment"
+        }
+      }
+    },
+    "dtk.settings.pollution.heading": {
+      "en": "POLLUTION OVERLAY",
+      "context": "Settings section heading for pollution overlay settings.",
+      "fr": null
+    },
+    "dtk.settings.pollution_toggle.label": {
+      "en": "Pollution overlay",
+      "context": "Settings row label for pollution overlay toggle.",
+      "fr": null
+    },
+    "dtk.settings.pollution_toggle.description": {
+      "en": "Enables/disables the in-world pollution rate overlay. Displays averages over the configured days. These values include the effects of game difficulty settings and researched pollution-reduction technologies.",
+      "context": "Settings row description for pollution overlay visibility.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Game": "Partie",
+          "Search": "Rechercher",
+          "Research": "Recherche",
+          "AND": "Et",
+          "Settings": "Paramètres",
+          "World": "Monde",
+          "Game difficulty": "Difficulté"
+        }
+      }
+    },
+    "dtk.settings.pollution_glow.label": {
+      "en": "Enable heatmap glow effect",
+      "context": "Settings row label for pollution heatmap glow toggle.",
+      "fr": null
+    },
+    "dtk.settings.pollution_glow.description": {
+      "en": "Cast a glowing light onto polluting entities matching their emission intensity. Disable if causing lag.",
+      "context": "Settings row description for pollution heatmap glow.",
+      "fr": null
+    },
+    "dtk.settings.pollution_days.label": {
+      "en": "Averaging period",
+      "context": "Settings row label for the days to average pollution.",
+      "fr": null
+    },
+    "dtk.settings.pollution_days.description": {
+      "en": "Configures the sliding window in game days [0-360] to average emissions. Setting this to 0 completely disables data collection and patches.",
+      "context": "Settings row description for pollution averaging period.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Collect": "Réclamer",
+          "Game": "Partie",
+          "AND": "Et"
+        }
+      }
+    },
+    "dtk.settings.pollution_show_air.label": {
+      "en": "Show air pollution",
+      "context": "Settings checkbox label for showing air pollution.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Air pollution": "Pollution de l'air",
+          "show": "Afficher"
+        }
+      }
+    },
+    "dtk.settings.pollution_show_air.description": {
+      "en": "Enables/disables the in-world pollution rate overlay for gaseous air emissions (smokestacks/flares).",
+      "context": "Settings checkbox description for showing air pollution.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Flare": "Torchère",
+          "World": "Monde"
+        }
+      }
+    },
+    "dtk.settings.pollution_show_ground.label": {
+      "en": "Show water pollution",
+      "context": "Settings checkbox label for showing water pollution.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Water pollution": "Pollution de l'eau",
+          "Water": "Eau",
+          "show": "Afficher"
+        }
+      }
+    },
+    "dtk.settings.pollution_show_ground.description": {
+      "en": "Enables/disables the in-world pollution rate overlay for liquid water discharges (wastewater outfalls).",
+      "context": "Settings checkbox description for showing water pollution.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "World": "Monde",
+          "Waste": "Déchets",
+          "Water": "Eau"
+        }
+      }
+    },
+    "dtk.settings.pollution_show_solid_waste.label": {
+      "en": "Show ground pollution (landfill)",
+      "context": "Settings checkbox label for showing ground pollution from landfill.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "show": "Afficher"
+        }
+      }
+    },
+    "dtk.settings.pollution_show_solid_waste.description": {
+      "en": "Enables/disables the in-world pollution overlay for solid waste dumping on terrain (active landfill). Overlay labels are formatted as [Pollution(Tiles)].",
+      "context": "Settings checkbox description for showing ground landfill pollution.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Waste dumping": "Déversement de déchets",
+          "active": "actif",
+          "World": "Monde",
+          "Waste": "Déchets",
+          "tiles": "tuiles",
+          "Dumping": "Déversement"
+        }
+      }
+    },
+    "dtk.settings.pollution_show_vehicle.label": {
+      "en": "Show vehicle & train pollution",
+      "context": "Settings checkbox label for showing vehicle & train pollution.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "show": "Afficher"
+        }
+      }
+    },
+    "dtk.settings.pollution_show_vehicle.description": {
+      "en": "Enables/disables the in-world pollution rate overlay for vehicles and locomotives.",
+      "context": "Settings checkbox description for showing vehicle pollution.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Vehicles": "Véhicules",
+          "AND": "Et",
+          "World": "Monde"
+        }
+      }
+    },
+    "dtk.settings.pollution_show_ship.label": {
+      "en": "Show ship pollution",
+      "context": "Settings checkbox label for showing ship pollution.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "show": "Afficher"
+        }
+      }
+    },
+    "dtk.settings.pollution_show_ship.description": {
+      "en": "Enables/disables the in-world pollution rate overlay for ships. Displays the predicted pollution rate based on the current cargo route's round-trip time and fuel consumption. These values include the effects of game difficulty settings and researched pollution-reduction technologies.",
+      "context": "Settings checkbox description for showing ship pollution.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Cargo": "Cargaison",
+          "Consumption": "Consommation",
+          "Fuel": "Carburant",
+          "Fuel consumption": "Consommation de carburant",
+          "Game": "Partie",
+          "Search": "Rechercher",
+          "Research": "Recherche",
+          "AND": "Et",
+          "Settings": "Paramètres",
+          "World": "Monde",
+          "Game difficulty": "Difficulté"
+        }
+      }
+    },
+    "dtk.settings.radiation.heading": {
+      "en": "RADIATION OVERLAY",
+      "context": "Settings section heading for radiation overlay settings.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Radiation": "Rayonnement"
+        }
+      }
+    },
+    "dtk.settings.radiation_toggle.label": {
+      "en": "Radiation overlay",
+      "context": "Settings row label for radiation overlay toggle.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Radiation": "Rayonnement"
+        }
+      }
+    },
+    "dtk.settings.radiation_toggle.description": {
+      "en": "Shows the average amount of unsafe radioactive product held by each entity at the daily sample points used by the overlay.",
+      "context": "Settings row description for radiation overlay visibility.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "active": "actif"
+        }
+      }
+    },
+    "dtk.settings.radiation_glow.label": {
+      "en": "Enable heatmap glow effect",
+      "context": "Settings row label for radiation heatmap glow toggle.",
+      "fr": null
+    },
+    "dtk.settings.radiation_glow.description": {
+      "en": "Highlights and adds a glow to entities according to their sampled unsafe radioactive inventory. Disable if causing lag.",
+      "context": "Settings row description for radiation heatmap glow.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "active": "actif",
+          "AND": "Et"
+        }
+      }
+    },
+    "dtk.settings.radiation_days.label": {
+      "en": "Averaging period",
+      "context": "Settings row label for the days to average radiation.",
+      "fr": null
+    },
+    "dtk.settings.radiation_days.description": {
+      "en": "Configures the sliding window in game days [0-360] to average sampled unsafe radioactive inventory. Setting this to 0 disables data collection.",
+      "context": "Settings row description for radiation averaging period.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Collect": "Réclamer",
+          "Game": "Partie",
+          "active": "actif"
+        }
+      }
+    },
+    "dtk.settings.place_folder.heading": {
+      "en": "PLACE FOLDER",
+      "context": "Settings section heading for place folder settings.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Place": "Placer"
+        }
+      }
+    },
+    "dtk.settings.blueprint_spacing.label": {
+      "en": "Blueprint spacing",
+      "context": "Settings row label for blueprint spacing.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Blueprint": "Plan"
+        }
+      }
+    },
+    "dtk.settings.blueprint_spacing.description": {
+      "en": "Spacing (in tiles) between blueprints placed side-by-side during batch placing [0-12].",
+      "context": "Settings row description for blueprint spacing.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Blueprints": "Plans",
+          "Place": "Placer",
+          "Blueprint": "Plan",
+          "tiles": "tuiles"
+        }
+      }
+    },
+    "dtk.blueprint.place_all.button": {
+      "en": "Place all",
+      "context": "Button label for placing ghosts of all designs in the folder.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "All": "Tous",
+          "Place": "Placer"
+        }
+      }
+    },
+    "dtk.blueprint.place_all.tooltip": {
+      "en": "Place all blueprints in this folder.",
+      "context": "Tooltip for placing all blueprints in a folder.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "All": "Tous",
+          "Blueprints": "Plans",
+          "Place": "Placer",
+          "Blueprint": "Plan"
+        }
+      }
+    },
+    "dtk.blueprint.update.tooltip": {
+      "en": "Update the selected blueprint from a new area selection.",
+      "context": "Tooltip for updating the selected blueprint from a new area selection.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "New": "Nouveau",
+          "Update": "Mettre à jour",
+          "Blueprint": "Plan"
+        }
+      }
+    },
+    "dtk.settings.height_filter.all": {
+      "en": "All",
+      "context": "Dropdown option for all height filter layers.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "All": "Tous"
+        }
+      }
+    },
+    "dtk.settings.height_filter.controls_tooltip": {
+      "en": "These keybinds are registered with the game's controls system and can be configured in the vanilla Settings | Controls menu.",
+      "context": "Tooltip noting that height filter keybinds are configured in vanilla Settings | Controls.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Controls": "Contrôles",
+          "Game": "Partie",
+          "AND": "Et",
+          "Settings": "Paramètres"
+        }
+      }
+    },
+    "dtk.settings.throughput_heatmap.none": {
+      "en": "None",
+      "context": "Dropdown option for no heatmap.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "None": "Aucun"
+        }
+      }
+    },
+    "dtk.settings.throughput_heatmap.relative": {
+      "en": "Relative",
+      "context": "Dropdown option for relative heatmap.",
+      "fr": null
+    },
+    "dtk.settings.throughput_heatmap.capacity": {
+      "en": "Capacity",
+      "context": "Dropdown option for capacity heatmap.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Capacity": "Capacité"
+        }
+      }
+    },
+    "dtk.settings.hotkey.or": {
+      "en": "or",
+      "context": "Word 'or' separating hotkeys.",
+      "fr": null
+    },
+    "dtk.groundwater.insights_title": {
+      "en": "Reservoir insights: {0}",
+      "context": "Title for reservoir rich tooltip floater where {0} is the localized product name.",
+      "fr": null
+    },
+    "dtk.groundwater.last_year_avg_draw": {
+      "en": "Last year's avg monthly draw",
+      "context": "Label for average monthly groundwater drawn over the past 12 months.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "month": "mois",
+          "Last year": "L'année dernière"
+        }
+      }
+    },
+    "dtk.groundwater.sustainable_draw": {
+      "en": "Max sustainable draw",
+      "context": "Label for maximum sustainable monthly groundwater draw.",
+      "fr": null
+    },
+    "dtk.groundwater.sustainable_tooltip": {
+      "en": "Calculated steady-state monthly replenishment rate post year 10 based on the Weather difficulty setting (Rainwater yield setting affects only Rainwater Harvesters, not groundwater).",
+      "context": "Tooltip explaining sustainable monthly groundwater draw calculation.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Replenish": "Fertilité restaurée",
+          "Rainwater yield": "Rendement de l'eau de pluie",
+          "Weather": "Météo",
+          "State": "État",
+          "month": "mois",
+          "Groundwater": "Nappe phréatique",
+          "Water": "Eau",
+          "Rainwater harvester": "Récupérateur d'eau de pluie"
+        }
+      }
+    },
+    "dtk.groundwater.expected_yearly_change": {
+      "en": "Expected yearly change",
+      "context": "Label for expected net reservoir level change over the next year.",
+      "fr": null
+    },
+    "dtk.groundwater.expected_years_remaining": {
+      "en": "Expected years remaining",
+      "context": "Label for expected years until groundwater depletion.",
+      "fr": null
+    },
+    "dtk.groundwater.years_remaining_stable": {
+      "en": "Stable",
+      "context": "Indicator that water level is stable or increasing.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Stable": "Équilibré"
+        }
+      }
+    },
+    "dtk.groundwater.years_remaining_over1000": {
+      "en": ">1000 years",
+      "context": "Indicator that depletion is more than 1000 years away.",
+      "fr": null
+    },
+    "dtk.groundwater.monthly_chart_title": {
+      "en": "Monthly Reserve Level (1st of Month)",
+      "context": "Title for 12-month groundwater historical bar chart.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "month": "mois"
+        }
+      }
+    },
+    "dtk.groundwater.yearly_chart_title": {
+      "en": "10-Year Reserve Level (1st of Jan)",
+      "context": "Title for 10-year groundwater historical bar chart.",
+      "fr": null
+    },
+    "dtk.groundwater.safe_level": {
+      "en": "Safe reserve",
+      "context": "Legend label for safe groundwater reserve level.",
+      "fr": null
+    },
+    "dtk.groundwater.low_level": {
+      "en": "Low reserve",
+      "context": "Legend label for low groundwater reserve warning level.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Low": "Basse"
+        }
+      }
+    },
+    "dtk.groundwater.trend_filling": {
+      "en": "Filling",
+      "context": "Indicator that reservoir is filling.",
+      "fr": null
+    },
+    "dtk.groundwater.trend_emptying": {
+      "en": "Depleting",
+      "context": "Indicator that reservoir is depleting.",
+      "fr": null
+    },
+    "dtk.groundwater.trend_balanced": {
+      "en": "Balanced",
+      "context": "Indicator that reservoir draw matches replenish.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Balanced": "Équilibré"
+        }
+      }
+    },
+    "dtk.groundwater.trend_idle": {
+      "en": "Idle / No draw recorded",
+      "context": "Indicator when no pump draw was recorded in last full month.",
+      "fr": null,
+      "references": {
+        "fr": {
+          "Idle": "Inactif"
+        }
+      }
+    },
+    "dtk.groundwater.tracking_notice": {
+      "en": "Tracking in progress ({0}/{1} months recorded)",
+      "context": "Notice when less than 12 months of data have been tracked since mod start.",
+      "de": "Aufzeichnung läuft ({0}/{1} Monate erfasst)",
+      "es": "Seguimiento en curso ({0}/{1} meses registrados)",
+      "fr": null,
+      "it": "Monitoraggio in corso ({0}/{1} mesi registrati)",
+      "pt": "Monitoramento em andamento ({0}/{1} meses registrados)",
+      "ru": "Идёт наблюдение (записано месяцев: {0}/{1})",
+      "sv": "Mätning pågår ({0}/{1} månader registrerade)",
+      "zh": "正在记录（已记录 {0}/{1} 个月）",
+      "references": {
+        "de": {
+          "months": "Monate",
+          "month": "Monat"
+        },
+        "es": {
+          "months": "meses",
+          "month": "mes"
+        },
+        "fr": {
+          "months": "mois",
+          "month": "mois"
+        },
+        "it": {
+          "months": "mesi",
+          "month": "mese"
+        },
+        "pt": {
+          "months": "meses",
+          "month": "mês"
+        },
+        "ru": {
+          "months": "мес.",
+          "month": "месяц"
+        },
+        "sv": {
+          "months": "månader",
+          "month": "månad"
+        },
+        "zh": {
+          "months": "月",
+          "month": "月"
+        }
+      }
+    }
+  },
+  "keys_needing_translation": 206
+}
