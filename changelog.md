@@ -2,7 +2,7 @@
 
 This private changelog tracks in-progress and alpha changes for maintainers and testers. Public release notes still live in `changelog.txt` and are updated only when packaging or releasing.
 
-## v0.15.0 [unreleased]
+## v0.15.0 [packaged]
 
 - Restore the 0–360 day range for pollution and radiation on both settings tabs. Missing upper bounds clamped edits to zero and rejected nonzero resets.
 
