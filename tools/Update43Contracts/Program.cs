@@ -45,6 +45,7 @@ public static partial class Program
         BuildingCancellationContracts(mod);
         SurfaceInstantBuildContracts(mod);
         RadiationContracts(mod);
+        ConstructionContracts(mod);
         ProductProto a = Product("A"), b = Product("B"), placeholder = Product("Mixed");
         var category = (MixedMaterialCategory)RuntimeHelpers.GetUninitializedObject(typeof(MixedMaterialCategory));
         var members = new[] { Member(category, a), Member(category, b) };

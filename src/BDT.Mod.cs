@@ -99,6 +99,7 @@ public sealed class DesignerToolkitMod : IMod, IDisposable
     public void RegisterPrototypes(ProtoRegistrator registrator)
     {
         m_harmony = new Harmony("DesignerToolkit");
+        ConstructionMaterials.Install(m_harmony);
         BlueprintUpdater.ApplyPatches(m_harmony);
         PillarCleanup.ApplyPatches(m_harmony);
         // TEMPORARY INVESTIGATION PATCH intentionally disabled.
@@ -161,6 +162,7 @@ public sealed class DesignerToolkitMod : IMod, IDisposable
         DesignerToolkitSettings.Initialize(JsonConfig, m_settingsStateStore,
             resolver.Resolve<IFileSystemHelper>().GameDataRootDirPath, gameWasLoaded, m_legacyConfig);
         m_legacyConfig = null;
+        ConstructionMaterials.SetRegistry(resolver.Resolve<IVehicleBuffersRegistry>());
         DesignerToolkitSettings.SetBlueprintsLibraryProvider(() => resolver.Resolve<Mafi.Core.Entities.Blueprints.BlueprintsLibrary>());
         CompletedBuildingCut.Initialize(resolver, ModStateJsonStores.CreateDefault(JsonConfig, BuildingMoveOrders.StateConfigKey));
         m_gameLoopEvents.SyncUpdate.AddNonSaveable(this, CompletedBuildingCut.RefreshAvailabilityIfChanged);
@@ -312,6 +314,7 @@ public sealed class DesignerToolkitMod : IMod, IDisposable
 
     public void Dispose()
     {
+        ConstructionMaterials.SetRegistry(null);
         unsubscribeWorldEvents();
         m_harmony?.UnpatchAll("DesignerToolkit");
     }

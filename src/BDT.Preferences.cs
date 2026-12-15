@@ -77,6 +77,7 @@ internal static partial class DesignerToolkitSettings
         }
     }
 
+    internal static bool MaterialIndicator { get; private set; } = true;
     private static bool StartPaused = true;
     private static string InitialSaveName = "Initial";
     private static PreferenceStore s_preferences = null!;
@@ -98,6 +99,9 @@ internal static partial class DesignerToolkitSettings
         new(Scope.Player, "normalize_symmetric", "normalizeSymmetric", true,
             L.SettingsBuildBehaviorsHeading, L.NormalizeSymmetric, L.NormalizeSymmetricDescription,
             () => NormalizeSymmetricEnabled, v => NormalizeSymmetricEnabled = (bool)v),
+        new(Scope.Player, "material_indicator", "materialIndicator", true,
+            L.SettingsBuildBehaviorsHeading, L.MaterialIndicator, L.MaterialIndicatorDescription,
+            () => MaterialIndicator, v => MaterialIndicator = (bool)v),
         new(Scope.Player, "quick_replace", "quickReplace", true,
             L.SettingsBuildBehaviorsHeading, L.QuickReplace, L.QuickReplaceDescription,
             () => QuickReplaceEnabled, v => QuickReplaceEnabled = (bool)v),

@@ -13,6 +13,10 @@ creates isolated, unspawned entity fixtures; no game or save is opened.
 dotnet run --project tools/Update43Contracts -- '<game Managed directory>' '<absolute path to bin/Debug/net48/DesignerToolkit.dll>'
 ```
 
+Checks the construction indicator against native reservation buffers, including
+a shared truck across two sections, mixed products, canceled deliveries and
+pickup quantities that exceed the remaining materials.
+
 Checks transport cleanup with native lifts, balancers, connectors, and sorters
 at zero, one, and multiple port connections, and verifies the existing belt
 selection rules and area boundaries.

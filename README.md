@@ -29,6 +29,7 @@ Download the latest release from the Captain of Industry Hub: https://coigame.co
 - [Layout box mode](#layout-box-mode)
 - [Throughput tools](#throughput-tools)
 - [Legacy belt configurations](#legacy-belt-configurations)
+- [Material deliveries and pickups](#material-deliveries-and-pickups)
 - [Mod settings](#mod-settings)
 - [Blueprint decoder tool](#blueprint-decoder-tool)
 - [Player docs](#player-docs)
@@ -264,6 +265,12 @@ Throughput limiting remains sandbox-only and lets designers test how a blueprint
 ### Legacy belt configurations
 
 BDT includes a **Legacy Belt Configurations** setting for designers who want Update 1 style transport construction. When enabled, transports can turn and change height on the same tile, making compact curvy inclines possible without relying on old copied blueprint fragments.
+
+### Material deliveries and pickups
+
+Select a building, upgrade, belt, pipe or railway track to see a thin materials line below construction progress. Each product gets a segment sized by quantity, with at least six pixels for small requirements. Dim color shows materials on site, bright color shows assigned deliveries (including trucks still heading to collect cargo), and the gap shows how much still needs a truck. The line disappears when all materials arrive.
+
+During dismantling, dim color shows materials waiting for pickup, bright color shows assigned pickups and the gap shows what has left the site. Hover anywhere on the line for product icons, counts and the number of distinct trucks across the selection. Turn **Show material deliveries and pickups** off under **Player preferences** to hide both indicators.
 
 ### Mod settings
 

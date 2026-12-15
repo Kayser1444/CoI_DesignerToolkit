@@ -4,6 +4,8 @@ This private changelog tracks in-progress and alpha changes for maintainers and 
 
 ## v0.14.1 [unreleased]
 
+- Show assigned deliveries and pickups below construction progress, with per-material colors and a shared tooltip that counts each truck once.
+
 - Separate player preferences, world settings and new-world defaults. Migrate personal choices to PlayerPrefs and add per-setting resets and confirmed bulk resets.
 
 ## v0.14.0 [released]
