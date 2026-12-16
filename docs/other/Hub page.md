@@ -177,7 +177,7 @@ Press `Esc` to drop the selection. Demolition already ordered continues. Press `
 
 ### 🔄 Quick replace
 
-![image.png](/content-images/5a4d38c0deec979320cc1f98b36145f194feb176546c91b32c4e51a35f910dc0/image.png)*Quick build allows queueing a build after a demolish.*
+![image.png](/content-images/b7f11a25bca30de9cb328120b92b161dfc9227eb27e8de048ca5af0e4d8f1a14/image.png)*Quick replace allows queueing a demolish before a build.*
 
 Place a connector, balancer, sorter or lift over an existing belt, building of one of these types, or construction ghost. A single belt end works too. Each replacement group must keep all connections to the outside. Internal connections may change.
 
@@ -188,6 +188,8 @@ BDT queues construction after normal demolition. The queue survives reloading wi
 Direct placement respects rotation and reflection. A blueprint can reconfigure an equivalent building in place. In Sandbox, **Instant build** also applies cosmetic rotations and flips. Copied settings take precedence. When you exclude settings, same-type replacements keep priorities on the same physical ports and other buildings use the game defaults.
 
 ### 🚚 Material deliveries and pickups
+
+![image.png](/content-images/9d3b87f61988161e053a2f4a80ccbdc50a24e7dc070bb27ba39a8d25460fba0f/image.png)*A construction part delivery bar is shown below the construction status.*![image.png](/content-images/92a8c85a15c41930e5629e92cf6e679b7703e1a16944ceeee2a77baeca49d208/image.png)*Hovering over the construction delivery bar displays a tooltip with detailed status.*
 
 Select a building, upgrade, belt, pipe or railway track. The thin strip under the progress bar works like the one on storage. Green starts where delivered materials end and shows the share assigned to trucks. During demolition, the strip shows assigned pickups.
 
@@ -386,8 +388,6 @@ BDT adds a **Mod Settings** panel, accessible from the top-right **M** button in
 Hover over a changed setting's arrow to see the value it will restore. World settings reset to your preferred defaults. The other tabs reset to their original values. Resetting a whole tab requires confirmation.
 
 BDT automatically imports settings from `ModConfigs/DesignerToolkit/BDTsettings.json` into player preferences. It removes the old file only after a later launch verifies the imported values and confirms that the file is unchanged.
-
-Starting with 0.15.1, BDT uses a random identifier to tell a game restart from a save reload. It no longer reads the game's process ID or start time for this check.
 
 ## 📌 Notes
 
