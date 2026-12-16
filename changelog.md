@@ -4,6 +4,10 @@ This private changelog tracks in-progress and alpha changes for maintainers and 
 
 ## v0.15.2 [unreleased]
 
+- Sync blueprint tool preferences, the last blueprint folder, display preferences and new world defaults across PCs with Steam Cloud. The current world's tool settings stay in its save.
+- Merge each setting by UTC modification time and propagate resets. Keep the per-mod switch local. First import favors a valid Cloud value over an older preference without a timestamp.
+- Use the AutoHelpers shared writer and preserve other mods' entries. The optional counter experiment is excluded from normal builds.
+
 ## v0.15.1 [released]
 
 - Identify a game launch with a GUID during settings migration, removing the need to read the game process ID and start time.

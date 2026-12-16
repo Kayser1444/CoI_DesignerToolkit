@@ -976,6 +976,14 @@
     "Monitoraggio in corso ({0}/{1} mesi registrati)"
   ],
   [
+    "DesignerToolkit.CloudSync",
+    "Sincronizza con Steam Cloud"
+  ],
+  [
+    "DesignerToolkit.CloudSyncTip",
+    "Sincronizza le preferenze del giocatore e i valori predefiniti dei nuovi mondi tra PC. BDT e AFD condividono un file. Al limite di file, un vecchio salvataggio potrebbe restare solo in locale. Puoi disattivare la sincronizzazione per questa mod su questo PC. Se la riattivi, riprenderà al prossimo caricamento di un mondo."
+  ],
+  [
     "DesignerToolkit.PreferencePlayer",
     "Preferenze del giocatore"
   ],

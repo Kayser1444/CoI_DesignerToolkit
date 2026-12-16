@@ -10,6 +10,10 @@ artifacts/
 archive/
 *.zip
 
+# Native in-game translation reference exports
+/translations/source.json
+/translations/template.json
+
 # Local/editor state
 .vs/
 .vscode/*

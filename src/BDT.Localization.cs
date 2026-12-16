@@ -529,6 +529,10 @@ internal static class BdtLocalization
     public static LocStr2 GroundwaterTrackingNotice =
         Loc.Str2("DesignerToolkit.GroundwaterTrackingNotice", "Tracking in progress ({0}/{1} months recorded)", "Notice when less than 12 months of data have been tracked since mod start.");
 
+    public static readonly LocStr CloudSync =
+        Loc.Str("DesignerToolkit.CloudSync", "Sync via Steam Cloud", "Local toggle under Player preferences.");
+    public static readonly LocStr CloudSyncTip =
+        Loc.Str("DesignerToolkit.CloudSyncTip", "Sync player preferences and new world defaults across PCs. BDT and AFD share one file. At the Cloud file limit, an older save may become local only. Turn off for this mod on this PC. Turning it back on takes effect at the next world load.", "Tooltip for the local Steam Cloud toggle.");
     public static readonly LocStr Player =
         Loc.Str("DesignerToolkit.PreferencePlayer", "Player preferences", "Designer Toolkit settings panel.");
     public static readonly LocStr World =

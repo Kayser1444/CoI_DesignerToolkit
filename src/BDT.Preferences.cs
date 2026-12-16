@@ -207,6 +207,7 @@ internal static partial class DesignerToolkitSettings
         bool loaded, Dict<string, object>? oldConfig)
     {
         s_preferences = PreferenceUi.ForPlayer(config.ModId);
+        SteamPreferences.Attach(s_preferences);
         s_settings = DefineSettings();
         var state = ParseSettings(store.LoadJson());
         if (!state.TryGetValue("schemaVersion", out var version) ||

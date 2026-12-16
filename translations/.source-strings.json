@@ -263,5 +263,7 @@
   "DesignerToolkit.MaterialsIncoming": "Incoming",
   "DesignerToolkit.MaterialsAssigned": "Assigned",
   "DesignerToolkit.MaterialsPending": "Pending",
-  "DesignerToolkit.MaterialsAwaiting": "Unassigned"
+  "DesignerToolkit.MaterialsAwaiting": "Unassigned",
+  "DesignerToolkit.CloudSync": "Sync via Steam Cloud",
+  "DesignerToolkit.CloudSyncTip": "Sync player preferences and new world defaults across PCs. BDT and AFD share one file. At the Cloud file limit, an older save may become local only. Turn off for this mod on this PC. Turning it back on takes effect at the next world load."
 }

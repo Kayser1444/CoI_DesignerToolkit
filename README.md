@@ -284,6 +284,12 @@ When **Free look mode** uses Alt, Shift, or Ctrl alone, the same modifier can st
 
 Hover the reset arrow on a changed row to see its target. World settings reset to your preferred defaults. The other tabs reset to factory values. Bulk resets require confirmation and leave shortcuts, entity settings and active orders alone.
 
+**Sync via Steam Cloud** is on by default under **Player preferences**. When Steam Cloud is enabled for Captain of Industry, BDT syncs player preferences and new world defaults across PCs on the same Steam account. The current world's tool settings stay in its save.
+
+Each setting uses the most recent change, including resets. If you play offline, your changes stay on this PC until you load a world online. Let Steam finish syncing before switching PCs. You can turn sync off separately for each mod on each PC. Turning it back on takes effect the next time you load a world.
+
+BDT and AFD share one Cloud file. If you reach the file limit, Steam may leave an older save on your PC only.
+
 BDT stores personal choices and new-world overrides in PlayerPrefs. It reads legacy `ModConfigs/DesignerToolkit/BDTsettings.json` values once, then falls back to the first existing save for missing personal preferences. On a later game launch, BDT removes the old file only after verifying that the imported values persisted and the file is unchanged. The shipped `config.json` remains untouched.
 
 ### Blueprint decoder tool

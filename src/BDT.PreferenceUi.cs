@@ -91,6 +91,10 @@ internal static partial class DesignerToolkitSettings
     {
         var root = new Column(SETTINGS_OPTIONS_GAP).AlignItemsStretch()
             .PaddingLeft(SETTINGS_SECTION_INDENT).Width(100.Percent());
+        if (page == Page.Player)
+            root.Add(new Toggle(standalone: true).Label(L.CloudSync.AsFormatted)
+                .Value(s_preferences.CloudEnabled).OnValueChanged(s_preferences.SetCloudEnabled)
+                .Tooltip(L.CloudSyncTip.AsFormatted));
         LocStr? lastHeading = null;
         foreach (var item in s_settings)
         {

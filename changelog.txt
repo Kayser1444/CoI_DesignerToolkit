@@ -1,3 +1,9 @@
+v0.15.2 | 2026-12-16
+
+* Sync blueprint tool preferences, the last blueprint folder, display preferences and new world defaults across PCs with Steam Cloud
+* Sync is on by default when Steam Cloud is enabled. Turn off **Sync via Steam Cloud** under **Player preferences** for BDT on this PC
+* BDT and AFD share one Cloud file. At the file limit, Steam may keep an older save only on the PC where you saved it
+
 v0.15.1 | 2026-12-15
 
 * BDT now uses a random identifier for each game launch when migrating settings. It no longer reads the game's process ID or start time
