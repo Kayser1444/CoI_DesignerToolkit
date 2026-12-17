@@ -2,7 +2,7 @@
 
 This private changelog tracks in-progress and alpha changes for maintainers and testers. Public release notes still live in `changelog.txt` and are updated only when packaging or releasing.
 
-## v0.15.2 [packaged]
+## v0.15.2 [released]
 
 - Sync blueprint tool preferences, the last blueprint folder, display preferences and new world defaults across PCs with Steam Cloud. The current world's tool settings stay in its save.
 - Merge each setting by UTC modification time and propagate resets. Keep the per-mod switch local. First import favors a valid Cloud value over an older preference without a timestamp.
