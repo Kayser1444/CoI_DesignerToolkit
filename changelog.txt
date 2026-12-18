@@ -1,3 +1,8 @@
+v0.15.3 | 2026-12-18
+
+* Fixed: Games could fail to start with Blueprint Designer's Toolkit on Captain of Industry 0.8.9
+* This technical compatibility patch retains support for 0.8.8d. Full gameplay compatibility with 0.8.9 remains to be verified
+
 v0.15.2 | 2026-12-16
 
 * Sync blueprint tool preferences, the last blueprint folder, display preferences and new world defaults across PCs with Steam Cloud

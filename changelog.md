@@ -4,6 +4,10 @@ This private changelog tracks in-progress and alpha changes for maintainers and 
 
 ## v0.15.3 [unreleased]
 
+- Fix startup on 0.8.9 by patching the original `ClearCustomSurface(Tile2iAndIndex, out bool)` overload. The new decal-preserving overload calls it, so the cut tool records pavement once.
+- Build with AutoHelpers `c6b1b07`. Verified the patch target against builds 633 and 637 and loaded two 0.8.8d saves on 0.8.9, including one with KPIE.
+- This technical compatibility patch retains the 0.8.8d target. Full gameplay compatibility with 0.8.9 remains to be verified.
+
 ## v0.15.2 [released]
 
 - Sync blueprint tool preferences, the last blueprint folder, display preferences and new world defaults across PCs with Steam Cloud. The current world's tool settings stay in its save.

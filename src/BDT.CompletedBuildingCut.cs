@@ -115,7 +115,9 @@ internal static partial class CompletedBuildingCut
             prefix: Patch(nameof(AllowUniqueMovePreview)));
         harmony.Patch(AccessTools.DeclaredMethod(typeof(TerrainManager), nameof(TerrainManager.ClearCustomSurface)),
             prefix: Patch(nameof(BeforeClearPavement)), postfix: Patch(nameof(AfterClearPavement)));
-        harmony.Patch(AccessTools.DeclaredMethod(typeof(SurfaceDesignationsManager), nameof(SurfaceDesignationsManager.ClearCustomSurface)),
+        // The 0.8.9 keepDecal overload delegates to this 0.8.8d method. Capture the pavement only once.
+        harmony.Patch(AccessTools.DeclaredMethod(typeof(SurfaceDesignationsManager), nameof(SurfaceDesignationsManager.ClearCustomSurface),
+                new[] { typeof(Tile2iAndIndex), typeof(bool).MakeByRefType() }),
             prefix: Patch(nameof(BeforeClearPavementWithFoundation)), postfix: Patch(nameof(AfterClearPavement)));
     }
 
