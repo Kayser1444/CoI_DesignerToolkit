@@ -2,6 +2,8 @@
 
 This private changelog tracks in-progress and alpha changes for maintainers and testers. Public release notes still live in `changelog.txt` and are updated only when packaging or releasing.
 
+## v0.16.0 [unreleased]
+
 ## v0.15.3 [released]
 
 - Fix startup on 0.8.9 by patching the original `ClearCustomSurface(Tile2iAndIndex, out bool)` overload. The new decal-preserving overload calls it, so the cut tool records pavement once.
