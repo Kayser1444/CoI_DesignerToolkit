@@ -769,6 +769,7 @@ internal static class BlueprintExport
             var unlockedDb = GameApiCompat.GetUnlockedProtosDb(window);
             var filterBox = GameApiCompat.GetBlueprintFilterBox(window);
             var entityPlacer = GameApiCompat.GetBlueprintEntityPlacer(controller);
+            var tileContext = entityPlacer.m_historyController.Value.SerializationContext;
 
             var copiedConfigs = new Lyst<EntityConfigData>();
             var copiedSurfaces = new Lyst<TileSurfaceCopyPasteData>();
@@ -854,13 +855,17 @@ internal static class BlueprintExport
                     copiedConfigs.Add(copy);
                 }
 
+                // Use the remapper shared by 0.8.8 and 0.8.9, then check availability
+                // like 0.8.9 single placement. Simulated restrictions apply at the cursor.
+                var map = blueprint.CreateTileRemapper();
                 if (filterBox.AreSurfacesAllowed)
                 {
                     foreach (var surface in blueprint.Surfaces)
                     {
-                        if (surface.SurfaceData.SurfaceSlimId != TileSurfaceSlimId.PhantomId)
+                        if (map.TryRemapSurface(surface, out var remapped) &&
+                            remapped.SurfaceData.SurfaceSlimId.AsProtoOrPhantom(tileContext.TileSurfacesSlimIdManager).IsUnlockedAndAvailable)
                         {
-                            copiedSurfaces.Add(surface.NormalizePosition(offset.Xy));
+                            copiedSurfaces.Add(remapped.NormalizePosition(offset.Xy));
                         }
                     }
                 }
@@ -868,9 +873,10 @@ internal static class BlueprintExport
                 {
                     foreach (var decal in blueprint.Decals)
                     {
-                        if (decal.SurfaceData.DecalSlimId != TileSurfaceDecalSlimId.PhantomId)
+                        if (map.TryRemapDecal(decal, out var remapped) &&
+                            remapped.SurfaceData.DecalSlimId.AsProtoOrPhantom(tileContext.TileSurfaceDecalsSlimIdManager).IsUnlockedAndAvailable)
                         {
-                            copiedDecals.Add(decal.NormalizePosition(offset.Xy));
+                            copiedDecals.Add(remapped.NormalizePosition(offset.Xy));
                         }
                     }
                 }

@@ -15,6 +15,29 @@ internal static class BdtLocalization
     public static LocStr ModName =
         Loc.Str("DesignerToolkit.ModName", "Blueprint Designer's Toolkit", "Blueprint Designer's Toolkit mod name.");
 
+    public static readonly LocStr ResearchSuppress =
+        Loc.Str("DesignerToolkit.ResearchSuppress", "Suppress", "Sandbox button on a completed technology in the research details panel.");
+    public static readonly LocStr ResearchSuppressHelp =
+        Loc.Str("DesignerToolkit.ResearchSuppressHelp", "Test blueprint placement without this technology or research that requires it. Buildings and transports may downgrade or be skipped. Unavailable recipes and product assignments are omitted. Your research and saved blueprints stay unchanged.", "Tooltip for suppressing a technology in the blueprint simulation.");
+    public static readonly LocStr ResearchRestore =
+        Loc.Str("DesignerToolkit.ResearchRestore", "Restore", "Restore a technology for blueprint placement.");
+    public static readonly LocStr ResearchRestoreHelp =
+        Loc.Str("DesignerToolkit.ResearchRestoreHelp", "Use this technology again for future blueprint placements if its prerequisites are available. Anything already placed stays as it is.", "Tooltip for restoring a suppressed technology.");
+    public static readonly LocStr ResearchPrerequisiteHelp =
+        Loc.Str("DesignerToolkit.ResearchPrerequisiteHelp", "Restore the suppressed prerequisite in the research tree or use Restore all to make this technology available for blueprints again.", "Explanation for a technology suppressed by a prerequisite.");
+    public static readonly LocStr ResearchSimulationHint =
+        Loc.Str("DesignerToolkit.ResearchSimulationHint", "Select completed research and click Suppress to test blueprints without it.", "Sandbox research tree hint.");
+    public static readonly LocStr1 ResearchSimulationActive =
+        Loc.Str1("DesignerToolkit.ResearchSimulationActive", "Blueprint simulation · {0} disabled", "Number of technologies disabled for blueprint placement, including dependent research.");
+    public static readonly LocStr ResearchSimulationHelp =
+        Loc.Str("DesignerToolkit.ResearchSimulationHelp", "Select a completed technology to suppress or restore it for blueprint placement. You can also right-click it. Reloading the world clears the simulation.", "Scope and lifetime of the Sandbox research simulation.");
+    public static readonly LocStr ResearchSimulationReset =
+        Loc.Str("DesignerToolkit.ResearchSimulationReset", "Restore all", "Clear all simulated technology restrictions for blueprints.");
+    public static readonly LocStr ResearchSimulationDisabled =
+        Loc.Str("DesignerToolkit.ResearchSimulationDisabled", "Disabled for blueprints", "Research tree badge for a manually disabled technology.");
+    public static readonly LocStr ResearchSimulationDependent =
+        Loc.Str("DesignerToolkit.ResearchSimulationDependent", "Prerequisite disabled", "Research tree badge for a technology unavailable because a prerequisite was disabled.");
+
     public static LocStr LegacyStackerUnsupported =
         Loc.Str("DesignerToolkit.LegacyStackerUnsupported", "The stacker's legs are not sufficiently supported by terrain.", "Placement error when a legacy stacker's support vertices would make it collapse after construction.");
     public static LocStr LegacyStackerAlertFullTooltip =

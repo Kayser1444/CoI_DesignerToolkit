@@ -32,11 +32,22 @@ public static partial class Program
         catch (Exception error) { Console.Error.WriteLine(error); return 1; }
     }
 
+    // 0.8.9 removed the leading UnlockedProtosDb argument. Both builds still
+    // use the same prototype database and optional surface managers in tests.
+    private static ConfigSerializationContext ConfigContext(ProtosDb protos)
+    {
+        var ctor = typeof(ConfigSerializationContext).GetConstructors().Single();
+        return (ConfigSerializationContext)ctor.Invoke(ctor.GetParameters().Length == 3
+            ? new object?[] { protos, null, null }
+            : new object?[] { null, protos, null, null });
+    }
+
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static void Run(string mod)
     {
         TransportCleanupContracts(mod);
         BlueprintFolderPlacementContracts(mod);
+        ResearchFixture.Run(mod);
         PillarCleanupContracts(mod);
         FreeLookShortcutContracts(mod);
         BuildingRecutContracts(mod);

@@ -109,6 +109,7 @@ public sealed class DesignerToolkitMod : IMod, IDisposable
         FolderPersistence.ApplyPatches(m_harmony);
         BlueprintStats.ApplyPatches(m_harmony);
         BlueprintExport.ApplyPatches(m_harmony);
+        ResearchSimulation.ApplyPatches(m_harmony);
         NormalizeSymmetric.ApplyPatches(m_harmony);
         LegacyBeltConfigurations.ApplyPatches(m_harmony);
         RateLimitPatches.Apply(m_harmony);
@@ -164,6 +165,8 @@ public sealed class DesignerToolkitMod : IMod, IDisposable
         m_legacyConfig = null;
         ConstructionMaterials.SetRegistry(resolver.Resolve<IVehicleBuffersRegistry>());
         DesignerToolkitSettings.SetBlueprintsLibraryProvider(() => resolver.Resolve<Mafi.Core.Entities.Blueprints.BlueprintsLibrary>());
+        ResearchSimulation.Initialize(resolver);
+        m_gameLoopEvents.SyncUpdate.AddNonSaveable(this, ResearchSimulation.RefreshResearch);
         CompletedBuildingCut.Initialize(resolver, ModStateJsonStores.CreateDefault(JsonConfig, BuildingMoveOrders.StateConfigKey));
         m_gameLoopEvents.SyncUpdate.AddNonSaveable(this, CompletedBuildingCut.RefreshAvailabilityIfChanged);
         TransportTierMatching.Initialize(resolver);
@@ -372,6 +375,8 @@ public sealed class DesignerToolkitMod : IMod, IDisposable
     {
         HotkeysRegistry.Shutdown();
         m_gameLoopEvents?.SyncUpdate.RemoveNonSaveable(this, CompletedBuildingCut.RefreshAvailabilityIfChanged);
+        m_gameLoopEvents?.SyncUpdate.RemoveNonSaveable(this, ResearchSimulation.RefreshResearch);
+        ResearchSimulation.Dispose();
         CompletedBuildingCut.Dispose();
         TransportTierMatching.Dispose();
         PipeColoring.Dispose();

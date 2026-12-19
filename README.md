@@ -12,6 +12,7 @@ Download the latest release from the Captain of Industry Hub: https://coigame.co
 - [Remembered blueprint folder](#remembered-blueprint-folder)
 - [Blueprint recycle bin](#blueprint-recycle-bin)
 - [Undo place blueprint](#undo-place-blueprint)
+- [Research simulation](#research-simulation)
 - [Blueprint operational stats](#blueprint-operational-stats)
 - [Copy as Markdown](#copy-as-markdown)
 - [Symmetric entity normalization](#symmetric-entity-normalization)
@@ -72,6 +73,22 @@ BDT adds an in-memory undo stack for blueprint placement and copy/paste actions.
 Undo can revert recent placement actions by canceling placed ghosts, deconstructing fully built structures, restoring overwritten pre-existing ghosts or entities, and reverting pasted surface designations or decals.
 
 The undo history is transient runtime state only. It is not serialized into saves, which keeps the mod removable from existing saves.
+
+### Research simulation
+
+In **Sandbox**, select a completed technology in the research tree and click **Suppress** in its details panel. Hover over the button to see how this affects blueprint placement. A red badge marks your choice. Amber badges mark technologies that lose a prerequisite.
+
+Click **Restore** on the same technology to make it available again, or **Restore all** to clear every restriction. You can also right-click a completed technology to toggle suppression.
+
+Open the blueprint library to see which items will be downgraded or skipped. Place a blueprint or a folder to test the result. For example, disable a higher belt tier to see whether the layout works with slower belts.
+
+When a machine downgrades, BDT uses the game's recipe matcher to keep equivalent recipes in their saved order. For example, suppressing Microchip production II keeps the corresponding production stages on the first-tier machines. The placement copy omits recipes with no available match and unavailable product assignments.
+
+Suppressing a crop leaves its slot empty and keeps the rest of the rotation in place. Without Crop rotation, new farms start with the game's default crop. Storage truck permissions, office computing boosts and train fuel slots also follow the simulated research.
+
+Replaying a blueprint from placement history uses the current restrictions. After **Restore all**, you can paste the original tiers and settings again. Switching tiers on a single-building blueprint respects suppression too. Placing without settings uses the defaults available under the simulated research. Ordinary copies and cuts of buildings on the map are unaffected.
+
+The simulation leaves your research progress, global bonuses and library blueprints unchanged. Reloading the world clears the simulation. Anything you already placed stays at the tested tiers and settings.
 
 ### Blueprint operational stats
 
@@ -322,9 +339,9 @@ Radiation is sampled at the same daily boundary used by vanilla radiation accoun
 - Compatible with vanilla saves.
 - Can be added to or removed from existing saves.
 - Requires Captain of Industry Update 4.3 (`0.8.8`) or newer.
-- Verified with Captain of Industry through `0.8.7b`.
+- Verified with Captain of Industry through `0.8.9`.
 - Blueprint consumers do not need this mod installed.
-- UI translations are included for English, German, Spanish, Italian, Portuguese, Russian, Swedish, and Chinese.
+- UI translations are included for English, German, Spanish, French, Italian, Brazilian Portuguese, Russian, Swedish, and Simplified Chinese.
 
 ## Installation
 

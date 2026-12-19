@@ -4,6 +4,14 @@ This private changelog tracks in-progress and alpha changes for maintainers and 
 
 ## v0.16.0 [unreleased]
 
+- Add Sandbox research simulation. Suppress or restore completed technologies from the research tree. Show dependent restrictions, respect alternate prerequisites and shared unlocks, and reset the simulation on world load.
+- Apply simulated availability to the library preview, blueprint and folder placement, placement history, tier switching and new building defaults when pasting without settings. Preserve saved blueprints, actual research, world copies and cuts.
+- Use the game's recipe matcher for downgraded machines, including tier-specific microchip stages. Preserve crop and fuel slot positions, honor the Crop rotation prerequisite, filter truck groups and disable unavailable office computing boosts.
+- Keep construction defaults tied to the original click when commands are split or deferred, including farmland preparation.
+- Resolve pavement and decal IDs in the destination world when placing folders. Check availability using the tile APIs shared by 0.8.8 and 0.8.9.
+- Add French and translate the research controls in every supported language. Check locale keys and the current AutoHelpers key bindings in the localization validator.
+- Build with AutoHelpers `caf6de7`. Verify on Captain of Industry 0.8.9 build 638. Exercise the Sandbox placement paths in a disposable game and compare 512 machine and recipe combinations with the game’s downgrade logic.
+
 ## v0.15.3 [released]
 
 - Fix startup on 0.8.9 by patching the original `ClearCustomSurface(Tile2iAndIndex, out bool)` overload. The new decal-preserving overload calls it, so the cut tool records pavement once.

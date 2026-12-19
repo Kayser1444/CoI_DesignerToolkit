@@ -1,3 +1,11 @@
+v0.16.0 | 2026-12-19
+
+* Test blueprints with earlier technology in **Sandbox**. Select a completed technology in the research tree and click **Suppress**, or right-click it
+* See which buildings and transports will downgrade or be skipped in the blueprint library. Downgraded machines keep matching recipes when available
+* Test entire folders or paste from history with the same restrictions. Use **Restore all** to clear the simulation without changing your research or saved blueprints
+* Fixed: Placing a blueprint folder could use the wrong pavement or markings when moving between worlds
+* Added French translations
+
 v0.15.3 | 2026-12-18
 
 * Fixed: Games could fail to start with Blueprint Designer's Toolkit on Captain of Industry 0.8.9

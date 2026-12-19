@@ -182,7 +182,7 @@ public static partial class Program
             Set(undo, "m_undoStack", stack);
             Set(undo, "m_lock", new object());
             var clone = RuntimeHelpers.GetUninitializedObject(typeof(EntitiesCloneConfigHelper));
-            Set(clone, "ConfigContext", new ConfigSerializationContext(null, new ProtosDb(), null, null));
+            Set(clone, "ConfigContext", ConfigContext(new ProtosDb()));
             Set(undo, "m_cloneConfigHelper", clone);
             var world = DispatchProxy.Create<IEntitiesManager, CleanupWorldProbe>();
             var probe = (CleanupWorldProbe)(object)world;

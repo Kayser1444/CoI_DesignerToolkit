@@ -4,6 +4,50 @@
     "Kit de ferramentas para designers de plantas"
   ],
   [
+    "DesignerToolkit.ResearchSuppress",
+    "Desativar"
+  ],
+  [
+    "DesignerToolkit.ResearchSuppressHelp",
+    "Teste a colocação de plantas sem esta tecnologia nem as pesquisas que dependem dela. Edifícios e vias de transporte podem ter o nível reduzido ou ser omitidos. Receitas e atribuições de produtos indisponíveis são ignoradas. Suas pesquisas e plantas salvas permanecem inalteradas."
+  ],
+  [
+    "DesignerToolkit.ResearchRestore",
+    "Restaurar"
+  ],
+  [
+    "DesignerToolkit.ResearchRestoreHelp",
+    "Volte a usar esta tecnologia ao colocar plantas se os pré-requisitos forem atendidos. O que já foi colocado permanece como está."
+  ],
+  [
+    "DesignerToolkit.ResearchPrerequisiteHelp",
+    "Restaure o pré-requisito desativado na árvore de pesquisa ou selecione “Restaurar tudo” para voltar a usar esta tecnologia nas plantas."
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationHint",
+    "Selecione uma tecnologia já pesquisada e clique em “Desativar” para testar plantas sem ela."
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationActive",
+    "Simulação de plantas · Tecnologias desativadas: {0}"
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationHelp",
+    "Selecione uma tecnologia já pesquisada para desativá-la ou restaurá-la ao colocar plantas. Você também pode clicar nela com o botão direito. A simulação é redefinida ao recarregar o mundo."
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationReset",
+    "Restaurar tudo"
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationDisabled",
+    "Desativada para plantas"
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationDependent",
+    "Pré-requisito desativado"
+  ],
+  [
     "DesignerToolkit.LegacyStackerUnsupported",
     "As pernas do empilhador não têm apoio suficiente no terreno."
   ],

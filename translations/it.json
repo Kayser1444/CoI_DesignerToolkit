@@ -4,6 +4,50 @@
     "Kit strumenti per designer di progetti"
   ],
   [
+    "DesignerToolkit.ResearchSuppress",
+    "Disattiva"
+  ],
+  [
+    "DesignerToolkit.ResearchSuppressHelp",
+    "Prova a posizionare progetti senza questa tecnologia e le ricerche che la richiedono. Gli edifici e le linee di trasporto possono essere declassati o esclusi. Le ricette e le assegnazioni di prodotti non disponibili vengono omesse. Le ricerche e i progetti salvati restano invariati."
+  ],
+  [
+    "DesignerToolkit.ResearchRestore",
+    "Ripristina"
+  ],
+  [
+    "DesignerToolkit.ResearchRestoreHelp",
+    "Riutilizza questa tecnologia nei prossimi progetti che posizionerai, se i prerequisiti sono soddisfatti. Ciò che hai già posizionato rimane invariato."
+  ],
+  [
+    "DesignerToolkit.ResearchPrerequisiteHelp",
+    "Ripristina il prerequisito disattivato nell’albero delle ricerche o scegli «Ripristina tutto» per rendere di nuovo disponibile questa tecnologia per i progetti."
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationHint",
+    "Seleziona una tecnologia già ricercata e fai clic su «Disattiva» per provare i progetti senza di essa."
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationActive",
+    "Simulazione dei progetti · Tecnologie disattivate: {0}"
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationHelp",
+    "Seleziona una tecnologia già ricercata per disattivarla o ripristinarla quando posizioni i progetti. Puoi anche fare clic con il tasto destro sulla tecnologia. La simulazione si azzera quando ricarichi il mondo."
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationReset",
+    "Ripristina tutto"
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationDisabled",
+    "Disattivata per i progetti"
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationDependent",
+    "Prerequisito disattivato"
+  ],
+  [
     "DesignerToolkit.LegacyStackerUnsupported",
     "Le gambe dello stacker non sono sufficientemente sostenute dal terreno."
   ],

@@ -4,6 +4,50 @@
     "Verktygslåda för ritningsdesigners"
   ],
   [
+    "DesignerToolkit.ResearchSuppress",
+    "Inaktivera"
+  ],
+  [
+    "DesignerToolkit.ResearchSuppressHelp",
+    "Testa att placera ritningar utan den här tekniken och den forskning som kräver den. Byggnader och transportleder kan nedgraderas eller utelämnas. Otillgängliga recept och produktval utelämnas. Din forskning och dina sparade ritningar förblir oförändrade."
+  ],
+  [
+    "DesignerToolkit.ResearchRestore",
+    "Återställ"
+  ],
+  [
+    "DesignerToolkit.ResearchRestoreHelp",
+    "Använd den här tekniken igen när du placerar ritningar om alla nödvändiga tekniker är tillgängliga. Det du redan har placerat påverkas inte."
+  ],
+  [
+    "DesignerToolkit.ResearchPrerequisiteHelp",
+    "Återställ den teknik som krävs i forskningsträdet eller välj Återställ alla för att göra den här tekniken tillgänglig för ritningar igen."
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationHint",
+    "Välj en färdigforskad teknik och klicka på Inaktivera för att testa ritningar utan den."
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationActive",
+    "Ritningssimulering · Antal inaktiverade tekniker: {0}"
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationHelp",
+    "Välj en färdigforskad teknik för att inaktivera eller återställa den för placering av ritningar. Du kan också högerklicka på den. Simuleringen nollställs när världen laddas om."
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationReset",
+    "Återställ alla"
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationDisabled",
+    "Inaktiverad för ritningar"
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationDependent",
+    "Nödvändig teknik inaktiverad"
+  ],
+  [
     "DesignerToolkit.LegacyStackerUnsupported",
     "Stackerns ben har inte tillräckligt stöd av terrängen."
   ],

@@ -4,6 +4,50 @@
     "Kit de herramientas para diseñadores de planos"
   ],
   [
+    "DesignerToolkit.ResearchSuppress",
+    "Desactivar"
+  ],
+  [
+    "DesignerToolkit.ResearchSuppressHelp",
+    "Prueba a colocar planos sin esta tecnología ni las investigaciones que dependen de ella. Los edificios y las vías de transporte pueden bajar de nivel u omitirse. Se omiten las recetas y las asignaciones de productos no disponibles. Las investigaciones y los planos guardados no cambian."
+  ],
+  [
+    "DesignerToolkit.ResearchRestore",
+    "Restaurar"
+  ],
+  [
+    "DesignerToolkit.ResearchRestoreHelp",
+    "Vuelve a usar esta tecnología al colocar planos si se cumplen los requisitos previos. Lo que ya has colocado no cambia."
+  ],
+  [
+    "DesignerToolkit.ResearchPrerequisiteHelp",
+    "Restaura el requisito desactivado en el árbol de investigación o selecciona «Restaurar todo» para volver a usar esta tecnología en los planos."
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationHint",
+    "Selecciona una tecnología ya investigada y haz clic en «Desactivar» para probar planos sin ella."
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationActive",
+    "Simulación de planos · Tecnologías desactivadas: {0}"
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationHelp",
+    "Selecciona una tecnología ya investigada para desactivarla o restaurarla al colocar planos. También puedes hacer clic derecho sobre ella. La simulación se reinicia al volver a cargar el mundo."
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationReset",
+    "Restaurar todo"
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationDisabled",
+    "Desactivada para los planos"
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationDependent",
+    "Requisito desactivado"
+  ],
+  [
     "DesignerToolkit.LegacyStackerUnsupported",
     "El terreno no proporciona suficiente apoyo a las patas del apilador."
   ],

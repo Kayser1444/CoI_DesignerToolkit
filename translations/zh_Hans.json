@@ -4,6 +4,50 @@
     "蓝图设计师工具包"
   ],
   [
+    "DesignerToolkit.ResearchSuppress",
+    "禁用"
+  ],
+  [
+    "DesignerToolkit.ResearchSuppressHelp",
+    "测试在未解锁此科技及依赖它的其他科技时放置蓝图的效果。建筑和运输设施可能会降级或被跳过。不可用的配方和产品分配将被忽略。研究进度和已保存的蓝图不会改变。"
+  ],
+  [
+    "DesignerToolkit.ResearchRestore",
+    "恢复"
+  ],
+  [
+    "DesignerToolkit.ResearchRestoreHelp",
+    "如果满足前置条件，今后放置蓝图时将再次使用此科技。已放置的内容不受影响。"
+  ],
+  [
+    "DesignerToolkit.ResearchPrerequisiteHelp",
+    "在科技树中恢复已禁用的前置科技，或选择“全部恢复”，即可在放置蓝图时再次使用此科技。"
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationHint",
+    "选择已研究的科技并点击“禁用”，即可测试缺少该科技时的蓝图效果。"
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationActive",
+    "蓝图模拟 · 已禁用 {0} 项科技"
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationHelp",
+    "选择已研究的科技，即可在放置蓝图时禁用或恢复该科技。也可以右键点击该科技。重新加载世界会重置模拟。"
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationReset",
+    "全部恢复"
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationDisabled",
+    "放置蓝图时禁用"
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationDependent",
+    "前置科技已禁用"
+  ],
+  [
     "DesignerToolkit.LegacyStackerUnsupported",
     "堆料机支腿未得到地形的充分支撑。"
   ],

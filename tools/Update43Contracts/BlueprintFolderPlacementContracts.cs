@@ -14,7 +14,7 @@ public static partial class Program
     {
         MethodInfo boundsMethod = Assembly.LoadFrom(mod).GetType("CoIDesignerToolkit.BlueprintExport", true)!
             .GetMethod("GetBatchPlacementBounds", BindingFlags.NonPublic | BindingFlags.Static)!;
-        var context = new ConfigSerializationContext(null, new ProtosDb(), null, null);
+        var context = ConfigContext(new ProtosDb());
         var proto = (ZipperProto)RuntimeHelpers.GetUninitializedObject(typeof(ZipperProto));
         Set(proto, "<Id>k__BackingField", new Proto.ID("Contracts.ElevatedBalancer"));
         var distantHint = new Tile2i(1670, 1056);

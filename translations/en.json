@@ -4,6 +4,50 @@
     "Blueprint Designer's Toolkit"
   ],
   [
+    "DesignerToolkit.ResearchSuppress",
+    "Suppress"
+  ],
+  [
+    "DesignerToolkit.ResearchSuppressHelp",
+    "Test blueprint placement without this technology or research that requires it. Buildings and transports may downgrade or be skipped. Unavailable recipes and product assignments are omitted. Your research and saved blueprints stay unchanged."
+  ],
+  [
+    "DesignerToolkit.ResearchRestore",
+    "Restore"
+  ],
+  [
+    "DesignerToolkit.ResearchRestoreHelp",
+    "Use this technology again for future blueprint placements if its prerequisites are available. Anything already placed stays as it is."
+  ],
+  [
+    "DesignerToolkit.ResearchPrerequisiteHelp",
+    "Restore the suppressed prerequisite in the research tree or use Restore all to make this technology available for blueprints again."
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationHint",
+    "Select completed research and click Suppress to test blueprints without it."
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationActive",
+    "Blueprint simulation · {0} disabled"
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationHelp",
+    "Select a completed technology to suppress or restore it for blueprint placement. You can also right-click it. Reloading the world clears the simulation."
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationReset",
+    "Restore all"
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationDisabled",
+    "Disabled for blueprints"
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationDependent",
+    "Prerequisite disabled"
+  ],
+  [
     "DesignerToolkit.LegacyStackerUnsupported",
     "The stacker's legs are not sufficiently supported by terrain."
   ],

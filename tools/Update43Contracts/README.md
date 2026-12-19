@@ -13,6 +13,18 @@ creates isolated, unspawned entity fixtures; no game or save is opened.
 dotnet run --project tools/Update43Contracts -- '<game Managed directory>' '<absolute path to bin/Debug/net48/DesignerToolkit.dll>'
 ```
 
+The research simulation fixture checks Sandbox activation, alternate and
+required prerequisites, newly shared unlocks, multi-tier downgrades, omitted
+buildings, recipe and product filtering and world teardown.
+The machine fixture uses different recipe IDs and batch sizes per tier. It
+checks recipe order, locked source recipes, suppressed and locked destinations,
+and stages without a match. Additional checks cover crop slots, the Crop
+rotation prerequisite, truck groups, computing boosts, train fuel slots and
+tier switching. They distinguish blueprint history from world copies and cuts,
+check machine defaults without copied settings and verify that split or deferred
+placements keep the restrictions in effect at the click. The original blueprint
+and research stay unchanged.
+
 Checks the construction indicator against native reservation buffers, including
 a shared truck across two sections, mixed products, canceled deliveries and
 pickup quantities that exceed the remaining materials.

@@ -6,7 +6,7 @@ Kayser's Blueprint Designer's Toolkit (BDT) is a quality-of-life mod for Captain
 
 It is built around one rule: **designer-only, consumer-free**. Players who download and use your blueprints do **not** need this mod installed. BDT helps with creating, documenting, updating, inspecting, and cleaning up blueprints, but the output remains normal vanilla-compatible blueprint data.
 
-Some BDT features are useful in normal play. Features considered cheats require sandbox mode.
+You can update plans and inspect transport throughput in normal play. Sandbox adds tools for testing designs, including instant construction and research simulation.
 
 ## ✨ Feature List
 
@@ -14,6 +14,7 @@ Some BDT features are useful in normal play. Features considered cheats require 
 - [📂 Remembered blueprint folder](#remembered-blueprint-folder)
 - [↩️ Undo place blueprint](#undo-place-blueprint)
 - [♻️ Blueprint recycle bin](#blueprint-recycle-bin)
+- [🔬 Research simulation](#research-simulation)
 - [📊 Blueprint operational stats](#blueprint-operational-stats)
 - [📝 Copy as Markdown](#copy-as-markdown)
 - [🧩 Symmetric entity normalization](#symmetric-entity-normalization)
@@ -68,6 +69,14 @@ BDT adds an in-memory undo stack for blueprint placement, copy-paste, and force-
 ![image.png](/content-images/1c6083abec1bcd0151d2850c5ed3c7cc6acd8077a1a6a38f24a07fa71e9c856c/image.png)
 
 BDT can copy deleted or updated blueprints/folders into a configurable root-level recycle bin folder before the original action completes. The copy preserves the original parent folder path under the recycle bin and adds numeric suffixes to avoid name collisions. Deletions inside the recycle bin remain permanent and use the normal confirmation popup.
+
+### 🔬 Research simulation
+
+To check how a blueprint will work earlier in the game, open the research tree in **Sandbox**. Select a completed technology and click **Suppress**, or right-click the technology. Red badges mark your choices. Amber badges mark technologies that lose a prerequisite.
+
+Open the blueprint library to see what will downgrade or be skipped. For example, suppress **Microchip production II** and place a blueprint that uses second-tier microchip machines. The first-tier machines keep the matching production stages in their saved order. Recipes that are unavailable at that tier are omitted.
+
+You can test a whole folder or paste a blueprint again from history. Click **Restore** to bring back one technology or **Restore all** to clear the simulation. Reloading the world also clears it. Your research and saved blueprints stay unchanged. Buildings you already placed keep their tested tiers and settings.
 
 ### 📊 Blueprint operational stats
 
@@ -401,7 +410,7 @@ BDT automatically imports settings from `ModConfigs/DesignerToolkit/BDTsettings.
 - Can be added to or removed from existing saves.
 - Requires Captain of Industry Update 4.3 (`0.8.8`) or newer.
 - Blueprint consumers do not need this mod installed.
-- UI translations included for English, German, Spanish, Italian, Portuguese, Russian, Swedish, and Chinese.
+- UI translations included for English, German, Spanish, French, Italian, Brazilian Portuguese, Russian, Swedish, and Simplified Chinese.
 
 ## 📦 Installation
 

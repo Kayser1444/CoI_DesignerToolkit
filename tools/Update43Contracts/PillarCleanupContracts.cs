@@ -15,7 +15,7 @@ public static partial class Program
         Type cleanup = Assembly.LoadFrom(mod).GetType("CoIDesignerToolkit.PillarCleanup", true)!;
         MethodInfo prune = cleanup.GetMethod("PruneBlueprintHints", BindingFlags.Static | BindingFlags.NonPublic)!;
         var protos = new ProtosDb();
-        var context = new ConfigSerializationContext(null, protos, null, null);
+        var context = ConfigContext(protos);
         var proto = (TransportProto)RuntimeHelpers.GetUninitializedObject(typeof(TransportProto));
         Set(proto, "<Id>k__BackingField", new Proto.ID("Contracts.ElevatedRoute"));
         Set(proto, "MaxPillarSupportRadius", new RelTile1i(2));

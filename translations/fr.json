@@ -1,0 +1,1158 @@
+[
+  [
+    "DesignerToolkit.ModName",
+    "Boîte à outils de création de plans"
+  ],
+  [
+    "DesignerToolkit.ResearchSuppress",
+    "Désactiver"
+  ],
+  [
+    "DesignerToolkit.ResearchSuppressHelp",
+    "Testez la pose de plans sans cette technologie ni les recherches qui en dépendent. Les bâtiments et les voies de transport peuvent être remplacés par des versions de niveau inférieur ou ignorés. Les recettes et les affectations de produits indisponibles sont ignorées. Vos recherches et vos plans enregistrés restent intacts."
+  ],
+  [
+    "DesignerToolkit.ResearchRestore",
+    "Rétablir"
+  ],
+  [
+    "DesignerToolkit.ResearchRestoreHelp",
+    "Réutilisez cette technologie lors des prochaines poses de plans si les prérequis sont remplis. Les éléments déjà placés restent inchangés."
+  ],
+  [
+    "DesignerToolkit.ResearchPrerequisiteHelp",
+    "Rétablissez le prérequis désactivé dans l’arbre de recherche ou choisissez « Tout rétablir » pour réutiliser cette technologie dans les plans."
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationHint",
+    "Sélectionnez une technologie déjà recherchée et cliquez sur « Désactiver » pour tester vos plans sans elle."
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationActive",
+    "Simulation de plans · Technologies désactivées : {0}"
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationHelp",
+    "Sélectionnez une technologie déjà recherchée pour la désactiver ou la rétablir lors de la pose de plans. Vous pouvez aussi faire un clic droit dessus. La simulation est réinitialisée au rechargement du monde."
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationReset",
+    "Tout rétablir"
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationDisabled",
+    "Désactivée pour les plans"
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationDependent",
+    "Prérequis désactivé"
+  ],
+  [
+    "DesignerToolkit.LegacyStackerUnsupported",
+    "Le terrain ne soutient pas suffisamment les pieds de l’empileur."
+  ],
+  [
+    "DesignerToolkit.LegacyStackerAlertFullTooltip",
+    "Alerter lorsque le tas est plein."
+  ],
+  [
+    "DesignerToolkit.SettingsTabMarkdown",
+    "Paramètres"
+  ],
+  [
+    "DesignerToolkit.SettingsMarkdownCopyHeading",
+    "Copie en Markdown"
+  ],
+  [
+    "DesignerToolkit.SettingsMarkdownTableLanguage",
+    "Langue des tableaux Markdown"
+  ],
+  [
+    "DesignerToolkit.SettingsMarkdownTableLanguageDescription",
+    "Définit la langue des en-têtes de tableaux et des noms de produits et d’entités dans les exports Markdown."
+  ],
+  [
+    "DesignerToolkit.SettingsMarkdownTableLanguagePending",
+    "L’export Markdown propose quatre modes : anglais, langue du jeu, les deux et hybride."
+  ],
+  [
+    "DesignerToolkit.SettingsMarkdownNumberFormat",
+    "Format des nombres en Markdown"
+  ],
+  [
+    "DesignerToolkit.SettingsMarkdownNumberFormatDescription",
+    "Définit les séparateurs de décimales et de milliers dans les exports Markdown. Le mode Auto suit la langue du tableau. Les tableaux en anglais utilisent les séparateurs américains et les tableaux traduits utilisent ceux de la langue du jeu."
+  ],
+  [
+    "DesignerToolkit.SettingsLanguageEnglish",
+    "Anglais"
+  ],
+  [
+    "DesignerToolkit.SettingsLanguageLocal",
+    "Langue du jeu"
+  ],
+  [
+    "DesignerToolkit.SettingsLanguageBoth",
+    "Les deux"
+  ],
+  [
+    "DesignerToolkit.SettingsLanguageHybrid",
+    "Hybride"
+  ],
+  [
+    "DesignerToolkit.SettingsNumberFormatAuto",
+    "Auto"
+  ],
+  [
+    "DesignerToolkit.SettingsNumberFormatEnglish",
+    "Séparateurs anglais"
+  ],
+  [
+    "DesignerToolkit.SettingsNumberFormatLocal",
+    "Séparateurs locaux"
+  ],
+  [
+    "DesignerToolkit.SettingsBuildBehaviorsHeading",
+    "CONSTRUCTION"
+  ],
+  [
+    "DesignerToolkit.SettingsInstantBuildMode",
+    "Construction instantanée"
+  ],
+  [
+    "DesignerToolkit.SettingsInstantBuildModeDescription",
+    "Termine immédiatement les constructions, les démolitions et les changements de niveau sans matériaux, ouvriers ni Unity, même en pause. Désactive l’option de construction instantanée du jeu."
+  ],
+  [
+    "DesignerToolkit.SettingsInfiniteZoom",
+    "Zoom illimité"
+  ],
+  [
+    "DesignerToolkit.SettingsInfiniteZoomDescription",
+    "Utilisez la molette pour dépasser les limites habituelles du zoom dans les deux sens."
+  ],
+  [
+    "DesignerToolkit.SettingsMatchTransportTier",
+    "Adapter le niveau du transport"
+  ],
+  [
+    "DesignerToolkit.SettingsMatchTransportTierDescription",
+    "Adapte temporairement le niveau des convoyeurs et des tuyaux à celui de la ligne raccordée. Désactivez cette option pour choisir un autre niveau."
+  ],
+  [
+    "DesignerToolkit.QuickReplace",
+    "Remplacement rapide"
+  ],
+  [
+    "DesignerToolkit.QuickReplaceDescription",
+    "Remplacez des tronçons de transport par des connecteurs, des répartiteurs, des trieurs ou des élévateurs. Les raccords verts se connectent immédiatement, les bleus après le remplacement et les rouges ne peuvent pas se connecter."
+  ],
+  [
+    "DesignerToolkit.NormalizeSymmetric",
+    "Normaliser les entités symétriques"
+  ],
+  [
+    "DesignerToolkit.NormalizeSymmetricDescription",
+    "Utilise des orientations standard lors de la création de plans. Désactivez cette option pour conserver la rotation et la symétrie exactes, qui peuvent déterminer quelle sortie reçoit le premier objet."
+  ],
+  [
+    "DesignerToolkit.SettingsMoveBuildings",
+    "Couper des bâtiments"
+  ],
+  [
+    "DesignerToolkit.SettingsMoveBuildingsDescription",
+    "Coupez les bâtiments achevés et les revêtements que vous avez posés. Collez la sélection ailleurs ou appuyez sur Échap pour abandonner la sélection. Couper un bâtiment ordinaire lance sa démolition. Les bâtiments uniques attendent la confirmation de leur destination. Disponible après la recherche « Couper » ou immédiatement en mode Bac à sable. Ctrl+Z annule la coupe ou le déplacement."
+  ],
+  [
+    "DesignerToolkit.SettingsInstantBuildModeSandboxOnly",
+    "Disponible en mode Bac à sable."
+  ],
+  [
+    "DesignerToolkit.SettingsLegacyBeltConfigurations",
+    "Autoriser les convoyeurs en courbe dans les pentes"
+  ],
+  [
+    "DesignerToolkit.SettingsLegacyBeltConfigurationsDescription",
+    "Rétablit la construction des voies de transport de la mise à jour 1. Elles peuvent tourner et changer de hauteur sur la même case, ce qui permet de construire directement des convoyeurs en courbe dans les pentes."
+  ],
+  [
+    "DesignerToolkit.SettingsPreColorPipes",
+    "Précolorer les tuyaux"
+  ],
+  [
+    "DesignerToolkit.SettingsPreColorPipesDescription",
+    "Colore les tuyaux vides selon les sources raccordées en amont. Les couleurs des différents fluides se mélangent à parts égales. Dès qu’un produit circule dans un tuyau, il en détermine la couleur."
+  ],
+  [
+    "DesignerToolkit.RateLimitTitle",
+    "Limiteur de débit"
+  ],
+  [
+    "DesignerToolkit.RateLimitEnable",
+    "Limiter le débit"
+  ],
+  [
+    "DesignerToolkit.RateLimitSandboxOnly",
+    "La limitation du débit est réservée au mode Bac à sable."
+  ],
+  [
+    "DesignerToolkit.RateLimitItemsPerMin",
+    "objets/min"
+  ],
+  [
+    "DesignerToolkit.HeightRoutingTooltip",
+    "Maintenez la touche de raccourci enfoncée ou appuyez dessus pour activer ou désactiver le changement de hauteur tardif. Par défaut, les convoyeurs et les tuyaux rejoignent la hauteur cible dès que possible. Avec cette option, ils conservent leur hauteur de départ le plus longtemps possible."
+  ],
+  [
+    "DesignerToolkit.SettingsHeightFilterHeading",
+    "FILTRE DE HAUTEUR"
+  ],
+  [
+    "DesignerToolkit.SettingsHeightFilterMaxVisible",
+    "Couches visibles"
+  ],
+  [
+    "DesignerToolkit.SettingsHeightFilterMaxVisibleDescription",
+    "Limite la hauteur à laquelle les voies de transport, les structures et les piliers sont affichés dans le monde."
+  ],
+  [
+    "DesignerToolkit.SettingsHeightFilterTransportVisibility",
+    "Visibilité des transports"
+  ],
+  [
+    "DesignerToolkit.SettingsHeightFilterTransportVisibilityDescription",
+    "Détermine quelles voies de transport restent visibles avec le filtre de hauteur."
+  ],
+  [
+    "DesignerToolkit.SettingsHeightFilterTransportVisibilityTooltip",
+    "Définit combien de points d’inflexion d’une voie de transport doivent se trouver au niveau de la couche visible ou en dessous."
+  ],
+  [
+    "DesignerToolkit.SettingsHeightFilterTransportVisibilityLow",
+    "Faible"
+  ],
+  [
+    "DesignerToolkit.SettingsHeightFilterTransportVisibilityLowTooltip",
+    "Tous les points d’inflexion de la voie de transport doivent être au niveau de la couche limite ou en dessous."
+  ],
+  [
+    "DesignerToolkit.SettingsHeightFilterTransportVisibilityMedium",
+    "Moyenne"
+  ],
+  [
+    "DesignerToolkit.SettingsHeightFilterTransportVisibilityMediumTooltip",
+    "La majorité des points d’inflexion de la voie de transport doivent être au niveau de la couche limite ou en dessous."
+  ],
+  [
+    "DesignerToolkit.SettingsHeightFilterTransportVisibilityHigh",
+    "Élevée"
+  ],
+  [
+    "DesignerToolkit.SettingsHeightFilterTransportVisibilityHighTooltip",
+    "Au moins un point d’inflexion de la voie de transport doit être au niveau de la couche limite ou en dessous."
+  ],
+  [
+    "DesignerToolkit.SettingsHeightFilterPillarVisibility",
+    "Visibilité des piliers"
+  ],
+  [
+    "DesignerToolkit.SettingsHeightFilterPillarVisibilityDescription",
+    "Détermine quels piliers restent visibles avec le filtre de hauteur."
+  ],
+  [
+    "DesignerToolkit.SettingsHeightFilterPillarVisibilityDetached",
+    "Indépendants"
+  ],
+  [
+    "DesignerToolkit.SettingsHeightFilterPillarVisibilityDetachedTooltip",
+    "Compare la hauteur de chaque pilier à celle de la couche active."
+  ],
+  [
+    "DesignerToolkit.SettingsHeightFilterPillarVisibilityAttached",
+    "Rattachés"
+  ],
+  [
+    "DesignerToolkit.SettingsHeightFilterPillarVisibilityAttachedTooltip",
+    "Affiche les piliers qui soutiennent au moins une voie de transport ou une structure surélevée visible."
+  ],
+  [
+    "DesignerToolkit.SettingsHeightFilterPillarVisibilityTop",
+    "Sommet"
+  ],
+  [
+    "DesignerToolkit.SettingsHeightFilterPillarVisibilityTopTooltip",
+    "Affiche les piliers dont le sommet se trouve à la hauteur limite visible ou en dessous."
+  ],
+  [
+    "DesignerToolkit.SettingsHeightFilterPillarVisibilityOff",
+    "Désactivée"
+  ],
+  [
+    "DesignerToolkit.SettingsHeightFilterPillarVisibilityOffTooltip",
+    "Masque tous les piliers dès qu’une couche est filtrée."
+  ],
+  [
+    "DesignerToolkit.SettingsGlobalHotkeyTooltip",
+    "Ce raccourci est enregistré dans les commandes du jeu. Vous pouvez le modifier dans le menu Paramètres | Commandes."
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_TransportCleanup__label",
+    "Outil de nettoyage des transports"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_TransportCleanup__tooltip",
+    "Active l’outil de sélection pour le nettoyage des voies de transport"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_RemoveRedundantPillars__label",
+    "Supprimer les piliers superflus"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_RemoveRedundantPillars__tooltip",
+    "Faites glisser la souris pour supprimer les piliers dont les voies de transport resteront soutenues"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_ForceRemovePillar__label",
+    "Forcer la suppression d’un pilier (Bac à sable)"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_ForceRemovePillar__tooltip",
+    "Cliquez sur un pilier pour le supprimer même s’il est indispensable au soutien d’une voie de transport"
+  ],
+  [
+    "DesignerToolkit.ForceRemovePillarRequiresSandbox",
+    "La suppression forcée de piliers est disponible en mode Bac à sable."
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_HeightFilterShowLayer__label",
+    "Filtre de hauteur : afficher une couche"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_HeightFilterShowLayer__tooltip",
+    "Augmente d’une couche la hauteur maximale visible"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_HeightFilterHideLayer__label",
+    "Filtre de hauteur : masquer une couche"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_HeightFilterHideLayer__tooltip",
+    "Réduit d’une couche la hauteur maximale visible"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_HeightFilterTransportVisibilityHigh__label",
+    "Filtre de hauteur : visibilité des transports (élevée)"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_HeightFilterTransportVisibilityHigh__tooltip",
+    "Augmente la visibilité des transports d’un cran"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_HeightFilterTransportVisibilityLow__label",
+    "Filtre de hauteur : visibilité des transports (faible)"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_HeightFilterTransportVisibilityLow__tooltip",
+    "Réduit la visibilité des transports d’un cran"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_ThroughputOverlayToggle__label",
+    "Afficher ou masquer la superposition des débits"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_ThroughputOverlayToggle__tooltip",
+    "Active ou désactive la superposition des débits"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_ThroughputAoETool__label",
+    "Outil de débit"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_ThroughputAoETool__tooltip",
+    "Active l’outil de sélection de zone pour les débits"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_TransportProductRemovalAoETool__label",
+    "Retirer les produits d’une zone"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_TransportProductRemovalAoETool__tooltip",
+    "Active l’outil de retrait des produits par zone"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_PollutionOverlayToggle__label",
+    "Afficher ou masquer la superposition de la pollution"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_PollutionOverlayToggle__tooltip",
+    "Active ou désactive la superposition de la pollution"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_RadiationOverlayToggle__label",
+    "Afficher ou masquer la superposition des radiations"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_RadiationOverlayToggle__tooltip",
+    "Active ou désactive la superposition des radiations"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_LayoutBoxMode__label",
+    "Afficher ou masquer les volumes d’encombrement"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_LayoutBoxMode__tooltip",
+    "Active ou désactive la superposition des volumes d’encombrement"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_UndoPlacement__label",
+    "Annuler la pose"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_UndoPlacement__tooltip",
+    "Annule la dernière pose effectuée avec BDT"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_TransportLazyHeight__label",
+    "Changement de hauteur tardif des transports"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_TransportLazyHeight__tooltip",
+    "Maintenez la touche Alt pendant la pose des voies de transport pour retarder le changement de hauteur"
+  ],
+  [
+    "DesignerToolkit.SettingsRestoreDefaults",
+    "Rétablir les valeurs par défaut"
+  ],
+  [
+    "DesignerToolkit.SettingsRestoreDefaultsTooltip",
+    "Rétablir les valeurs globales par défaut de tous les paramètres du mod."
+  ],
+  [
+    "DesignerToolkit.SettingsRestoredDefaults",
+    "Les valeurs d’origine ont été rétablies en mémoire."
+  ],
+  [
+    "DesignerToolkit.SettingsSaveFailed",
+    "Échec de l’enregistrement : {0}"
+  ],
+  [
+    "DesignerToolkit.SettingsStoreNotInitialized",
+    "Échec de l’enregistrement : le stockage des paramètres n’est pas initialisé."
+  ],
+  [
+    "DesignerToolkit.CopyAsMarkdownButton",
+    "Copier en Markdown"
+  ],
+  [
+    "DesignerToolkit.CopyBlueprintMarkdownTooltip",
+    "Copie les statistiques du plan dans le presse-papiers sous forme de tableau Markdown prêt à coller sur le Hub."
+  ],
+  [
+    "DesignerToolkit.CopyFolderMarkdownTooltip",
+    "Copie la liste des plans du dossier dans le presse-papiers sous forme de tableau Markdown."
+  ],
+  [
+    "DesignerToolkit.BlueprintConstructionCost",
+    "Coût de construction :"
+  ],
+  [
+    "DesignerToolkit.BlueprintOperationalCost",
+    "Coût de fonctionnement :"
+  ],
+  [
+    "DesignerToolkit.MarkdownComponentsHeading",
+    "Composants"
+  ],
+  [
+    "DesignerToolkit.MarkdownConstructionHeading",
+    "Coûts de construction"
+  ],
+  [
+    "DesignerToolkit.MarkdownOperationalHeading",
+    "Coûts de fonctionnement"
+  ],
+  [
+    "DesignerToolkit.MarkdownEntityHeader",
+    "Entité"
+  ],
+  [
+    "DesignerToolkit.MarkdownCountHeader",
+    "Nombre"
+  ],
+  [
+    "DesignerToolkit.MarkdownProductHeader",
+    "Produit"
+  ],
+  [
+    "DesignerToolkit.MarkdownQuantityHeader",
+    "Quantité"
+  ],
+  [
+    "DesignerToolkit.MarkdownPropertyHeader",
+    "Propriété"
+  ],
+  [
+    "DesignerToolkit.MarkdownValueHeader",
+    "Valeur"
+  ],
+  [
+    "DesignerToolkit.MarkdownBlueprintHeader",
+    "Plan"
+  ],
+  [
+    "DesignerToolkit.MarkdownFolderHeader",
+    "Dossier"
+  ],
+  [
+    "DesignerToolkit.MarkdownEntitiesStat",
+    "Entités"
+  ],
+  [
+    "DesignerToolkit.MarkdownPerMonthSuffix",
+    "/ mois"
+  ],
+  [
+    "DesignerToolkit.ThroughputTitle",
+    "Débit"
+  ],
+  [
+    "DesignerToolkit.ThroughputDisplay",
+    "Afficher le débit"
+  ],
+  [
+    "DesignerToolkit.ThroughputDaysToAverage",
+    "jours pour la moyenne"
+  ],
+  [
+    "DesignerToolkit.SettingsThroughputHeading",
+    "DÉBIT"
+  ],
+  [
+    "DesignerToolkit.SettingsThroughputToggle",
+    "Superposition des débits"
+  ],
+  [
+    "DesignerToolkit.SettingsThroughputToggleDescription",
+    "Active ou désactive l’affichage des débits dans le monde. Il faut aussi activer l’affichage de chaque entité dans son panneau d’inspection ou avec l’outil de débit."
+  ],
+  [
+    "DesignerToolkit.SettingsThroughputDaysToAverage",
+    "Période par défaut pour le calcul du débit moyen (jours)"
+  ],
+  [
+    "DesignerToolkit.SettingsThroughputDaysToAverageDescription",
+    "Saisissez une durée de 1 à 360 jours de jeu pour les entités sans période de calcul personnalisée."
+  ],
+  [
+    "DesignerToolkit.SettingsThroughputGlow",
+    "Activer le halo de la carte thermique"
+  ],
+  [
+    "DesignerToolkit.SettingsThroughputGlowDescription",
+    "Projette au sol un halo de la couleur de la carte thermique, indépendamment du texte affiché. Désactivez cette option en cas de ralentissements."
+  ],
+  [
+    "DesignerToolkit.SettingsThroughputHeatmap",
+    "Coloration selon le débit (carte thermique)"
+  ],
+  [
+    "DesignerToolkit.SettingsThroughputColorblind",
+    "Couleurs adaptées au daltonisme"
+  ],
+  [
+    "DesignerToolkit.SettingsThroughputColorblindDescription",
+    "Remplace le dégradé vert-orange-rouge de la carte thermique par un dégradé bleu-jaune-rouge pour une meilleure lisibilité."
+  ],
+  [
+    "DesignerToolkit.SettingsThroughputShowAsPercent",
+    "Afficher le débit en pourcentage"
+  ],
+  [
+    "DesignerToolkit.SettingsThroughputShowAsPercentDescription",
+    "Affiche le débit dans le monde en pourcentage de la capacité maximale de l’entité au lieu du nombre d’objets par minute."
+  ],
+  [
+    "DesignerToolkit.ThroughputAoEToolName",
+    "Outil de débit par zone"
+  ],
+  [
+    "DesignerToolkit.ThroughputAoEToolTooltip",
+    "Cliquez et faites glisser la souris pour sélectionner une zone, puis configurez l’affichage du débit des entités sélectionnées par type."
+  ],
+  [
+    "DesignerToolkit.ThroughputAoEToolWindowTitle",
+    "Configurer les débits de la zone"
+  ],
+  [
+    "DesignerToolkit.ThroughputAoEToolApply",
+    "Appliquer"
+  ],
+  [
+    "DesignerToolkit.ThroughputAoEToolClose",
+    "Fermer"
+  ],
+  [
+    "DesignerToolkit.ThroughputAoEToolNoChange",
+    "Aucun changement"
+  ],
+  [
+    "DesignerToolkit.ThroughputAoEToolEnable",
+    "Activer"
+  ],
+  [
+    "DesignerToolkit.ThroughputAoEToolDisable",
+    "Désactiver"
+  ],
+  [
+    "DesignerToolkit.ThroughputAoEToolOverrideDaysLabel",
+    "Définir la période de calcul de la moyenne"
+  ],
+  [
+    "DesignerToolkit.ThroughputDays",
+    "jours"
+  ],
+  [
+    "DesignerToolkit.ThroughputAoEToolGlobalActionHeader",
+    "Paramètres groupés"
+  ],
+  [
+    "DesignerToolkit.ThroughputAoEToolGlobalDisplay",
+    "État de l’affichage : "
+  ],
+  [
+    "DesignerToolkit.ThroughputAoEToolSelectAllLabel",
+    "Tout sélectionner / désélectionner"
+  ],
+  [
+    "DesignerToolkit.TransportProductRemovalAoEToolName",
+    "Retirer les produits d’une zone"
+  ],
+  [
+    "DesignerToolkit.TransportProductRemovalAoEToolWindowTitle",
+    "Retirer les produits d’une zone"
+  ],
+  [
+    "DesignerToolkit.TransportProductRemovalAoESelectAll",
+    "Sélectionner / désélectionner tous les types d’entités"
+  ],
+  [
+    "DesignerToolkit.TransportProductRemovalAoEConnector",
+    "Connecteur"
+  ],
+  [
+    "DesignerToolkit.TransportProductRemovalAoEBalancer",
+    "Répartiteur"
+  ],
+  [
+    "DesignerToolkit.TransportProductRemovalAoERemoveCount",
+    "Retirer ({0})"
+  ],
+  [
+    "DesignerToolkit.TransportProductRemovalAoECancelCount",
+    "Annuler ({0})"
+  ],
+  [
+    "DesignerToolkit.TransportProductRemovalAoEQuickRemove",
+    "Retrait rapide"
+  ],
+  [
+    "DesignerToolkit.TransportProductRemovalAoERemoveTooltip",
+    "Donne l’ordre de retirer tous les produits des entités sélectionnées."
+  ],
+  [
+    "DesignerToolkit.TransportProductRemovalAoEQuickRemoveTooltip",
+    "Retire immédiatement tous les produits des entités sélectionnées pour le coût en Unity indiqué."
+  ],
+  [
+    "DesignerToolkit.TransportProductRemovalAoECancelTooltip",
+    "Annule les ordres de retrait en cours."
+  ],
+  [
+    "DesignerToolkit.TransportProductRemovalAoENothingToCancelTooltip",
+    "Aucun ordre de retrait à annuler."
+  ],
+  [
+    "DesignerToolkit.TransportProductRemovalAoENoEntitiesTooltip",
+    "Aucune entité ciblée."
+  ],
+  [
+    "DesignerToolkit.TransportProductRemovalAoENoProductsTooltip",
+    "Aucun produit à retirer."
+  ],
+  [
+    "DesignerToolkit.TransportProductRemovalAoENotEnoughUnityTooltip",
+    "Pas assez d’Unity pour retirer rapidement les produits sélectionnés."
+  ],
+  [
+    "DesignerToolkit.TransportProductRemovalAoEProductsToRemove",
+    "Produits à retirer ({0} au total)"
+  ],
+  [
+    "DesignerToolkit.SettingsLayoutBoxModeHeading",
+    "ENCOMBREMENT"
+  ],
+  [
+    "DesignerToolkit.SettingsLayoutBoxModeToggle",
+    "Afficher ou masquer les volumes d’encombrement"
+  ],
+  [
+    "DesignerToolkit.SettingsLayoutBoxModeDescription",
+    "Active une vue en transparence qui délimite les voxels des bâtiments pour montrer leur forme et l’espace libre nécessaire."
+  ],
+  [
+    "DesignerToolkit.SettingsRecycleBinHeading",
+    "CORBEILLE"
+  ],
+  [
+    "DesignerToolkit.SettingsUseRecycleBin",
+    "Utiliser la corbeille"
+  ],
+  [
+    "DesignerToolkit.SettingsUseRecycleBinDescription",
+    "Copie les plans et les dossiers dans la corbeille avant toute suppression ou mise à jour et masque la demande de confirmation de suppression."
+  ],
+  [
+    "DesignerToolkit.SettingsRecycleBinFolderName",
+    "Nom du dossier"
+  ],
+  [
+    "DesignerToolkit.SettingsRecycleBinFolderNameDescription",
+    "Nom du dossier à utiliser comme corbeille à la racine du livre de plans."
+  ],
+  [
+    "DesignerToolkit.SettingsRecycleBinFolderNameInvalid",
+    "Nom de dossier invalide. Saisissez un nom de 1 à 59 caractères."
+  ],
+  [
+    "DesignerToolkit.UndoSuccessMessage",
+    "Pose annulée."
+  ],
+  [
+    "DesignerToolkit.MoveDestinationBlocked",
+    "La destination du déplacement est bloquée."
+  ],
+  [
+    "DesignerToolkit.MovePasteOnce",
+    "Un bâtiment unique ne peut être placé qu’une seule fois."
+  ],
+  [
+    "DesignerToolkit.MoveAlreadyInProgress",
+    "Ce bâtiment fait partie d’une coupe ou d’un déplacement en cours. Terminez ou annulez d’abord cette opération."
+  ],
+  [
+    "DesignerToolkit.MoveQueued",
+    "Déplacement en attente. La construction débutera une fois l’emplacement d’origine libéré."
+  ],
+  [
+    "DesignerToolkit.MoveContinueAfterCancel",
+    "Le bâtiment dont le déplacement a été annulé reste à sa place. Le reste du déplacement se poursuit."
+  ],
+  [
+    "DesignerToolkit.MoveCanceled",
+    "Déplacement annulé car la démolition d’un bâtiment unique a été annulée."
+  ],
+  [
+    "DesignerToolkit.MoveConstructionOrdered",
+    "Ordre de construction donné à la destination."
+  ],
+  [
+    "DesignerToolkit.MoveBlocked",
+    "Déplacement bloqué. {0}"
+  ],
+  [
+    "DesignerToolkit.MoveMissingPrototype",
+    "Il manque un prototype de bâtiment."
+  ],
+  [
+    "DesignerToolkit.MoveConstructionFailed",
+    "La construction à destination a échoué."
+  ],
+  [
+    "DesignerToolkit.MovePavementInvalid",
+    "Impossible de poser un revêtement en {0}."
+  ],
+  [
+    "DesignerToolkit.MoveExistingDesignation",
+    "Une désignation de surface occupe déjà la case {0}."
+  ],
+  [
+    "DesignerToolkit.MoveExistingPavement",
+    "Un revêtement occupe déjà la case {0}."
+  ],
+  [
+    "DesignerToolkit.MoveDecalOutsideMap",
+    "Un marquage se trouve hors de la carte."
+  ],
+  [
+    "DesignerToolkit.MoveDecalNeedsPavement",
+    "Un marquage nécessite un revêtement en {0}."
+  ],
+  [
+    "DesignerToolkit.MoveExistingDecal",
+    "Un marquage occupe déjà la case {0}."
+  ],
+  [
+    "DesignerToolkit.UndoCutSuccessMessage",
+    "Coupe annulée. La sélection a été rétablie."
+  ],
+  [
+    "DesignerToolkit.UndoCleanupSuccessMessage",
+    "Nettoyage des voies de transport annulé."
+  ],
+  [
+    "DesignerToolkit.UndoCleanupFailureMessage",
+    "Impossible de rétablir toute la sélection du nettoyage. {0}"
+  ],
+  [
+    "DesignerToolkit.UndoNoActionMessage",
+    "Aucune pose à annuler."
+  ],
+  [
+    "DesignerToolkit.SettingsPollutionHeading",
+    "SUPERPOSITION DE LA POLLUTION"
+  ],
+  [
+    "DesignerToolkit.SettingsPollutionToggle",
+    "Superposition de la pollution"
+  ],
+  [
+    "DesignerToolkit.SettingsPollutionToggleDescription",
+    "Active ou désactive l’affichage des taux de pollution dans le monde. Les moyennes portent sur le nombre de jours défini et tiennent compte de la difficulté du jeu et des technologies de réduction de la pollution déjà recherchées."
+  ],
+  [
+    "DesignerToolkit.SettingsPollutionGlow",
+    "Activer le halo de la carte thermique"
+  ],
+  [
+    "DesignerToolkit.SettingsPollutionGlowDescription",
+    "Affiche un halo sur les entités polluantes selon l’intensité de leurs émissions. Désactivez cette option en cas de ralentissements."
+  ],
+  [
+    "DesignerToolkit.SettingsPollutionDaysToAverage",
+    "Période de calcul de la moyenne"
+  ],
+  [
+    "DesignerToolkit.SettingsPollutionDaysToAverageDescription",
+    "Définit la période glissante en jours de jeu [0-360] pour calculer la moyenne des émissions. La valeur 0 désactive entièrement la collecte des données et les modifications du jeu associées."
+  ],
+  [
+    "DesignerToolkit.SettingsPollutionShowAir",
+    "Afficher la pollution de l’air"
+  ],
+  [
+    "DesignerToolkit.SettingsPollutionShowAirDescription",
+    "Active ou désactive l’affichage des taux de pollution liés aux émissions de gaz dans l’air (cheminées et torchères)."
+  ],
+  [
+    "DesignerToolkit.SettingsPollutionShowGround",
+    "Afficher la pollution de l’eau"
+  ],
+  [
+    "DesignerToolkit.SettingsPollutionShowGroundDescription",
+    "Active ou désactive l’affichage des taux de pollution liés aux rejets liquides dans l’eau (exutoires d’eaux usées)."
+  ],
+  [
+    "DesignerToolkit.SettingsPollutionShowSolidWaste",
+    "Afficher la pollution du sol (décharge)"
+  ],
+  [
+    "DesignerToolkit.SettingsPollutionShowSolidWasteDescription",
+    "Active ou désactive l’affichage de la pollution liée au déversement de déchets solides sur le terrain (décharge active). Le format des étiquettes est [Pollution(Cases)]."
+  ],
+  [
+    "DesignerToolkit.SettingsPollutionShowVehicle",
+    "Afficher la pollution des véhicules et des trains"
+  ],
+  [
+    "DesignerToolkit.SettingsPollutionShowVehicleDescription",
+    "Active ou désactive l’affichage des taux de pollution des véhicules et des locomotives."
+  ],
+  [
+    "DesignerToolkit.SettingsPollutionShowShip",
+    "Afficher la pollution des navires"
+  ],
+  [
+    "DesignerToolkit.SettingsPollutionShowShipDescription",
+    "Active ou désactive l’affichage des taux de pollution des navires. L’estimation repose sur la durée de l’aller-retour et la consommation de carburant de la route commerciale actuelle. Elle tient compte de la difficulté du jeu et des technologies de réduction de la pollution déjà recherchées."
+  ],
+  [
+    "DesignerToolkit.SettingsRadiationHeading",
+    "SUPERPOSITION DES RADIATIONS"
+  ],
+  [
+    "DesignerToolkit.SettingsRadiationToggle",
+    "Superposition des radiations"
+  ],
+  [
+    "DesignerToolkit.SettingsRadiationToggleDescription",
+    "Affiche la quantité moyenne de produits radioactifs non protégés dans chaque entité, calculée à partir des relevés quotidiens de la superposition."
+  ],
+  [
+    "DesignerToolkit.SettingsRadiationGlow",
+    "Activer le halo de la carte thermique"
+  ],
+  [
+    "DesignerToolkit.SettingsRadiationGlowDescription",
+    "Met les entités en évidence avec un halo selon les quantités relevées de produits radioactifs non protégés. Désactivez cette option en cas de ralentissements."
+  ],
+  [
+    "DesignerToolkit.SettingsRadiationDaysToAverage",
+    "Période de calcul de la moyenne"
+  ],
+  [
+    "DesignerToolkit.SettingsRadiationDaysToAverageDescription",
+    "Définit la période glissante en jours de jeu [0-360] pour calculer la quantité moyenne de produits radioactifs non protégés. La valeur 0 désactive la collecte des données."
+  ],
+  [
+    "DesignerToolkit.SettingsPlaceFolderHeading",
+    "PLACER UN DOSSIER"
+  ],
+  [
+    "DesignerToolkit.SettingsBlueprintSpacingLabel",
+    "Espacement des plans"
+  ],
+  [
+    "DesignerToolkit.SettingsBlueprintSpacingDescription",
+    "Nombre de cases entre les plans placés côte à côte lors d’une pose groupée [0-12]."
+  ],
+  [
+    "DesignerToolkit.PlaceAllButton",
+    "Tout placer"
+  ],
+  [
+    "DesignerToolkit.PlaceAllTooltip",
+    "Placer tous les plans de ce dossier."
+  ],
+  [
+    "DesignerToolkit.UpdateBlueprintTooltip",
+    "Mettre à jour le plan sélectionné à partir d’une nouvelle zone."
+  ],
+  [
+    "DesignerToolkit.SettingsHeightFilterAll",
+    "Toutes"
+  ],
+  [
+    "DesignerToolkit.SettingsHeightFilterControlsTooltip",
+    "Ces raccourcis sont enregistrés dans les commandes du jeu. Vous pouvez les modifier dans le menu Paramètres | Commandes."
+  ],
+  [
+    "DesignerToolkit.SettingsThroughputHeatmapNone",
+    "Aucune"
+  ],
+  [
+    "DesignerToolkit.SettingsThroughputHeatmapRelative",
+    "Débit relatif"
+  ],
+  [
+    "DesignerToolkit.SettingsThroughputHeatmapCapacity",
+    "Capacité"
+  ],
+  [
+    "DesignerToolkit.SettingsHotkeyOr",
+    "ou"
+  ],
+  [
+    "DesignerToolkit.GroundwaterInsightsTitle",
+    "État de la réserve : {0}"
+  ],
+  [
+    "DesignerToolkit.GroundwaterLastYearAvgDrawLabel",
+    "Prélèvement mensuel moyen de l’an dernier"
+  ],
+  [
+    "DesignerToolkit.GroundwaterSustainableDrawLabel",
+    "Prélèvement maximal durable"
+  ],
+  [
+    "DesignerToolkit.GroundwaterSustainableTooltip",
+    "Recharge mensuelle à l’équilibre après la 10ᵉ année, calculée selon le paramètre de difficulté Météo. Le rendement de l’eau de pluie agit uniquement sur les collecteurs d’eau de pluie, sans effet sur les nappes phréatiques."
+  ],
+  [
+    "DesignerToolkit.GroundwaterExpectedYearlyChangeLabel",
+    "Variation annuelle prévue"
+  ],
+  [
+    "DesignerToolkit.GroundwaterExpectedYearsRemainingLabel",
+    "Années restantes estimées"
+  ],
+  [
+    "DesignerToolkit.GroundwaterYearsRemainingStable",
+    "Niveau stable"
+  ],
+  [
+    "DesignerToolkit.GroundwaterYearsRemainingOver1000",
+    "Plus de 1 000 ans"
+  ],
+  [
+    "DesignerToolkit.GroundwaterMonthlyChartTitle",
+    "Niveau mensuel de la réserve (le 1ᵉʳ du mois)"
+  ],
+  [
+    "DesignerToolkit.GroundwaterYearlyChartTitle",
+    "Niveau de la réserve sur 10 ans (le 1ᵉʳ janvier)"
+  ],
+  [
+    "DesignerToolkit.GroundwaterSafeLevelLabel",
+    "Réserve suffisante"
+  ],
+  [
+    "DesignerToolkit.GroundwaterLowLevelLabel",
+    "Réserve faible"
+  ],
+  [
+    "DesignerToolkit.GroundwaterTrendFilling",
+    "Remplissage"
+  ],
+  [
+    "DesignerToolkit.GroundwaterTrendEmptying",
+    "Épuisement"
+  ],
+  [
+    "DesignerToolkit.GroundwaterTrendBalanced",
+    "Équilibre"
+  ],
+  [
+    "DesignerToolkit.GroundwaterTrendIdle",
+    "Inactif / Aucun prélèvement enregistré"
+  ],
+  [
+    "DesignerToolkit.GroundwaterTrackingNotice",
+    "Suivi en cours ({0}/{1} mois enregistrés)"
+  ],
+  [
+    "DesignerToolkit.CloudSync",
+    "Synchroniser via Steam Cloud"
+  ],
+  [
+    "DesignerToolkit.CloudSyncTip",
+    "Synchronise les préférences du joueur et les valeurs par défaut des nouveaux mondes entre ordinateurs. BDT et AFD partagent un fichier. Si la limite de fichiers du Cloud est atteinte, une ancienne sauvegarde risque de rester uniquement sur cet ordinateur. Vous pouvez désactiver la synchronisation pour ce mod sur cet ordinateur. Sa réactivation prendra effet au prochain chargement d’un monde."
+  ],
+  [
+    "DesignerToolkit.PreferencePlayer",
+    "Préférences du joueur"
+  ],
+  [
+    "DesignerToolkit.PreferenceWorld",
+    "Paramètres du monde"
+  ],
+  [
+    "DesignerToolkit.PreferenceDefaults",
+    "Valeurs par défaut des nouveaux mondes"
+  ],
+  [
+    "DesignerToolkit.PreferenceSaveDefaults",
+    "Enregistrer par défaut pour les nouveaux mondes"
+  ],
+  [
+    "DesignerToolkit.PreferenceSavedDefaults",
+    "Valeurs par défaut des nouveaux mondes enregistrées."
+  ],
+  [
+    "DesignerToolkit.PreferenceConfirmReset",
+    "Confirmer la réinitialisation"
+  ],
+  [
+    "DesignerToolkit.PreferenceCancel",
+    "Annuler"
+  ],
+  [
+    "DesignerToolkit.PreferenceResetValue",
+    "Rétablir la valeur par défaut"
+  ],
+  [
+    "DesignerToolkit.PreferenceOn",
+    "Activé"
+  ],
+  [
+    "DesignerToolkit.PreferenceOff",
+    "Désactivé"
+  ],
+  [
+    "DesignerToolkit.PreferenceBlank",
+    "Désactivé"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsStartupHeading",
+    "Création du monde"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsStartPaused",
+    "Démarrer en pause"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsStartPausedDescription",
+    "Mettre le jeu en pause au début d’une nouvelle partie."
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsInitialSaveName",
+    "Nom de la sauvegarde initiale"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsInitialSaveNameDescription",
+    "Enregistrer à la première reprise du jeu. Laissez ce champ vide pour désactiver cette option."
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsThroughputHeatmapDescription",
+    "Choisissez la coloration des valeurs de débit."
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsPollutionGlowColor",
+    "Couleur du halo de pollution"
+  ],
+  [
+    "DesignerToolkit.PreferenceSettingsPollutionGlowColorDescription",
+    "Saisissez white, brown, purple ou un code #RRGGBB."
+  ],
+  [
+    "DesignerToolkit.PreferenceInvalid",
+    "Saisissez une valeur valide."
+  ],
+  [
+    "DesignerToolkit.MaterialsMaterialIndicator",
+    "Afficher les livraisons et les enlèvements de matériaux"
+  ],
+  [
+    "DesignerToolkit.MaterialsMaterialIndicatorDescription",
+    "Affiche les livraisons et les enlèvements attribués sous la barre de progression. Survolez la bande pour voir les quantités par matériau."
+  ],
+  [
+    "DesignerToolkit.MaterialsDeliveries",
+    "Matériaux en cours de livraison"
+  ],
+  [
+    "DesignerToolkit.MaterialsPickups",
+    "Enlèvements de matériaux"
+  ],
+  [
+    "DesignerToolkit.MaterialsAssignedTrucks",
+    "Camions affectés"
+  ],
+  [
+    "DesignerToolkit.MaterialsMaterial",
+    "Matériau"
+  ],
+  [
+    "DesignerToolkit.MaterialsDelivered",
+    "Livré"
+  ],
+  [
+    "DesignerToolkit.MaterialsCollected",
+    "Enlevé"
+  ],
+  [
+    "DesignerToolkit.MaterialsIncoming",
+    "En route"
+  ],
+  [
+    "DesignerToolkit.MaterialsAssigned",
+    "Affecté"
+  ],
+  [
+    "DesignerToolkit.MaterialsPending",
+    "En attente"
+  ],
+  [
+    "DesignerToolkit.MaterialsAwaiting",
+    "Non affecté"
+  ]
+]

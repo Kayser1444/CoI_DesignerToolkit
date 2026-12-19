@@ -4,6 +4,50 @@
     "Werkzeugkasten für Blueprint-Designer"
   ],
   [
+    "DesignerToolkit.ResearchSuppress",
+    "Deaktivieren"
+  ],
+  [
+    "DesignerToolkit.ResearchSuppressHelp",
+    "Teste die Platzierung von Blaupausen ohne diese Technologie und die darauf aufbauende Forschung. Gebäude und Transportwege können herabgestuft oder übersprungen werden. Nicht verfügbare Rezepte und Produktzuweisungen entfallen. Deine Forschung und deine gespeicherten Blaupausen bleiben unverändert."
+  ],
+  [
+    "DesignerToolkit.ResearchRestore",
+    "Wiederherstellen"
+  ],
+  [
+    "DesignerToolkit.ResearchRestoreHelp",
+    "Verwende diese Technologie bei der nächsten Platzierung von Blaupausen wieder, sofern die Voraussetzungen erfüllt sind. Was du bereits platziert hast, bleibt unverändert."
+  ],
+  [
+    "DesignerToolkit.ResearchPrerequisiteHelp",
+    "Stelle die benötigte Technologie im Forschungsbaum wieder her oder wähle „Alle wiederherstellen“, um diese Technologie wieder für Blaupausen zu nutzen."
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationHint",
+    "Wähle eine erforschte Technologie und klicke auf „Deaktivieren“, um Blaupausen ohne sie zu testen."
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationActive",
+    "Blaupausensimulation · {0} deaktiviert"
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationHelp",
+    "Wähle eine erforschte Technologie, um sie für die Platzierung von Blaupausen zu deaktivieren oder wiederherzustellen. Ein Rechtsklick funktioniert ebenfalls. Beim Neuladen der Welt wird die Simulation zurückgesetzt."
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationReset",
+    "Alle wiederherstellen"
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationDisabled",
+    "Für Blaupausen deaktiviert"
+  ],
+  [
+    "DesignerToolkit.ResearchSimulationDependent",
+    "Voraussetzung deaktiviert"
+  ],
+  [
     "DesignerToolkit.LegacyStackerUnsupported",
     "Die Beine des Stackers werden vom Gelände nicht ausreichend gestützt."
   ],

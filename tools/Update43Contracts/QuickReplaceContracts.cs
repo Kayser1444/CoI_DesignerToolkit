@@ -80,7 +80,7 @@ public static partial class Program
             Add(i, 1, Direction90.PlusY);
         }
         Set(layout, "Ports", ports.ToImmutableArray());
-        var source = new EntityConfigData(zipper, new ConfigSerializationContext(null, db, null, null))
+        var source = new EntityConfigData(zipper, ConfigContext(db))
             { Transform = new TileTransform(start) };
         source.SetForceEvenOutputs(true);
         source.SetPrioritizedPorts(ImmutableArray.Create(true, false, false, false, false, false, false, false));
