@@ -2,6 +2,8 @@
 
 This private changelog tracks in-progress and alpha changes for maintainers and testers. Public release notes still live in `changelog.txt` and are updated only when packaging or releasing.
 
+## v0.16.1 [unreleased]
+
 ## v0.16.0 [released]
 
 - Add Sandbox research simulation. Suppress or restore completed technologies from the research tree. Show dependent restrictions, respect alternate prerequisites and shared unlocks, and reset the simulation on world load.
