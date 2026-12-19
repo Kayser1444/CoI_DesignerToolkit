@@ -2,7 +2,7 @@
 
 This private changelog tracks in-progress and alpha changes for maintainers and testers. Public release notes still live in `changelog.txt` and are updated only when packaging or releasing.
 
-## v0.16.0 [packaged]
+## v0.16.0 [released]
 
 - Add Sandbox research simulation. Suppress or restore completed technologies from the research tree. Show dependent restrictions, respect alternate prerequisites and shared unlocks, and reset the simulation on world load.
 - Apply simulated availability to the library preview, blueprint and folder placement, placement history, tier switching and new building defaults when pasting without settings. Preserve saved blueprints, actual research, world copies and cuts.
