@@ -2,7 +2,7 @@
 
 This private changelog tracks in-progress and alpha changes for maintainers and testers. Public release notes still live in `changelog.txt` and are updated only when packaging or releasing.
 
-## v0.17.0 [unreleased]
+## v0.17.0 [packaged]
 
 - Add Snap-to-present for Library and clipboard placement, including single copied or cut buildings and fixed-height lifts. Match nearby buildings, ghosts, tier upgrades, transport paths and compatible ports without changing orientation. Keep the chosen anchor stable across snapshot refreshes. The magnet and tooltip count unique matching items.
 - Add camera-relative Nudge mode to single-stage placement. Fix the preview before committing, inspect it from another angle, rotate, flip, adjust elevation or move it a tile at a time. Preserve the anchor during inspection. Shift applies on confirmation and supports repeat placement. The first copy in a normal drag can snap.
