@@ -4,10 +4,12 @@ Kayser's Blueprint Designer's Toolkit (BDT) is a quality-of-life mod for Captain
 
 It is built around one rule: **designer-only, consumer-free**. Players who download and use your blueprints do **not** need this mod installed. BDT helps with creating, documenting, updating, inspecting, testing, and cleaning up blueprints, but the output remains normal vanilla-compatible blueprint data.
 
-Download the latest release from the Captain of Industry Hub: https://coigame.com/Mods/Search?author=Kayser
+Download the latest release from the Captain of Industry Hub: https://coigame.com/Mod/1081
 
 ## Features
 
+- [Snap-to-present and Nudge mode](#snap-to-present-and-nudge-mode)
+- [Library dimensions and organization](#library-dimensions-and-organization)
 - [Update blueprint](#update-blueprint)
 - [Remembered blueprint folder](#remembered-blueprint-folder)
 - [Blueprint recycle bin](#blueprint-recycle-bin)
@@ -34,6 +36,16 @@ Download the latest release from the Captain of Industry Hub: https://coigame.co
 - [Mod settings](#mod-settings)
 - [Blueprint decoder tool](#blueprint-decoder-tool)
 - [Player docs](#player-docs)
+
+### Snap-to-present and Nudge mode
+
+Press **J** while holding a blueprint or clipboard entry to line it up with existing buildings, construction ghosts or transport connections. The magnet fills as more items match. Each save remembers whether snapping is on.
+
+Press **K** and click once to hold the preview. Pan around, use the arrow keys to move one tile at a time, or click a colored count to inspect matches and conflicts. Click again to place. Nudge mode also works for ordinary single-stage building placement. See the [placement guide](docs/player/blueprint-placement.md) for elevation, overrides, controls and defaults.
+
+### Library dimensions and organization
+
+Select a blueprint to see its saved dimensions. Move a blueprint or folder to another folder or use the arrows to change its order. See the [Library guide](docs/player/blueprint-library.md).
 
 ### Update blueprint
 

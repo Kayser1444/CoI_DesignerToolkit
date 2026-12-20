@@ -13,6 +13,18 @@ creates isolated, unspawned entity fixtures; no game or save is opened.
 dotnet run --project tools/Update43Contracts -- '<game Managed directory>' '<absolute path to bin/Debug/net48/DesignerToolkit.dll>'
 ```
 
+The [placement checks](PlacementContracts.cs) exercise the compiled mod's
+classification, snap scoring, hysteresis and camera direction rules. See
+[placement verification](../../docs/test/blueprint-placement.md) for the
+paused-world fixture and remaining manual scenarios.
+
+The [Library dimension checks](BlueprintDimensionContracts.cs) exercise
+the compiled mod's saved geometry across all rotations and reflections,
+foundations, stacked buildings, surfaces, decals and transport endpoints.
+They run separately from the folder placement spacing test. For the
+in-game controls and vanilla exports see the
+[Library fixture](../../docs/dev/planned/blueprint-library.md#phase-3-verification).
+
 The research simulation fixture checks Sandbox activation, alternate and
 required prerequisites, newly shared unlocks, multi-tier downgrades, omitted
 buildings, recipe and product filtering and world teardown.

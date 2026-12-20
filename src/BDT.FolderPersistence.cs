@@ -113,6 +113,10 @@ internal static class FolderPersistence
         try
         {
             BlueprintsLibrary library = GameApiCompat.GetBlueprintsLibrary(__instance);
+#if DEBUG
+            // Navigating the in-memory Library fixture must not change the player's remembered path.
+            if (library.m_isSerializationDisabled) return;
+#endif
             string path = BuildPath(GameApiCompat.GetCurrentFolder(__instance), library.Root);
             DesignerToolkitSettings.RememberFolder(path);
         }

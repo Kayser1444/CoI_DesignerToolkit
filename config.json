@@ -7,6 +7,10 @@
     "default": "Initial",
     "description": "When starting a new game, create an initial autosave under this name when first unpaused (blank disables)."
   },
+  "snap_to_present": {
+    "default": false,
+    "description": "Align blueprint and clipboard previews with nearby buildings, construction ghosts and transport connections."
+  },
   "instant_build_mode": {
     "default": false,
     "description": "Initial instant build mode for saves without BDT settings state. When enabled, BDT completes construction and deconstruction automatically in Sandbox."

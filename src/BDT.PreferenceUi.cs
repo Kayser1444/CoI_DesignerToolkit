@@ -166,6 +166,7 @@ internal static partial class DesignerToolkitSettings
                 case "throughput_overlay_enabled": AddHotkeyBadges(row, HotkeysRegistry.ThroughputOverlayToggle); break;
                 case "pollution_overlay_enabled": AddHotkeyBadges(row, HotkeysRegistry.PollutionOverlayToggle); break;
                 case "radiation_overlay_enabled": AddHotkeyBadges(row, HotkeysRegistry.RadiationOverlayToggle); break;
+                case "snap_to_present": AddHotkeyBadges(row, HotkeysRegistry.SnapToPresent); break;
                 case "layout_box_mode_enabled": AddHotkeyBadges(row, HotkeysRegistry.LayoutBoxModeToggle); break;
                 case "height_filter_max_visible_level":
                     AddDualHotkeyBadges(row, HotkeysRegistry.HeightFilterHideLayer, HotkeysRegistry.HeightFilterShowLayer);

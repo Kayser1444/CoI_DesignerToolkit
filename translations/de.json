@@ -1,5 +1,101 @@
 [
   [
+    "DesignerToolkit.NudgeModeTip",
+    "Feinplatzierung. Klicken, um die Vorschau zu fixieren, mit den Richtungstasten verschieben und erneut klicken, um sie zu platzieren. Rechtsklick oder Esc zum Beenden."
+  ],
+  [
+    "DesignerToolkit.CheckingPlacement",
+    "Platzierung wird geprüft…"
+  ],
+  [
+    "DesignerToolkit.PlacementSkipped",
+    "Wird auch mit Umschalt übersprungen. Klicken, um die Elemente einzeln zu prüfen."
+  ],
+  [
+    "DesignerToolkit.PlacementConfirm",
+    "Zum Bestätigen ist Umschalt erforderlich. Klicken, um die Elemente einzeln zu prüfen."
+  ],
+  [
+    "DesignerToolkit.PlacementMatches",
+    "Stimmt mit bestehenden Strukturen überein oder schließt daran an. Klicken, um die Elemente einzeln zu prüfen."
+  ],
+  [
+    "DesignerToolkit.PlacementAligned",
+    "An bestehender Struktur ausgerichtet"
+  ],
+  [
+    "DesignerToolkit.PlacementOverride",
+    "{0} Zum Übergehen Umschalt gedrückt halten."
+  ],
+  [
+    "DesignerToolkit.PlacementConnection",
+    "Verbindung mit {0}"
+  ],
+  [
+    "DesignerToolkit.SnapToPresent",
+    "An Bestand einrasten"
+  ],
+  [
+    "DesignerToolkit.SnapToPresentTip",
+    "Blaupausen und Zwischenablage an Gebäuden, Bauplänen und Transportanschlüssen in der Nähe ausrichten."
+  ],
+  [
+    "DesignerToolkit.SnapSuspended",
+    "Bei fixierter Vorschau ist das Einrasten ausgesetzt. Die Einstellung gilt, sobald die Vorschau wieder dem Mauszeiger folgt."
+  ],
+  [
+    "DesignerToolkit.SnapDragging",
+    "Beim Ziehen rastet nur die erste Kopie ein."
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeMode__label",
+    "Feinplatzierung"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeMode__tooltip",
+    "Vorläufige Platzierung mit feldweiser Anpassung umschalten"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeUp__label",
+    "Ein Feld nach oben verschieben"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeUp__tooltip",
+    "Fixierte Vorschau aus Kamerasicht ein Feld nach oben verschieben"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeRight__label",
+    "Ein Feld nach rechts verschieben"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeRight__tooltip",
+    "Fixierte Vorschau aus Kamerasicht ein Feld nach rechts verschieben"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeDown__label",
+    "Ein Feld nach unten verschieben"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeDown__tooltip",
+    "Fixierte Vorschau aus Kamerasicht ein Feld nach unten verschieben"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeLeft__label",
+    "Ein Feld nach links verschieben"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeLeft__tooltip",
+    "Fixierte Vorschau aus Kamerasicht ein Feld nach links verschieben"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_SnapToPresent__label",
+    "An Bestand einrasten"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_SnapToPresent__tooltip",
+    "Vorschau der Blaupause oder Zwischenablage an Strukturen in der Nähe ausrichten"
+  ],
+  [
     "DesignerToolkit.ModName",
     "Werkzeugkasten für Blueprint-Designer"
   ],
@@ -458,6 +554,46 @@
   [
     "DesignerToolkit.BlueprintOperationalCost",
     "Betriebskosten:"
+  ],
+  [
+    "DesignerToolkit.BlueprintDimensions",
+    "Abmessungen:"
+  ],
+  [
+    "DesignerToolkit.BlueprintFootprint",
+    "Grundfläche in Kacheln (X × Y)"
+  ],
+  [
+    "DesignerToolkit.BlueprintHeight",
+    "Höhe in Höhenstufen"
+  ],
+  [
+    "DesignerToolkit.BlueprintSizeUnavailable",
+    "Die vollständigen Abmessungen sind nicht verfügbar, da ein Teil der Geometrie der Blaupause nicht geladen werden konnte."
+  ],
+  [
+    "DesignerToolkit.BlueprintMove",
+    "Verschieben"
+  ],
+  [
+    "DesignerToolkit.BlueprintMoveTooltip",
+    "In einen anderen Ordner verschieben"
+  ],
+  [
+    "DesignerToolkit.BlueprintMoveHere",
+    "Hierher verschieben"
+  ],
+  [
+    "DesignerToolkit.BlueprintEarlier",
+    "Eine Position nach vorne"
+  ],
+  [
+    "DesignerToolkit.BlueprintLater",
+    "Eine Position nach hinten"
+  ],
+  [
+    "DesignerToolkit.BlueprintMoveFailed",
+    "Das ausgewählte Element konnte nicht verschoben werden."
   ],
   [
     "DesignerToolkit.MarkdownComponentsHeading",

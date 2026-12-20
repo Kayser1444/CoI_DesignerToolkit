@@ -1,3 +1,12 @@
+v0.17.0 | 2026-12-20
+
+* Press **J** to toggle **Snap-to-present** for blueprints and clipboard previews. Line up upgrades with buildings, construction ghosts and transport connections. The magnet fills as more of the layout matches
+* Press **K** for **Nudge mode** when placing a blueprint, a clipboard copy or an individual building. Click once to hold the preview, move it one tile at a time with the arrow keys and click again to place it
+* Click the red, yellow or green count on a held preview to inspect items the game will skip, changes that need Shift and successful matches or connections
+* Each world remembers its snap setting. Choose a starting value under **New world defaults** and rebind J, K and the four nudge directions under **Controls**
+* See the saved width, depth and height of a blueprint in the Library
+* Move blueprints and folders to another folder or reorder them with the left and right arrows
+
 v0.16.1 | 2026-12-20
 
 * Fixed: Right-clicking a completed technology in the **Sandbox** research tree now suppresses or restores it for blueprint placement

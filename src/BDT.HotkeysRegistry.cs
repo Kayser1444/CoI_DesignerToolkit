@@ -59,6 +59,24 @@ public static class HotkeysRegistry
     [CoI.AutoHelpers.InputControl.ModKeybind("Bdt_TransportLazyHeight", "Transport lazy height routing", "Holds lazy height matching mode while placing transports (Alt)", true)]
     public static KeyBindings TransportLazyHeight { get; set; } = FromPrimary(modifiers: KbModifiers.Alt);
 
+    [CoI.AutoHelpers.InputControl.ModKeybind("Bdt_NudgeMode", "Nudge mode", "Toggle provisional placement and tile adjustments", false)]
+    public static KeyBindings NudgeMode { get; set; } = FromPrimary(KeyCode.K);
+
+    [CoI.AutoHelpers.InputControl.ModKeybind("Bdt_NudgeUp", "Nudge up", "Move a fixed preview one tile up relative to the camera", false)]
+    public static KeyBindings NudgeUp { get; set; } = FromPrimary(KeyCode.UpArrow);
+
+    [CoI.AutoHelpers.InputControl.ModKeybind("Bdt_NudgeRight", "Nudge right", "Move a fixed preview one tile right relative to the camera", false)]
+    public static KeyBindings NudgeRight { get; set; } = FromPrimary(KeyCode.RightArrow);
+
+    [CoI.AutoHelpers.InputControl.ModKeybind("Bdt_NudgeDown", "Nudge down", "Move a fixed preview one tile down relative to the camera", false)]
+    public static KeyBindings NudgeDown { get; set; } = FromPrimary(KeyCode.DownArrow);
+
+    [CoI.AutoHelpers.InputControl.ModKeybind("Bdt_NudgeLeft", "Nudge left", "Move a fixed preview one tile left relative to the camera", false)]
+    public static KeyBindings NudgeLeft { get; set; } = FromPrimary(KeyCode.LeftArrow);
+
+    [CoI.AutoHelpers.InputControl.ModKeybind("Bdt_SnapToPresent", "Snap-to-present", "Align a blueprint or clipboard preview with nearby structures", false)]
+    public static KeyBindings SnapToPresent { get; set; } = FromPrimary(KeyCode.J);
+
     public static void Initialize(UiContext context)
     {
         s_context = context;

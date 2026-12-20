@@ -302,7 +302,7 @@ internal sealed partial class BuildingMoveOrders
         entity.ConstructionState is ConstructionState.Constructed or ConstructionState.InConstruction
         && m_entities.CanRemoveEntity(entity, EntityRemoveReason.Remove).IsSuccess;
 
-    private static bool Equivalent(ILayoutEntityProto proto, TileTransform a, TileTransform b)
+    internal static bool Equivalent(ILayoutEntityProto proto, TileTransform a, TileTransform b)
     {
         if (a.Position != b.Position) return false;
         foreach (var port in proto.Ports)

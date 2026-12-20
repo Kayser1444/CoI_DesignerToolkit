@@ -6,14 +6,18 @@ Kayser's Blueprint Designer's Toolkit (BDT) is a quality-of-life mod for Captain
 
 It is built around one rule: **designer-only, consumer-free**. Players who download and use your blueprints do **not** need this mod installed. BDT helps with creating, documenting, updating, inspecting, and cleaning up blueprints, but the output remains normal vanilla-compatible blueprint data.
 
-Some BDT features are useful in normal play. Features considered cheats require sandbox mode.
+You can update plans and inspect transport throughput in normal play. Sandbox adds tools for testing designs, including instant construction and research simulation.
 
 ## ✨ Feature List
 
+- [🧲 Snap-to-present](#snap-to-present)
+- [🎯 Nudge mode](#nudge-mode)
+- [📐 Library dimensions and organization](#library-dimensions-and-organization)
 - [🔁 Update blueprint](#update-blueprint)
 - [📂 Remembered blueprint folder](#remembered-blueprint-folder)
 - [↩️ Undo place blueprint](#undo-place-blueprint)
 - [♻️ Blueprint recycle bin](#blueprint-recycle-bin)
+- [🔬 Research simulation](#research-simulation)
 - [📊 Blueprint operational stats](#blueprint-operational-stats)
 - [📝 Copy as Markdown](#copy-as-markdown)
 - [🧩 Symmetric entity normalization](#symmetric-entity-normalization)
@@ -35,6 +39,34 @@ Some BDT features are useful in normal play. Features considered cheats require 
 - [🚦 Throughput tools](#throughput-tools)
 - [🚧 Legacy Belt Configurations](#legacy-belt-configurations)
 - [⚙️ Mod settings](#mod-settings)
+
+### 🧲 Snap-to-present
+
+Upgrading a factory from a staged blueprint? Hold the next stage over the first and press **J**. The preview lines up with nearby buildings, construction ghosts and compatible transport connections. A single port can be enough to line up an extension.
+
+The magnet fills as more buildings and transports match. Hover over it for the count. Even a full magnet can leave an obstruction, so use **Nudge mode** to check the fit.
+
+Snapping also works with copied and cut selections. It keeps your orientation. Use **Q** or **E** to set the height yourself and keep snapping horizontally. When you drag out a row, only the first copy snaps.
+
+### 🎯 Nudge mode
+
+Press **K** and click once to hold the preview without placing anything. Pan around, rotate the camera and use the **arrow keys** to move the preview one tile at a time in the direction you see on screen. You can also rotate, flip or adjust the height. Snapping pauses while the preview is held.
+
+Click a colored count to center the camera on each affected item.
+
+- **Red** items will be skipped even with Shift.
+- **Yellow** items need Shift to confirm a replacement or override.
+- **Green** items match or connect to existing structures.
+
+Click again to place. **Shift-click** also keeps Nudge mode ready for another copy. **Right-click** or **Esc** returns to regular placement.
+
+You can nudge a single building from the construction menu too. Use the usual controls for multi-step placement such as choosing a lift’s height. Rebind **J**, **K** and each arrow under **Settings → Controls**.
+
+### 📐 Library dimensions and organization
+
+Select a blueprint in the Library to see its saved footprint in tiles and vertical span in levels. The measurements include foundations, transports, surfaces and decals.
+
+Use the four-way arrow under the description to choose a destination for a blueprint or folder, then click **Move here**. The left and right arrows move it one position at a time within its group. Folders stay ahead of blueprints.
 
 ### 🔁 Update blueprint
 
@@ -68,6 +100,14 @@ BDT adds an in-memory undo stack for blueprint placement, copy-paste, and force-
 ![image.png](/content-images/1c6083abec1bcd0151d2850c5ed3c7cc6acd8077a1a6a38f24a07fa71e9c856c/image.png)
 
 BDT can copy deleted or updated blueprints/folders into a configurable root-level recycle bin folder before the original action completes. The copy preserves the original parent folder path under the recycle bin and adds numeric suffixes to avoid name collisions. Deletions inside the recycle bin remain permanent and use the normal confirmation popup.
+
+### 🔬 Research simulation
+
+To check how a blueprint will work earlier in the game, open the research tree in **Sandbox**. Select a completed technology and click **Suppress**, or right-click the technology. Red badges mark your choices. Amber badges mark technologies that lose a prerequisite.
+
+Open the blueprint library to see what will downgrade or be skipped. For example, suppress **Microchip production II** and place a blueprint that uses second-tier microchip machines. The first-tier machines keep the matching production stages in their saved order. Recipes that are unavailable at that tier are omitted.
+
+You can test a whole folder or paste a blueprint again from history. Click **Restore** to bring back one technology or **Restore all** to clear the simulation. Reloading the world also clears it. Your research and saved blueprints stay unchanged. Buildings you already placed keep their tested tiers and settings.
 
 ### 📊 Blueprint operational stats
 
@@ -382,7 +422,7 @@ BDT adds a **Mod Settings** panel, accessible from the top-right **M** button in
 | **Local separators** | Force current-language separators everywhere |
 
 - **Player preferences** follow you across worlds. Choose your building tools, Markdown format, overlay colors and whether throughput appears as a number or a percentage.
-- **World settings** stay with each save. These include active overlays, pollution filters, averaging periods, height limits, legacy belts and Sandbox instant build. Use **Save as new world defaults** to reuse those choices in future games.
+- **World settings** stay with each save. **Snap-to-present** starts off. Pressing **J** updates this setting immediately. Other world settings include active overlays, pollution filters, averaging periods, height limits, legacy belts and Sandbox instant build. Use **Save as new world defaults** to reuse those choices in future games.
 - **New world defaults** lets you change those starting values, the initial pause and the first save name. A non-default choice on the game's setup screen takes precedence.
 
 Hover over a changed setting's arrow to see the value it will restore. World settings reset to your preferred defaults. The other tabs reset to their original values. Resetting a whole tab requires confirmation.
@@ -401,7 +441,7 @@ BDT automatically imports settings from `ModConfigs/DesignerToolkit/BDTsettings.
 - Can be added to or removed from existing saves.
 - Requires Captain of Industry Update 4.3 (`0.8.8`) or newer.
 - Blueprint consumers do not need this mod installed.
-- UI translations included for English, German, Spanish, Italian, Portuguese, Russian, Swedish, and Chinese.
+- UI translations included for English, German, Spanish, French, Italian, Brazilian Portuguese, Russian, Swedish, and Simplified Chinese.
 
 ## 📦 Installation
 

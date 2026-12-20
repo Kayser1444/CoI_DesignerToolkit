@@ -8,8 +8,10 @@
 // is included by mistake, I intend to correct it promptly upon discovery or notice.
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using CoI.AutoHelpers.BlueprintUI;
 using HarmonyLib;
 using Mafi;
 using Mafi.Core;
@@ -18,6 +20,7 @@ using Mafi.Core.Entities.Blueprints;
 using Mafi.Core.Products;
 using Mafi.Core.Prototypes;
 using Mafi.Localization;
+using Mafi.Unity.Ui.Blueprints;
 using Mafi.Unity.UiToolkit.Component;
 using Mafi.Unity.UiToolkit.Library;
 using CoI.AutoHelpers.Logging;
@@ -33,9 +36,16 @@ internal static class BlueprintStats
 {
     private static readonly ModLogger s_log = new ModLogger("BDT.BpStats");
 
-    // Stores the ops-section Column (heading + tiles row) keyed by BlueprintDetail instance.
-    private static readonly ConditionalWeakTable<object, Column> s_opsSections =
-        new ConditionalWeakTable<object, Column>();
+    // The game reuses its detail panel across selections and research refreshes.
+    private sealed class Sections
+    {
+        internal readonly Column Operations;
+        internal readonly BlueprintSizeSection Dimensions = new(BdtLocalization.BlueprintDimensions.AsFormatted);
+
+        internal Sections(Column operations) => Operations = operations;
+    }
+
+    private static readonly ConditionalWeakTable<object, Sections> s_sections = new();
 
     private const string ICON_WORKERS     = "Assets/Unity/UserInterface/General/WorkerSmall.svg";
     private const string ICON_ELECTRICITY = "Assets/Unity/UserInterface/General/ElectricityColored.svg";
@@ -117,7 +127,10 @@ internal static class BlueprintStats
             if (detail.ChildrenCount > CONTENT_INDEX)
                 insertIndex = detail[CONTENT_INDEX] is Column ? CONTENT_INDEX + 1 : CONTENT_INDEX + 2;
             detail.InsertAt(Math.Min(insertIndex, detail.ChildrenCount), opsSection);
-            s_opsSections.Add(__instance, opsSection);
+            var sections = new Sections(opsSection);
+            var description = ((BlueprintDetail)__instance).DescField;
+            detail.InsertAt(detail.AllChildren.TakeWhile(child => child != description).Count(), sections.Dimensions);
+            s_sections.Add(__instance, sections);
         }
         catch (Exception ex)
         {
@@ -147,8 +160,15 @@ internal static class BlueprintStats
     {
         try
         {
-            if (!s_opsSections.TryGetValue(__instance, out Column opsSection))
+            if (!s_sections.TryGetValue(__instance, out var sections))
                 return;
+
+            // Use saved geometry even when simulated research changes what can be placed.
+            var size = blueprint == null ? null : BlueprintBounds.Measure(blueprint);
+            sections.Dimensions.SetSize(size,
+                (size.HasValue ? BdtLocalization.BlueprintFootprint : BdtLocalization.BlueprintSizeUnavailable).AsFormatted,
+                (size.HasValue ? BdtLocalization.BlueprintHeight : BdtLocalization.BlueprintSizeUnavailable).AsFormatted);
+            var opsSection = sections.Operations;
 
             // [0] = heading label, [1] = tiles row
             var tilesRow = (Row)opsSection[1];

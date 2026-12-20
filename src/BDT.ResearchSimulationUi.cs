@@ -177,19 +177,23 @@ internal sealed partial class ResearchSimulation
 
             // Both windows can stay open. Vanilla only repopulates these tiles
             // when the library or search changes, not when our selection changes.
-            var library = __instance.m_libraryTab;
-            foreach (var item in library.m_allItems)
-            {
-                if (item is BlueprintsLibraryTab.BlueprintTile tile)
-                    tile.SetData(tile.Blueprint);
-                else if (item is BlueprintsLibraryTab.BlueprintFolderTile folder)
-                    folder.SetData(folder.Folder, folder.Folder == library.CurrentFolder.ParentFolder.ValueOrNull);
-            }
-            if (library.m_selectedItem.ValueOrNull is BlueprintsLibraryTab.BlueprintTile selected)
-                library.setDetailFor(selected.Blueprint);
+            RefreshLibrary(__instance.m_libraryTab);
             var hub = __instance.HubTab;
             if (hub.m_isDetailOpen && hub.m_detailView.m_parsedPreview.ValueOrNull is IBlueprint preview)
                 hub.m_detailView.m_content.Value(preview);
         });
+    }
+
+    internal static void RefreshLibrary(BlueprintsLibraryTab library)
+    {
+        foreach (var item in library.m_allItems)
+        {
+            if (item is BlueprintsLibraryTab.BlueprintTile tile)
+                tile.SetData(tile.Blueprint);
+            else if (item is BlueprintsLibraryTab.BlueprintFolderTile folder)
+                folder.SetData(folder.Folder, folder.Folder == library.CurrentFolder.ParentFolder.ValueOrNull);
+        }
+        if (library.m_selectedItem.ValueOrNull is BlueprintsLibraryTab.BlueprintTile selected)
+            library.setDetailFor(selected.Blueprint);
     }
 }

@@ -1,5 +1,101 @@
 [
   [
+    "DesignerToolkit.NudgeModeTip",
+    "Ajuste fino. Clique para fixar a prévia, ajuste com as teclas de deslocamento e clique de novo para posicionar. Clique com o botão direito ou pressione Esc para sair."
+  ],
+  [
+    "DesignerToolkit.CheckingPlacement",
+    "Verificando posicionamento…"
+  ],
+  [
+    "DesignerToolkit.PlacementSkipped",
+    "Ignorado mesmo com Shift. Clique para examinar cada item."
+  ],
+  [
+    "DesignerToolkit.PlacementConfirm",
+    "Requer Shift para confirmar. Clique para examinar cada item."
+  ],
+  [
+    "DesignerToolkit.PlacementMatches",
+    "Coincide ou se conecta a estruturas existentes. Clique para examinar cada item."
+  ],
+  [
+    "DesignerToolkit.PlacementAligned",
+    "Alinhado a uma estrutura existente"
+  ],
+  [
+    "DesignerToolkit.PlacementOverride",
+    "{0} Segure Shift para ignorar o aviso."
+  ],
+  [
+    "DesignerToolkit.PlacementConnection",
+    "Conecta-se a {0}"
+  ],
+  [
+    "DesignerToolkit.SnapToPresent",
+    "Encaixar em estruturas existentes"
+  ],
+  [
+    "DesignerToolkit.SnapToPresentTip",
+    "Alinhar projetos e prévias da área de transferência a edifícios, construções planejadas e conexões de transporte próximas."
+  ],
+  [
+    "DesignerToolkit.SnapSuspended",
+    "O encaixe fica suspenso enquanto a prévia está fixa. A alteração vale quando a prévia voltar a seguir o cursor."
+  ],
+  [
+    "DesignerToolkit.SnapDragging",
+    "Ao arrastar, apenas a primeira cópia se encaixa."
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeMode__label",
+    "Ajuste fino"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeMode__tooltip",
+    "Alternar posicionamento provisório com ajuste casa por casa"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeUp__label",
+    "Deslocar para cima"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeUp__tooltip",
+    "Mover a prévia fixa uma casa para cima em relação à câmera"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeRight__label",
+    "Deslocar para a direita"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeRight__tooltip",
+    "Mover a prévia fixa uma casa para a direita em relação à câmera"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeDown__label",
+    "Deslocar para baixo"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeDown__tooltip",
+    "Mover a prévia fixa uma casa para baixo em relação à câmera"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeLeft__label",
+    "Deslocar para a esquerda"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeLeft__tooltip",
+    "Mover a prévia fixa uma casa para a esquerda em relação à câmera"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_SnapToPresent__label",
+    "Encaixar em estruturas existentes"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_SnapToPresent__tooltip",
+    "Alinhar a prévia do projeto ou da área de transferência às estruturas próximas"
+  ],
+  [
     "DesignerToolkit.ModName",
     "Kit de ferramentas para designers de plantas"
   ],
@@ -458,6 +554,46 @@
   [
     "DesignerToolkit.BlueprintOperationalCost",
     "Custo operacional:"
+  ],
+  [
+    "DesignerToolkit.BlueprintDimensions",
+    "Dimensões:"
+  ],
+  [
+    "DesignerToolkit.BlueprintFootprint",
+    "Área ocupada em blocos (X × Y)"
+  ],
+  [
+    "DesignerToolkit.BlueprintHeight",
+    "Altura em níveis"
+  ],
+  [
+    "DesignerToolkit.BlueprintSizeUnavailable",
+    "As dimensões completas não estão disponíveis porque não foi possível carregar parte da geometria do projeto."
+  ],
+  [
+    "DesignerToolkit.BlueprintMove",
+    "Mover"
+  ],
+  [
+    "DesignerToolkit.BlueprintMoveTooltip",
+    "Mover para outra pasta"
+  ],
+  [
+    "DesignerToolkit.BlueprintMoveHere",
+    "Mover para cá"
+  ],
+  [
+    "DesignerToolkit.BlueprintEarlier",
+    "Mover para a posição anterior"
+  ],
+  [
+    "DesignerToolkit.BlueprintLater",
+    "Mover para a próxima posição"
+  ],
+  [
+    "DesignerToolkit.BlueprintMoveFailed",
+    "Não foi possível mover o item selecionado."
   ],
   [
     "DesignerToolkit.MarkdownComponentsHeading",

@@ -1,5 +1,101 @@
 [
   [
+    "DesignerToolkit.NudgeModeTip",
+    "Placement précis. Cliquez pour figer l’aperçu, ajustez-le avec les touches de déplacement puis cliquez pour placer. Clic droit ou Échap pour quitter."
+  ],
+  [
+    "DesignerToolkit.CheckingPlacement",
+    "Vérification du placement…"
+  ],
+  [
+    "DesignerToolkit.PlacementSkipped",
+    "Ignoré même avec Maj. Cliquez pour examiner chaque élément."
+  ],
+  [
+    "DesignerToolkit.PlacementConfirm",
+    "Confirmation avec Maj requise. Cliquez pour examiner chaque élément."
+  ],
+  [
+    "DesignerToolkit.PlacementMatches",
+    "Correspond ou se raccorde aux structures existantes. Cliquez pour examiner chaque élément."
+  ],
+  [
+    "DesignerToolkit.PlacementAligned",
+    "Aligné sur une structure existante"
+  ],
+  [
+    "DesignerToolkit.PlacementOverride",
+    "{0} Maintenez Maj pour passer outre."
+  ],
+  [
+    "DesignerToolkit.PlacementConnection",
+    "Se raccorde à {0}"
+  ],
+  [
+    "DesignerToolkit.SnapToPresent",
+    "Aligner sur l’existant"
+  ],
+  [
+    "DesignerToolkit.SnapToPresentTip",
+    "Aligner les plans et le contenu du presse-papiers sur les bâtiments, constructions prévues et raccordements de transport à proximité."
+  ],
+  [
+    "DesignerToolkit.SnapSuspended",
+    "L’alignement est suspendu quand l’aperçu est figé. Le réglage prendra effet dès que l’aperçu suivra le curseur."
+  ],
+  [
+    "DesignerToolkit.SnapDragging",
+    "Seule la première copie s’aligne lors d’un glisser."
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeMode__label",
+    "Placement précis"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeMode__tooltip",
+    "Activer ou désactiver le placement provisoire avec ajustement case par case"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeUp__label",
+    "Décaler vers le haut"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeUp__tooltip",
+    "Déplacer l’aperçu figé d’une case vers le haut par rapport à la caméra"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeRight__label",
+    "Décaler vers la droite"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeRight__tooltip",
+    "Déplacer l’aperçu figé d’une case vers la droite par rapport à la caméra"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeDown__label",
+    "Décaler vers le bas"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeDown__tooltip",
+    "Déplacer l’aperçu figé d’une case vers le bas par rapport à la caméra"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeLeft__label",
+    "Décaler vers la gauche"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeLeft__tooltip",
+    "Déplacer l’aperçu figé d’une case vers la gauche par rapport à la caméra"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_SnapToPresent__label",
+    "Aligner sur l’existant"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_SnapToPresent__tooltip",
+    "Aligner l’aperçu du plan ou du presse-papiers sur les structures à proximité"
+  ],
+  [
     "DesignerToolkit.ModName",
     "Boîte à outils de création de plans"
   ],
@@ -458,6 +554,46 @@
   [
     "DesignerToolkit.BlueprintOperationalCost",
     "Coût de fonctionnement :"
+  ],
+  [
+    "DesignerToolkit.BlueprintDimensions",
+    "Dimensions :"
+  ],
+  [
+    "DesignerToolkit.BlueprintFootprint",
+    "Emprise au sol en tuiles (X × Y)"
+  ],
+  [
+    "DesignerToolkit.BlueprintHeight",
+    "Hauteur en niveaux"
+  ],
+  [
+    "DesignerToolkit.BlueprintSizeUnavailable",
+    "Les dimensions complètes sont indisponibles car une partie de la géométrie du plan n’a pas pu être chargée."
+  ],
+  [
+    "DesignerToolkit.BlueprintMove",
+    "Déplacer"
+  ],
+  [
+    "DesignerToolkit.BlueprintMoveTooltip",
+    "Déplacer vers un autre dossier"
+  ],
+  [
+    "DesignerToolkit.BlueprintMoveHere",
+    "Déplacer ici"
+  ],
+  [
+    "DesignerToolkit.BlueprintEarlier",
+    "Déplacer d’un cran vers le début"
+  ],
+  [
+    "DesignerToolkit.BlueprintLater",
+    "Déplacer d’un cran vers la fin"
+  ],
+  [
+    "DesignerToolkit.BlueprintMoveFailed",
+    "Impossible de déplacer l’élément sélectionné."
   ],
   [
     "DesignerToolkit.MarkdownComponentsHeading",

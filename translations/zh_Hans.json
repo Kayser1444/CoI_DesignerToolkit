@@ -1,5 +1,101 @@
 [
   [
+    "DesignerToolkit.NudgeModeTip",
+    "微调模式。单击固定预览，用微调键调整位置，再次单击放置。右键单击或按 Esc 退出。"
+  ],
+  [
+    "DesignerToolkit.CheckingPlacement",
+    "正在检查放置位置…"
+  ],
+  [
+    "DesignerToolkit.PlacementSkipped",
+    "即使按住 Shift 也会跳过。单击可逐个查看。"
+  ],
+  [
+    "DesignerToolkit.PlacementConfirm",
+    "需按住 Shift 确认。单击可逐个查看。"
+  ],
+  [
+    "DesignerToolkit.PlacementMatches",
+    "与现有设施匹配或相连。单击可逐个查看。"
+  ],
+  [
+    "DesignerToolkit.PlacementAligned",
+    "已与现有设施对齐"
+  ],
+  [
+    "DesignerToolkit.PlacementOverride",
+    "{0} 按住 Shift 可忽略此提示。"
+  ],
+  [
+    "DesignerToolkit.PlacementConnection",
+    "连接到{0}"
+  ],
+  [
+    "DesignerToolkit.SnapToPresent",
+    "吸附到现有设施"
+  ],
+  [
+    "DesignerToolkit.SnapToPresentTip",
+    "将蓝图和剪贴板预览与附近的建筑、规划中的建筑及运输接口对齐。"
+  ],
+  [
+    "DesignerToolkit.SnapSuspended",
+    "预览固定时暂停吸附。更改将在预览重新跟随光标时生效。"
+  ],
+  [
+    "DesignerToolkit.SnapDragging",
+    "拖动时只有第一份副本会吸附。"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeMode__label",
+    "微调模式"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeMode__tooltip",
+    "切换预放置模式，逐格调整位置"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeUp__label",
+    "向上微调"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeUp__tooltip",
+    "将固定的预览相对镜头向上移动一格"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeRight__label",
+    "向右微调"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeRight__tooltip",
+    "将固定的预览相对镜头向右移动一格"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeDown__label",
+    "向下微调"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeDown__tooltip",
+    "将固定的预览相对镜头向下移动一格"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeLeft__label",
+    "向左微调"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeLeft__tooltip",
+    "将固定的预览相对镜头向左移动一格"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_SnapToPresent__label",
+    "吸附到现有设施"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_SnapToPresent__tooltip",
+    "将蓝图或剪贴板预览与附近的设施对齐"
+  ],
+  [
     "DesignerToolkit.ModName",
     "蓝图设计师工具包"
   ],
@@ -458,6 +554,46 @@
   [
     "DesignerToolkit.BlueprintOperationalCost",
     "运营成本："
+  ],
+  [
+    "DesignerToolkit.BlueprintDimensions",
+    "尺寸："
+  ],
+  [
+    "DesignerToolkit.BlueprintFootprint",
+    "占地格数（X × Y）"
+  ],
+  [
+    "DesignerToolkit.BlueprintHeight",
+    "高度跨度（层）"
+  ],
+  [
+    "DesignerToolkit.BlueprintSizeUnavailable",
+    "部分蓝图几何数据无法加载，无法显示完整尺寸。"
+  ],
+  [
+    "DesignerToolkit.BlueprintMove",
+    "移动"
+  ],
+  [
+    "DesignerToolkit.BlueprintMoveTooltip",
+    "移动到其他文件夹"
+  ],
+  [
+    "DesignerToolkit.BlueprintMoveHere",
+    "移动到此处"
+  ],
+  [
+    "DesignerToolkit.BlueprintEarlier",
+    "向前移动一位"
+  ],
+  [
+    "DesignerToolkit.BlueprintLater",
+    "向后移动一位"
+  ],
+  [
+    "DesignerToolkit.BlueprintMoveFailed",
+    "无法移动所选项目。"
   ],
   [
     "DesignerToolkit.MarkdownComponentsHeading",

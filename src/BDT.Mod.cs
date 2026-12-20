@@ -108,6 +108,7 @@ public sealed class DesignerToolkitMod : IMod, IDisposable
         BlueprintRecycleBin.ApplyPatches(m_harmony);
         FolderPersistence.ApplyPatches(m_harmony);
         BlueprintStats.ApplyPatches(m_harmony);
+        BlueprintLibraryMoves.ApplyPatches(m_harmony);
         BlueprintExport.ApplyPatches(m_harmony);
         ResearchSimulation.ApplyPatches(m_harmony);
         NormalizeSymmetric.ApplyPatches(m_harmony);
@@ -118,6 +119,7 @@ public sealed class DesignerToolkitMod : IMod, IDisposable
         InfiniteZoom.ApplyPatches(m_harmony);
         FreeLookShortcuts.ApplyPatches(m_harmony);
         CompletedBuildingCut.ApplyPatches(m_harmony);
+        PlacementSession.ApplyPatches(m_harmony);
         TransportTierMatching.ApplyPatches(m_harmony);
         ThroughputInspectorPatches.Apply(m_harmony);
         ContentDisplayPatches.Apply(m_harmony);
@@ -166,6 +168,14 @@ public sealed class DesignerToolkitMod : IMod, IDisposable
         ConstructionMaterials.SetRegistry(resolver.Resolve<IVehicleBuffersRegistry>());
         DesignerToolkitSettings.SetBlueprintsLibraryProvider(() => resolver.Resolve<Mafi.Core.Entities.Blueprints.BlueprintsLibrary>());
         ResearchSimulation.Initialize(resolver);
+#if DEBUG
+        m_gameLoopEvents.RegisterRendererInitState(this, () =>
+            resolver.Resolve<GameConsoleCommandsExecutor>().ScanObjectForConsoleCommands(
+                new BlueprintLibraryFixture(resolver), ignoreDuplicates: true));
+        m_gameLoopEvents.RegisterRendererInitState(this, () =>
+            resolver.Resolve<GameConsoleCommandsExecutor>().ScanObjectForConsoleCommands(
+                new PlacementSession.Fixture(resolver), ignoreDuplicates: true));
+#endif
         m_gameLoopEvents.SyncUpdate.AddNonSaveable(this, ResearchSimulation.RefreshResearch);
         CompletedBuildingCut.Initialize(resolver, ModStateJsonStores.CreateDefault(JsonConfig, BuildingMoveOrders.StateConfigKey));
         m_gameLoopEvents.SyncUpdate.AddNonSaveable(this, CompletedBuildingCut.RefreshAvailabilityIfChanged);
@@ -215,6 +225,8 @@ public sealed class DesignerToolkitMod : IMod, IDisposable
         });
         
         var entitiesManager = resolver.Resolve<EntitiesManager>();
+        PlacementSession.Initialize(entitiesManager, resolver.Resolve<Mafi.Core.Ports.Io.IIoPortsManager>());
+        m_gameLoopEvents.SyncUpdate.AddNonSaveable(this, PlacementSession.Sync);
         entitiesManager.EntityRemoved.AddNonSaveable(this, RateLimitManager.OnEntityRemoved);
         TransportProductRemovalManager.Initialize(
             entitiesManager,
@@ -373,6 +385,8 @@ public sealed class DesignerToolkitMod : IMod, IDisposable
 
     private void unsubscribeWorldEvents()
     {
+        m_gameLoopEvents?.SyncUpdate.RemoveNonSaveable(this, PlacementSession.Sync);
+        PlacementSession.Shutdown();
         HotkeysRegistry.Shutdown();
         m_gameLoopEvents?.SyncUpdate.RemoveNonSaveable(this, CompletedBuildingCut.RefreshAvailabilityIfChanged);
         m_gameLoopEvents?.SyncUpdate.RemoveNonSaveable(this, ResearchSimulation.RefreshResearch);

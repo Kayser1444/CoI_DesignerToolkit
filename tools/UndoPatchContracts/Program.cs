@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using HarmonyLib;
 
 internal static class Program
 {
@@ -20,19 +21,27 @@ internal static class Program
         try
         {
             Assembly mod = Assembly.LoadFrom(Path.Combine(root, "DesignerToolkit.dll"));
-            Type harmonyType = Assembly.LoadFrom(Path.Combine(root, "0Harmony.dll"))
-                .GetType("HarmonyLib.Harmony", true);
-            object harmony = Activator.CreateInstance(harmonyType, "BDT.UndoPatchContracts");
-            Type[] patches = mod.GetType("CoIDesignerToolkit.UndoPatches", true)
-                .GetNestedTypes(BindingFlags.NonPublic);
-            if (patches.Length != 4) throw new InvalidOperationException("Expected all four undo hook groups.");
-            foreach (Type patch in patches.OrderBy(p => p.Name))
+            var shipped = AssemblyName.GetAssemblyName(Path.Combine(root, "0Harmony.dll"));
+            if (shipped.Version != typeof(Harmony).Assembly.GetName().Version)
+                throw new InvalidOperationException("Match the fixture's Harmony version to " + shipped.Version);
+            var harmony = new Harmony("BDT.UndoPatchContracts");
+            try
             {
-                object processor = harmonyType.GetMethod("CreateClassProcessor").Invoke(harmony, new object[] { patch });
-                var methods = (System.Collections.IEnumerable)processor.GetType().GetMethod("Patch").Invoke(processor, null);
-                if (methods == null || !methods.Cast<object>().Any())
-                    throw new InvalidOperationException("No hook installed for " + patch.Name);
-                Console.WriteLine("PASS: " + patch.Name + " installs against the actual game assembly.");
+                Type[] patches = mod.GetType("CoIDesignerToolkit.UndoPatches", true)
+                    .GetNestedTypes(BindingFlags.NonPublic);
+                if (patches.Length != 4) throw new InvalidOperationException("Expected all four undo hook groups.");
+                foreach (Type patch in patches.OrderBy(p => p.Name))
+                {
+                    var methods = harmony.CreateClassProcessor(patch).Patch();
+                    if (methods == null || !methods.Any())
+                        throw new InvalidOperationException("No hook installed for " + patch.Name);
+                    Console.WriteLine("PASS: " + patch.Name + " installs against the actual game assembly.");
+                }
+            }
+            finally
+            {
+                // Release the fixture's detours while the runtime still owns the patched methods.
+                harmony.UnpatchAll(harmony.Id);
             }
             return 0;
         }

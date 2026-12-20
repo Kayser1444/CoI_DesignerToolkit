@@ -1,5 +1,101 @@
 [
   [
+    "DesignerToolkit.NudgeModeTip",
+    "Точное размещение. Щёлкните, чтобы зафиксировать макет, сдвиньте его клавишами и щёлкните ещё раз для размещения. Выход — правая кнопка мыши или Esc."
+  ],
+  [
+    "DesignerToolkit.CheckingPlacement",
+    "Проверка размещения…"
+  ],
+  [
+    "DesignerToolkit.PlacementSkipped",
+    "Пропускается даже с Shift. Нажмите для поочерёдного просмотра."
+  ],
+  [
+    "DesignerToolkit.PlacementConfirm",
+    "Для подтверждения нужен Shift. Нажмите для поочерёдного просмотра."
+  ],
+  [
+    "DesignerToolkit.PlacementMatches",
+    "Совпадает с существующими объектами или подключается к ним. Нажмите для поочерёдного просмотра."
+  ],
+  [
+    "DesignerToolkit.PlacementAligned",
+    "Совпадает с существующим объектом"
+  ],
+  [
+    "DesignerToolkit.PlacementOverride",
+    "{0} Удерживайте Shift, чтобы проигнорировать предупреждение."
+  ],
+  [
+    "DesignerToolkit.PlacementConnection",
+    "Подключение к объекту «{0}»"
+  ],
+  [
+    "DesignerToolkit.SnapToPresent",
+    "Привязка к объектам"
+  ],
+  [
+    "DesignerToolkit.SnapToPresentTip",
+    "Привязывать чертежи и содержимое буфера обмена к ближайшим зданиям, запланированным постройкам и точкам подключения транспорта."
+  ],
+  [
+    "DesignerToolkit.SnapSuspended",
+    "Пока макет зафиксирован, привязка приостановлена. Изменение вступит в силу, когда макет снова будет следовать за курсором."
+  ],
+  [
+    "DesignerToolkit.SnapDragging",
+    "При перетаскивании привязывается только первая копия."
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeMode__label",
+    "Точное размещение"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeMode__tooltip",
+    "Включить или выключить предварительное размещение со сдвигом по клеткам"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeUp__label",
+    "Сдвинуть вверх"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeUp__tooltip",
+    "Сдвинуть зафиксированный макет на одну клетку вверх относительно камеры"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeRight__label",
+    "Сдвинуть вправо"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeRight__tooltip",
+    "Сдвинуть зафиксированный макет на одну клетку вправо относительно камеры"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeDown__label",
+    "Сдвинуть вниз"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeDown__tooltip",
+    "Сдвинуть зафиксированный макет на одну клетку вниз относительно камеры"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeLeft__label",
+    "Сдвинуть влево"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeLeft__tooltip",
+    "Сдвинуть зафиксированный макет на одну клетку влево относительно камеры"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_SnapToPresent__label",
+    "Привязка к объектам"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_SnapToPresent__tooltip",
+    "Привязать чертёж или содержимое буфера обмена к ближайшим объектам"
+  ],
+  [
     "DesignerToolkit.ModName",
     "Инструментарий дизайнера чертежей"
   ],
@@ -458,6 +554,46 @@
   [
     "DesignerToolkit.BlueprintOperationalCost",
     "Эксплуатационная стоимость:"
+  ],
+  [
+    "DesignerToolkit.BlueprintDimensions",
+    "Размеры:"
+  ],
+  [
+    "DesignerToolkit.BlueprintFootprint",
+    "Занимаемая площадь в клетках (X × Y)"
+  ],
+  [
+    "DesignerToolkit.BlueprintHeight",
+    "Высота в уровнях"
+  ],
+  [
+    "DesignerToolkit.BlueprintSizeUnavailable",
+    "Полные размеры недоступны, так как не удалось загрузить часть геометрии чертежа."
+  ],
+  [
+    "DesignerToolkit.BlueprintMove",
+    "Переместить"
+  ],
+  [
+    "DesignerToolkit.BlueprintMoveTooltip",
+    "Переместить в другую папку"
+  ],
+  [
+    "DesignerToolkit.BlueprintMoveHere",
+    "Переместить сюда"
+  ],
+  [
+    "DesignerToolkit.BlueprintEarlier",
+    "На одну позицию к началу"
+  ],
+  [
+    "DesignerToolkit.BlueprintLater",
+    "На одну позицию к концу"
+  ],
+  [
+    "DesignerToolkit.BlueprintMoveFailed",
+    "Не удалось переместить выбранный элемент."
   ],
   [
     "DesignerToolkit.MarkdownComponentsHeading",

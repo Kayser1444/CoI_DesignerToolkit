@@ -2,7 +2,15 @@
 
 This private changelog tracks in-progress and alpha changes for maintainers and testers. Public release notes still live in `changelog.txt` and are updated only when packaging or releasing.
 
-## v0.16.2 [unreleased]
+## v0.17.0 [unreleased]
+
+- Add Snap-to-present for Library and clipboard placement, including single copied or cut buildings and fixed-height lifts. Match nearby buildings, ghosts, tier upgrades, transport paths and compatible ports without changing orientation. Keep the chosen anchor stable across snapshot refreshes. The magnet and tooltip count unique matching items.
+- Add camera-relative Nudge mode to single-stage placement. Fix the preview before committing, inspect it from another angle, rotate, flip, adjust elevation or move it a tile at a time. Preserve the anchor during inspection. Shift applies on confirmation and supports repeat placement. The first copy in a normal drag can snap.
+- Show separate counts for skipped items, changes that need Shift and existing matches or connections. Cycle through each group with the camera and show the game's validation details. Keep ordinary new construction out of the counts.
+- Register independent shortcuts for J, K and all four directions. Store Snap-to-present per world and in new world defaults, initially off. Keep Nudge mode local to placement.
+- Measure saved Library dimensions including foundations, stacked entities, surfaces, decals and transport paths, independently of research simulation. Add destination selection and reordering for blueprints and folders, including search results. Reuse native Library operations and refresh controls after a research change.
+- Run the standalone undo hook test on .NET 8 with a version check against the shipped Harmony assembly. This keeps 0.8.9 method bodies readable without changing the mod's runtime.
+- Build with AutoHelpers `3d9aef9` for the shared Library controls. Add Debug placement and Library fixtures, offline geometry and placement contracts, player guides and translations in all nine locales.
 
 ## v0.16.1 [released]
 

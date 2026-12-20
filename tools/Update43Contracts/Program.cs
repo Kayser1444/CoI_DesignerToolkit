@@ -45,8 +45,10 @@ public static partial class Program
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static void Run(string mod)
     {
+        PlacementContracts(mod);
         TransportCleanupContracts(mod);
         BlueprintFolderPlacementContracts(mod);
+        BlueprintDimensionContracts(mod);
         ResearchFixture.Run(mod);
         PillarCleanupContracts(mod);
         FreeLookShortcutContracts(mod);

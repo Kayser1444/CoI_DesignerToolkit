@@ -6,7 +6,7 @@ Planned and candidate improvements for Blueprint Designer's Toolkit.
 
 ### Blueprint & File Management
 - [ ] **Blueprint editor**: Inspect and edit blueprints directly in-game.
-- [ ] **Blueprint terrain designations**: Support copying, pasting, and blueprinting of terrain designations.
+- [x] [Library dimensions and move controls](blueprint-library.md) for ordinary building blueprints and folders. Terrain designation blueprints belong to ATD.
 
 ### Transport Tools
 - [ ] **Quick replace**: Replace a transport piece with another compatible piece by removing the existing piece and building the replacement (for example, replace a belt piece with a balancer).

@@ -1,5 +1,101 @@
 [
   [
+    "DesignerToolkit.NudgeModeTip",
+    "Posizionamento preciso. Fai clic per fissare l’anteprima, regolala con i tasti di spostamento e fai di nuovo clic per posizionarla. Clic destro o Esc per uscire."
+  ],
+  [
+    "DesignerToolkit.CheckingPlacement",
+    "Verifica del posizionamento…"
+  ],
+  [
+    "DesignerToolkit.PlacementSkipped",
+    "Ignorato anche con Maiusc. Fai clic per esaminare ogni elemento."
+  ],
+  [
+    "DesignerToolkit.PlacementConfirm",
+    "Richiede Maiusc per confermare. Fai clic per esaminare ogni elemento."
+  ],
+  [
+    "DesignerToolkit.PlacementMatches",
+    "Corrisponde o si collega a strutture esistenti. Fai clic per esaminare ogni elemento."
+  ],
+  [
+    "DesignerToolkit.PlacementAligned",
+    "Allineato a una struttura esistente"
+  ],
+  [
+    "DesignerToolkit.PlacementOverride",
+    "{0} Tieni premuto Maiusc per ignorare l’avviso."
+  ],
+  [
+    "DesignerToolkit.PlacementConnection",
+    "Si collega a {0}"
+  ],
+  [
+    "DesignerToolkit.SnapToPresent",
+    "Allinea alle strutture esistenti"
+  ],
+  [
+    "DesignerToolkit.SnapToPresentTip",
+    "Allinea i progetti e il contenuto degli appunti a edifici, costruzioni pianificate e collegamenti di trasporto vicini."
+  ],
+  [
+    "DesignerToolkit.SnapSuspended",
+    "L’allineamento è sospeso mentre l’anteprima è fissa. La modifica si applica quando torna a seguire il cursore."
+  ],
+  [
+    "DesignerToolkit.SnapDragging",
+    "Durante il trascinamento si allinea solo la prima copia."
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeMode__label",
+    "Posizionamento preciso"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeMode__tooltip",
+    "Attiva o disattiva il posizionamento provvisorio con regolazione casella per casella"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeUp__label",
+    "Sposta in alto"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeUp__tooltip",
+    "Sposta l’anteprima fissa di una casella in alto rispetto alla visuale"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeRight__label",
+    "Sposta a destra"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeRight__tooltip",
+    "Sposta l’anteprima fissa di una casella a destra rispetto alla visuale"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeDown__label",
+    "Sposta in basso"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeDown__tooltip",
+    "Sposta l’anteprima fissa di una casella in basso rispetto alla visuale"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeLeft__label",
+    "Sposta a sinistra"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeLeft__tooltip",
+    "Sposta l’anteprima fissa di una casella a sinistra rispetto alla visuale"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_SnapToPresent__label",
+    "Allinea alle strutture esistenti"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_SnapToPresent__tooltip",
+    "Allinea l’anteprima del progetto o degli appunti alle strutture vicine"
+  ],
+  [
     "DesignerToolkit.ModName",
     "Kit strumenti per designer di progetti"
   ],
@@ -458,6 +554,46 @@
   [
     "DesignerToolkit.BlueprintOperationalCost",
     "Costo operativo:"
+  ],
+  [
+    "DesignerToolkit.BlueprintDimensions",
+    "Dimensioni:"
+  ],
+  [
+    "DesignerToolkit.BlueprintFootprint",
+    "Ingombro in caselle (X × Y)"
+  ],
+  [
+    "DesignerToolkit.BlueprintHeight",
+    "Altezza in livelli"
+  ],
+  [
+    "DesignerToolkit.BlueprintSizeUnavailable",
+    "Le dimensioni complete non sono disponibili perché non è stato possibile caricare parte della geometria del progetto."
+  ],
+  [
+    "DesignerToolkit.BlueprintMove",
+    "Sposta"
+  ],
+  [
+    "DesignerToolkit.BlueprintMoveTooltip",
+    "Sposta in un’altra cartella"
+  ],
+  [
+    "DesignerToolkit.BlueprintMoveHere",
+    "Sposta qui"
+  ],
+  [
+    "DesignerToolkit.BlueprintEarlier",
+    "Sposta alla posizione precedente"
+  ],
+  [
+    "DesignerToolkit.BlueprintLater",
+    "Sposta alla posizione successiva"
+  ],
+  [
+    "DesignerToolkit.BlueprintMoveFailed",
+    "Impossibile spostare l’elemento selezionato."
   ],
   [
     "DesignerToolkit.MarkdownComponentsHeading",

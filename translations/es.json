@@ -1,5 +1,101 @@
 [
   [
+    "DesignerToolkit.NudgeModeTip",
+    "Ajuste preciso. Haz clic para fijar la vista previa, ajústala con las teclas de desplazamiento y vuelve a hacer clic para colocarla. Clic derecho o Esc para salir."
+  ],
+  [
+    "DesignerToolkit.CheckingPlacement",
+    "Comprobando la colocación…"
+  ],
+  [
+    "DesignerToolkit.PlacementSkipped",
+    "Se omite incluso con Mayús. Haz clic para revisar cada elemento."
+  ],
+  [
+    "DesignerToolkit.PlacementConfirm",
+    "Requiere Mayús para confirmar. Haz clic para revisar cada elemento."
+  ],
+  [
+    "DesignerToolkit.PlacementMatches",
+    "Coincide o conecta con estructuras existentes. Haz clic para revisar cada elemento."
+  ],
+  [
+    "DesignerToolkit.PlacementAligned",
+    "Alineado con una estructura existente"
+  ],
+  [
+    "DesignerToolkit.PlacementOverride",
+    "{0} Mantén pulsada Mayús para ignorar el aviso."
+  ],
+  [
+    "DesignerToolkit.PlacementConnection",
+    "Se conecta a {0}"
+  ],
+  [
+    "DesignerToolkit.SnapToPresent",
+    "Ajustar a lo existente"
+  ],
+  [
+    "DesignerToolkit.SnapToPresentTip",
+    "Alinear planos y vistas previas del portapapeles con edificios, construcciones previstas y conexiones de transporte cercanas."
+  ],
+  [
+    "DesignerToolkit.SnapSuspended",
+    "El ajuste se suspende mientras la vista previa esté fija. El cambio se aplicará cuando vuelva a seguir al cursor."
+  ],
+  [
+    "DesignerToolkit.SnapDragging",
+    "Al arrastrar, solo se ajusta la primera copia."
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeMode__label",
+    "Ajuste preciso"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeMode__tooltip",
+    "Activar o desactivar la colocación provisional con ajuste casilla a casilla"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeUp__label",
+    "Desplazar arriba"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeUp__tooltip",
+    "Mover la vista previa fija una casilla arriba respecto a la cámara"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeRight__label",
+    "Desplazar a la derecha"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeRight__tooltip",
+    "Mover la vista previa fija una casilla a la derecha respecto a la cámara"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeDown__label",
+    "Desplazar abajo"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeDown__tooltip",
+    "Mover la vista previa fija una casilla abajo respecto a la cámara"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeLeft__label",
+    "Desplazar a la izquierda"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeLeft__tooltip",
+    "Mover la vista previa fija una casilla a la izquierda respecto a la cámara"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_SnapToPresent__label",
+    "Ajustar a lo existente"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_SnapToPresent__tooltip",
+    "Alinear la vista previa del plano o del portapapeles con estructuras cercanas"
+  ],
+  [
     "DesignerToolkit.ModName",
     "Kit de herramientas para diseñadores de planos"
   ],
@@ -458,6 +554,46 @@
   [
     "DesignerToolkit.BlueprintOperationalCost",
     "Costo operativo:"
+  ],
+  [
+    "DesignerToolkit.BlueprintDimensions",
+    "Dimensiones:"
+  ],
+  [
+    "DesignerToolkit.BlueprintFootprint",
+    "Superficie en casillas (X × Y)"
+  ],
+  [
+    "DesignerToolkit.BlueprintHeight",
+    "Altura en niveles"
+  ],
+  [
+    "DesignerToolkit.BlueprintSizeUnavailable",
+    "No se pueden mostrar las dimensiones completas porque no se pudo cargar parte de la geometría del plano."
+  ],
+  [
+    "DesignerToolkit.BlueprintMove",
+    "Mover"
+  ],
+  [
+    "DesignerToolkit.BlueprintMoveTooltip",
+    "Mover a otra carpeta"
+  ],
+  [
+    "DesignerToolkit.BlueprintMoveHere",
+    "Mover aquí"
+  ],
+  [
+    "DesignerToolkit.BlueprintEarlier",
+    "Mover una posición hacia el inicio"
+  ],
+  [
+    "DesignerToolkit.BlueprintLater",
+    "Mover una posición hacia el final"
+  ],
+  [
+    "DesignerToolkit.BlueprintMoveFailed",
+    "No se pudo mover el elemento seleccionado."
   ],
   [
     "DesignerToolkit.MarkdownComponentsHeading",

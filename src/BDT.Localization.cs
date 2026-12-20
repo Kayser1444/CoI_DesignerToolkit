@@ -12,6 +12,78 @@ namespace CoIDesignerToolkit;
 
 internal static class BdtLocalization
 {
+    public static readonly LocStr NudgeModeTip =
+        Loc.Str("DesignerToolkit.NudgeModeTip", "Nudge mode. Click to fix the preview, adjust with the nudge keys, then click to place. Right-click or Esc to exit.", "Placement toolbar tooltip.");
+
+    public static readonly LocStr CheckingPlacement =
+        Loc.Str("DesignerToolkit.CheckingPlacement", "Checking placement…", "Confirmation attempted before the preview was checked.");
+
+    public static readonly LocStr PlacementSkipped =
+        Loc.Str("DesignerToolkit.PlacementSkipped", "Skipped even with Shift. Click to inspect each item.", "Red placement count.");
+
+    public static readonly LocStr PlacementConfirm =
+        Loc.Str("DesignerToolkit.PlacementConfirm", "Requires Shift to confirm. Click to inspect each item.", "Yellow placement count.");
+
+    public static readonly LocStr PlacementMatches =
+        Loc.Str("DesignerToolkit.PlacementMatches", "Matches or connects to existing structures. Click to inspect each item.", "Green placement count.");
+
+    public static readonly LocStr PlacementAligned =
+        Loc.Str("DesignerToolkit.PlacementAligned", "Aligned with an existing structure", "Green placement detail.");
+
+    public static readonly LocStr1 PlacementOverride =
+        Loc.Str1("DesignerToolkit.PlacementOverride", "{0} Hold Shift to override.", "Overridable placement error. {0} is the game message.");
+
+    public static readonly LocStr1 PlacementConnection =
+        Loc.Str1("DesignerToolkit.PlacementConnection", "Connects to {0}", "Successful connection. {0} is the existing building or transport.");
+
+    public static readonly LocStr SnapToPresent =
+        Loc.Str("DesignerToolkit.SnapToPresent", "Snap-to-present", "Placement setting and toolbar action.");
+
+    public static readonly LocStr SnapToPresentTip =
+        Loc.Str("DesignerToolkit.SnapToPresentTip", "Align blueprints and clipboard previews with nearby buildings, ghosts and transport connections.", "Placement setting description and toolbar tooltip.");
+
+    public static readonly LocStr SnapSuspended =
+        Loc.Str("DesignerToolkit.SnapSuspended", "Snap-to-present is paused while the preview is fixed. Toggle it for the next free preview.", "Toolbar tooltip during provisional placement.");
+
+    public static readonly LocStr SnapDragging =
+        Loc.Str("DesignerToolkit.SnapDragging", "Snap-to-present is paused while dragging. Only the first copy snaps.", "Toolbar tooltip during drag placement.");
+
+    public static readonly LocStr Kb_Bdt_NudgeMode__label =
+        Loc.Str("DesignerToolkit.Kb_Bdt_NudgeMode__label", "Nudge mode", "Keybinding label for nudge mode.");
+
+    public static readonly LocStr Kb_Bdt_NudgeMode__tooltip =
+        Loc.Str("DesignerToolkit.Kb_Bdt_NudgeMode__tooltip", "Toggle provisional placement and tile adjustments", "Keybinding help for nudge mode.");
+
+    public static readonly LocStr Kb_Bdt_NudgeUp__label =
+        Loc.Str("DesignerToolkit.Kb_Bdt_NudgeUp__label", "Nudge up", "Keybinding label for nudge up.");
+
+    public static readonly LocStr Kb_Bdt_NudgeUp__tooltip =
+        Loc.Str("DesignerToolkit.Kb_Bdt_NudgeUp__tooltip", "Move a fixed preview one tile up relative to the camera", "Keybinding help for nudge up.");
+
+    public static readonly LocStr Kb_Bdt_NudgeRight__label =
+        Loc.Str("DesignerToolkit.Kb_Bdt_NudgeRight__label", "Nudge right", "Keybinding label for nudge right.");
+
+    public static readonly LocStr Kb_Bdt_NudgeRight__tooltip =
+        Loc.Str("DesignerToolkit.Kb_Bdt_NudgeRight__tooltip", "Move a fixed preview one tile right relative to the camera", "Keybinding help for nudge right.");
+
+    public static readonly LocStr Kb_Bdt_NudgeDown__label =
+        Loc.Str("DesignerToolkit.Kb_Bdt_NudgeDown__label", "Nudge down", "Keybinding label for nudge down.");
+
+    public static readonly LocStr Kb_Bdt_NudgeDown__tooltip =
+        Loc.Str("DesignerToolkit.Kb_Bdt_NudgeDown__tooltip", "Move a fixed preview one tile down relative to the camera", "Keybinding help for nudge down.");
+
+    public static readonly LocStr Kb_Bdt_NudgeLeft__label =
+        Loc.Str("DesignerToolkit.Kb_Bdt_NudgeLeft__label", "Nudge left", "Keybinding label for nudge left.");
+
+    public static readonly LocStr Kb_Bdt_NudgeLeft__tooltip =
+        Loc.Str("DesignerToolkit.Kb_Bdt_NudgeLeft__tooltip", "Move a fixed preview one tile left relative to the camera", "Keybinding help for nudge left.");
+
+    public static readonly LocStr Kb_Bdt_SnapToPresent__label =
+        Loc.Str("DesignerToolkit.Kb_Bdt_SnapToPresent__label", "Snap-to-present", "Keybinding label for snap-to-present.");
+
+    public static readonly LocStr Kb_Bdt_SnapToPresent__tooltip =
+        Loc.Str("DesignerToolkit.Kb_Bdt_SnapToPresent__tooltip", "Align a blueprint or clipboard preview with nearby structures", "Keybinding help for snap-to-present.");
+
     public static LocStr ModName =
         Loc.Str("DesignerToolkit.ModName", "Blueprint Designer's Toolkit", "Blueprint Designer's Toolkit mod name.");
 
@@ -256,6 +328,26 @@ internal static class BdtLocalization
         Loc.Str("DesignerToolkit.BlueprintConstructionCost", "Construction cost:", "Label for construction cost in the blueprint statistics panel.");
     public static LocStr BlueprintOperationalCost =
         Loc.Str("DesignerToolkit.BlueprintOperationalCost", "Operational cost:", "Label for operational cost in the blueprint statistics panel.");
+    public static readonly LocStr BlueprintDimensions =
+        Loc.Str("DesignerToolkit.BlueprintDimensions", "Dimensions:", "Heading above the saved blueprint footprint and height.");
+    public static readonly LocStr BlueprintFootprint =
+        Loc.Str("DesignerToolkit.BlueprintFootprint", "Footprint in tiles (X × Y)", "Tooltip for the map bounds icon in Library.");
+    public static readonly LocStr BlueprintHeight =
+        Loc.Str("DesignerToolkit.BlueprintHeight", "Vertical span in height levels", "Tooltip for the height clearance icon in Library.");
+    public static readonly LocStr BlueprintSizeUnavailable =
+        Loc.Str("DesignerToolkit.BlueprintSizeUnavailable", "The full size is unavailable because some blueprint geometry could not be loaded.", "Tooltip for a blueprint with missing entity or placement data.");
+    public static readonly LocStr BlueprintMove =
+        Loc.Str("DesignerToolkit.BlueprintMove", "Move", "Title of the Library destination picker.");
+    public static readonly LocStr BlueprintMoveTooltip =
+        Loc.Str("DesignerToolkit.BlueprintMoveTooltip", "Move to another folder", "Tooltip for moving a blueprint or folder.");
+    public static readonly LocStr BlueprintMoveHere =
+        Loc.Str("DesignerToolkit.BlueprintMoveHere", "Move here", "Confirm moving to the selected destination folder.");
+    public static readonly LocStr BlueprintEarlier =
+        Loc.Str("DesignerToolkit.BlueprintEarlier", "Move earlier", "Move one position earlier among folders or blueprints.");
+    public static readonly LocStr BlueprintLater =
+        Loc.Str("DesignerToolkit.BlueprintLater", "Move later", "Move one position later among folders or blueprints.");
+    public static readonly LocStr BlueprintMoveFailed =
+        Loc.Str("DesignerToolkit.BlueprintMoveFailed", "Could not move the selected item.", "The game declined a blueprint or folder move.");
 
     public static LocStr MarkdownComponentsHeading =
         Loc.Str("DesignerToolkit.MarkdownComponentsHeading", "Components", "Markdown section heading for component counts.");

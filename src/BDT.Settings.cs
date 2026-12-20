@@ -99,6 +99,7 @@ internal static partial class DesignerToolkitSettings
         MarkdownTableLanguage.English;
     public static MarkdownNumberFormat MarkdownNumberFormat { get; private set; } =
         MarkdownNumberFormat.Auto;
+    internal static bool SnapToPresent { get; set; }
     public static bool InstantBuildModeEnabled { get; private set; }
     public static bool NormalizeSymmetricEnabled { get; private set; } = true;
     public static bool QuickReplaceEnabled { get; private set; }

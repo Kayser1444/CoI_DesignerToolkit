@@ -1,5 +1,101 @@
 [
   [
+    "DesignerToolkit.NudgeModeTip",
+    "Finjustering. Klicka för att låsa förhandsvisningen, flytta den med finjusteringstangenterna och klicka igen för att placera. Avsluta med högerklick eller Esc."
+  ],
+  [
+    "DesignerToolkit.CheckingPlacement",
+    "Kontrollerar placeringen…"
+  ],
+  [
+    "DesignerToolkit.PlacementSkipped",
+    "Hoppas över även med Skift. Klicka för att granska en i taget."
+  ],
+  [
+    "DesignerToolkit.PlacementConfirm",
+    "Kräver Skift för att bekräfta. Klicka för att granska en i taget."
+  ],
+  [
+    "DesignerToolkit.PlacementMatches",
+    "Matchar eller ansluter till befintliga strukturer. Klicka för att granska en i taget."
+  ],
+  [
+    "DesignerToolkit.PlacementAligned",
+    "I linje med en befintlig struktur"
+  ],
+  [
+    "DesignerToolkit.PlacementOverride",
+    "{0} Håll ned Skift för att åsidosätta."
+  ],
+  [
+    "DesignerToolkit.PlacementConnection",
+    "Ansluter till {0}"
+  ],
+  [
+    "DesignerToolkit.SnapToPresent",
+    "Fäst mot befintliga strukturer"
+  ],
+  [
+    "DesignerToolkit.SnapToPresentTip",
+    "Passa in ritningar och urklipp mot närliggande byggnader, byggplaner och transportanslutningar."
+  ],
+  [
+    "DesignerToolkit.SnapSuspended",
+    "Fästfunktionen är pausad medan förhandsvisningen är låst. Inställningen gäller när den följer pekaren igen."
+  ],
+  [
+    "DesignerToolkit.SnapDragging",
+    "Fästfunktionen är pausad medan du drar. Bara den första kopian fäster."
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeMode__label",
+    "Finjustering"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeMode__tooltip",
+    "Växla läge för preliminär placering och finjustering ruta för ruta"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeUp__label",
+    "Finjustera uppåt"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeUp__tooltip",
+    "Flytta den låsta förhandsvisningen en ruta uppåt i kameravyn"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeRight__label",
+    "Finjustera åt höger"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeRight__tooltip",
+    "Flytta den låsta förhandsvisningen en ruta åt höger i kameravyn"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeDown__label",
+    "Finjustera nedåt"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeDown__tooltip",
+    "Flytta den låsta förhandsvisningen en ruta nedåt i kameravyn"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeLeft__label",
+    "Finjustera åt vänster"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_NudgeLeft__tooltip",
+    "Flytta den låsta förhandsvisningen en ruta åt vänster i kameravyn"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_SnapToPresent__label",
+    "Fäst mot befintliga strukturer"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_SnapToPresent__tooltip",
+    "Passa in ritningen eller urklippet mot närliggande strukturer"
+  ],
+  [
     "DesignerToolkit.ModName",
     "Verktygslåda för ritningsdesigners"
   ],
@@ -458,6 +554,46 @@
   [
     "DesignerToolkit.BlueprintOperationalCost",
     "Driftskostnad:"
+  ],
+  [
+    "DesignerToolkit.BlueprintDimensions",
+    "Mått:"
+  ],
+  [
+    "DesignerToolkit.BlueprintFootprint",
+    "Yta i rutor (X × Y)"
+  ],
+  [
+    "DesignerToolkit.BlueprintHeight",
+    "Höjd i nivåer"
+  ],
+  [
+    "DesignerToolkit.BlueprintSizeUnavailable",
+    "De fullständiga måtten kan inte visas eftersom delar av ritningens geometri inte kunde läsas in."
+  ],
+  [
+    "DesignerToolkit.BlueprintMove",
+    "Flytta"
+  ],
+  [
+    "DesignerToolkit.BlueprintMoveTooltip",
+    "Flytta till en annan mapp"
+  ],
+  [
+    "DesignerToolkit.BlueprintMoveHere",
+    "Flytta hit"
+  ],
+  [
+    "DesignerToolkit.BlueprintEarlier",
+    "Flytta ett steg mot början"
+  ],
+  [
+    "DesignerToolkit.BlueprintLater",
+    "Flytta ett steg mot slutet"
+  ],
+  [
+    "DesignerToolkit.BlueprintMoveFailed",
+    "Det gick inte att flytta det markerade objektet."
   ],
   [
     "DesignerToolkit.MarkdownComponentsHeading",

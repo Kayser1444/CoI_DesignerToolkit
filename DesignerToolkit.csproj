@@ -69,6 +69,10 @@ is included by mistake, I intend to correct it promptly upon discovery or notice
       <HintPath>$(CaptainIndustryManagedPath)\UnityEngine.AudioModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="UnityEngine.ScreenCaptureModule" Condition="'$(Configuration)' == 'Debug'">
+      <HintPath>$(CaptainIndustryManagedPath)\UnityEngine.ScreenCaptureModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Reference Include="UnityEngine.UIElementsModule">
       <HintPath>$(CaptainIndustryManagedPath)\UnityEngine.UIElementsModule.dll</HintPath>
       <Private>false</Private>
@@ -110,6 +114,8 @@ is included by mistake, I intend to correct it promptly upon discovery or notice
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Include="external\CoI_AutoHelpers\src\CoI.AutoHelpers\BlueprintUI\**\*.cs"
+             Link="CoI.AutoHelpers\BlueprintUI\%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="external\CoI_AutoHelpers\src\CoI.AutoHelpers\InputControl\**\*.cs"
              Link="CoI.AutoHelpers\InputControl\%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="external\CoI_AutoHelpers\src\CoI.AutoHelpers\Logging\**\*.cs"
