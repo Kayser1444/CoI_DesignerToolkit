@@ -2,6 +2,8 @@
 
 This private changelog tracks in-progress and alpha changes for maintainers and testers. Public release notes still live in `changelog.txt` and are updated only when packaging or releasing.
 
+## v0.17.1 [unreleased]
+
 ## v0.17.0 [released]
 
 - Add Snap-to-present for Library and clipboard placement, including single copied or cut buildings and fixed-height lifts. Match nearby buildings, ghosts, tier upgrades, transport paths and compatible ports without changing orientation. Keep the chosen anchor stable across snapshot refreshes. The magnet and tooltip count unique matching items.
