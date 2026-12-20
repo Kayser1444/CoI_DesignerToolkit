@@ -25,6 +25,15 @@ check machine defaults without copied settings and verify that split or deferred
 placements keep the restrictions in effect at the click. The original blueprint
 and research stay unchanged.
 
+The gesture fixture sends a right-button press and release to the research
+handler without a context click. It checks suppression and restoration, left
+clicks, mismatched buttons, pointers and tiles, and dragging. For a live check,
+open the Sandbox research tree and right-click a completed technology twice.
+The red badge should appear and then disappear. Repeat over a child icon and
+pan the tree with the right button. A drag must leave the badges unchanged.
+Check the **Suppress** and **Restore** buttons after each action. This live
+check also tests Unity event routing, which the offline fixture cannot run.
+
 Checks the construction indicator against native reservation buffers, including
 a shared truck across two sections, mixed products, canceled deliveries and
 pickup quantities that exceed the remaining materials.

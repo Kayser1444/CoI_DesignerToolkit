@@ -18,6 +18,7 @@ using Mafi.Unity.UiToolkit;
 using Mafi.Unity.UiToolkit.Component;
 using Mafi.Unity.UiToolkit.Library;
 using L = CoIDesignerToolkit.BdtLocalization;
+using UI = UnityEngine.UIElements;
 
 namespace CoIDesignerToolkit;
 
@@ -41,8 +42,6 @@ internal sealed partial class ResearchSimulation
                 transpiler: Patch(nameof(SimulateLocks)));
             harmony.Patch(Constructor(typeof(BlueprintsWindow)), postfix: Patch(nameof(AttachBlueprintStatus)));
             harmony.Patch(Constructor(typeof(ResearchWindow)), postfix: Patch(nameof(AttachResearchControls)));
-            harmony.Patch(AccessTools.DeclaredMethod(typeof(ResearchWindow), "handleNodeRightClick"),
-                postfix: Patch(nameof(OnRightClick)));
             harmony.Patch(Constructor(typeof(ResearchDetailUi)), postfix: Patch(nameof(AttachSuppressionButton)));
             s_log.Info("Installed Sandbox research controls and blueprint placement simulation.");
         }
@@ -52,8 +51,50 @@ internal sealed partial class ResearchSimulation
         }
     }
 
-    // Keep vanilla's stop/dequeue behavior. Only completed nodes are eligible.
-    private static void OnRightClick(ResearchWindow.ResearchNodeUi view) => s_current?.Toggle(view.Node);
+    // The game's context click isn't emitted for every right-button gesture.
+    // Observe the tree before PanAndZoom resets its drag state on pointer up.
+    // Leave propagation and vanilla stop/dequeue handling alone.
+    private sealed class ResearchClick
+    {
+        private ResearchNode? m_pressed;
+        private int m_pointer;
+
+        internal void Attach(ResearchWindow window)
+        {
+            var tree = window.m_treeView;
+            var nodes = new Dictionary<UI.VisualElement, ResearchNode>();
+            foreach (var pair in window.m_nodesViewMap)
+                nodes.Add(pair.Value.Element, pair.Key);
+
+            ResearchNode? NodeAt(UI.IEventHandler target)
+            {
+                for (var element = target as UI.VisualElement; element != null; element = element.parent)
+                    if (nodes.TryGetValue(element, out var node)) return node;
+                return null;
+            }
+
+            tree.Element.RegisterCallback<UI.PointerDownEvent>(e =>
+                Down(NodeAt(e.target), e.button, e.pointerId), UI.TrickleDown.TrickleDown);
+            tree.Element.RegisterCallback<UI.PointerUpEvent>(e =>
+                Up(NodeAt(e.target), e.button, e.pointerId, tree.m_dragManipulator.IsDragging), UI.TrickleDown.TrickleDown);
+            tree.Element.RegisterCallback<UI.PointerCancelEvent>(_ => m_pressed = null, UI.TrickleDown.TrickleDown);
+        }
+
+        internal void Down(ResearchNode? node, int button, int pointer)
+        {
+            m_pressed = button == (int)UI.MouseButton.RightMouse ? node : null;
+            m_pointer = pointer;
+        }
+
+        internal void Up(ResearchNode? node, int button, int pointer, bool dragging)
+        {
+            var pressed = m_pressed;
+            m_pressed = null;
+            if (pressed != null && pressed == node && button == (int)UI.MouseButton.RightMouse &&
+                pointer == m_pointer && !dragging)
+                s_current?.Toggle(pressed);
+        }
+    }
 
     private static void AttachSuppressionButton(ResearchDetailUi __instance)
     {
@@ -88,6 +129,7 @@ internal sealed partial class ResearchSimulation
 
     private static void AttachResearchControls(ResearchWindow __instance)
     {
+        new ResearchClick().Attach(__instance);
         var status = new Label().FontBold().Tooltip(L.ResearchSimulationHelp);
         var reset = new ButtonText(L.ResearchSimulationReset).OnClick(() => s_current?.Reset());
         var controls = new Row(2.pt()).AlignItemsCenter().Padding(2.pt())

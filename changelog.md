@@ -4,6 +4,8 @@ This private changelog tracks in-progress and alpha changes for maintainers and 
 
 ## v0.16.1 [unreleased]
 
+- Fix right-click suppression and restoration on completed Sandbox research tiles. A mouse press and release can reach the research tree without a Unity context click. Match the button, pointer and tile, ignore tree drags and leave normal research controls alone.
+
 ## v0.16.0 [released]
 
 - Add Sandbox research simulation. Suppress or restore completed technologies from the research tree. Show dependent restrictions, respect alternate prerequisites and shared unlocks, and reset the simulation on world load.

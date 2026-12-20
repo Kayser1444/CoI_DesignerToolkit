@@ -1,3 +1,7 @@
+v0.16.1 | 2026-12-20
+
+* Fixed: Right-clicking a completed technology in the **Sandbox** research tree now suppresses or restores it for blueprint placement
+
 v0.16.0 | 2026-12-19
 
 * Test blueprints with earlier technology in **Sandbox**. Select a completed technology in the research tree and click **Suppress**, or right-click it

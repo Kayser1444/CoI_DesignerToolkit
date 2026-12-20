@@ -151,25 +151,60 @@ public static partial class Program
                         applyConfiguration: apply), cursor })!;
             HashSet<IProto>? PlacementLocks(BatchCreateStaticEntitiesCmd batch) => (HashSet<IProto>?)simulation
                 .GetMethod("PlacementLocks", statics)!.Invoke(null, new object[] { batch });
+            // A runtime mouse click can consist solely of down/up, without a ContextClickEvent.
+            var inputType = simulation.GetNestedType("ResearchClick", BindingFlags.NonPublic);
+            Check(inputType != null, "research tile needs a right-button route independent of ContextClickEvent");
+            var input = Activator.CreateInstance(inputType!, nonPublic: true);
+            void Down(ResearchNode node, int button = 1) =>
+                inputType!.GetMethod("Down", instance)!.Invoke(input, new object[] { node, button, 0 });
+            void Up(ResearchNode node, int button = 1, int pointer = 0, bool dragging = false) =>
+                inputType!.GetMethod("Up", instance)!.Invoke(input, new object[] { node, button, pointer, dragging });
             try
             {
                 current.SetValue(null, sim);
                 config.SetValue(null, difficulty);
                 Check(ActionFor(a) == "Hidden", "hide suppression outside Sandbox");
-                Toggle(a);
+                Down(a);
+                Up(a);
                 Check(ReferenceEquals(Placement(), source), "standard games must use the original blueprint");
                 Set(difficulty, "<Sandbox>k__BackingField", GameDifficultyConfig.SandboxSetting.Enabled);
                 Check(ActionFor(null) == "Hidden" && ActionFor(a) == "Suppress", "show Suppress only for a selection");
                 Check(ReferenceEquals(Placement(), source), "a standard game right-click cannot activate simulation later");
                 Set(a, "<State>k__BackingField", ResearchNodeState.InProgress);
                 Check(ActionFor(a) == "Hidden", "no suppression for research in progress");
-                Toggle(a);
+                Down(a);
+                Up(a);
                 Check(ReferenceEquals(Placement(), source), "leave active research to the vanilla right-click handler");
                 Set(a, "<State>k__BackingField", ResearchNodeState.Researched);
-                Toggle(a);
+                Down(a, 0);
+                Up(a, 0);
+                Check(ActionFor(a) == "Suppress", "left click only selects the technology");
+                Down(a);
+                Up(b);
+                Check(ActionFor(a) == "Suppress" && ActionFor(b) == "Suppress", "release on a different node");
+                Down(a);
+                Up(a, dragging: true);
+                Check(ActionFor(a) == "Suppress", "panning the tree must not suppress research");
+                Down(a);
+                Up(a, pointer: 1);
+                Check(ActionFor(a) == "Suppress", "ignore a different pointer");
+                Down(a);
+                Up(a, button: 0);
+                Check(ActionFor(a) == "Suppress", "a left-button release cannot finish a right click");
+                Down(a);
+                Up(a);
+                Check(ActionFor(a) == "Restore", "a right-button press and release suppresses research");
+                Up(a);
+                Check(ActionFor(a) == "Restore", "a second release cannot repeat the click");
+                Down(a);
+                Up(a);
+                Check(ActionFor(a) == "Suppress", "right-click restores a suppressed technology");
+                Down(a);
+                Up(a);
                 Check(ActionFor(a) == "Restore" && ActionFor(both) == "Prerequisite" && ActionFor(either) == "Suppress",
                     "distinguish direct suppression, missing prerequisites and alternate paths");
-                Toggle(both);
+                Down(both);
+                Up(both);
                 Check(ActionFor(both) == "Prerequisite", "a dependent cannot bypass its suppressed parent");
                 var copy = Placement();
                 Check(copy.Count == 2 && copy[0].Prototype.Value == low &&
@@ -259,7 +294,7 @@ public static partial class Program
                 current.SetValue(null, null);
                 config.SetValue(null, previous);
             }
-            Console.WriteLine("PASS: Sandbox research, downgrades, recipes, farms, trucks, computing, fuel, tier switches and deferred placement defaults.");
+            Console.WriteLine("PASS: Sandbox research, right-click gestures, downgrades, recipes, farms, trucks, computing, fuel, tier switches and deferred placement defaults.");
         }
     }
 }
