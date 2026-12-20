@@ -2,7 +2,7 @@
 
 This private changelog tracks in-progress and alpha changes for maintainers and testers. Public release notes still live in `changelog.txt` and are updated only when packaging or releasing.
 
-## v0.16.1 [unreleased]
+## v0.16.1 [packaged]
 
 - Fix right-click suppression and restoration on completed Sandbox research tiles. A mouse press and release can reach the research tree without a Unity context click. Match the button, pointer and tile, ignore tree drags and leave normal research controls alone.
 
