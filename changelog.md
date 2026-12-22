@@ -2,7 +2,7 @@
 
 This private changelog tracks in-progress and alpha changes for maintainers and testers. Public release notes still live in `changelog.txt` and are updated only when packaging or releasing.
 
-## v0.18.0 [unreleased]
+## v0.18.0 [packaged]
 
 - Add **Ruler** (Alt+L). Drag between tile centres at any angle to see X and Y offsets, straight-line distance, the inclusive footprint and midpoint marks. Resize either end, drag the yellow line to move the guide or leave it visible while building.
 - Add **Extra direction markers** to Player preferences. **Ghosts** (default) doubles the top and bottom markings and replaces side stripes with staggered chevrons on previews, planned pipes and pipes under construction. **All** includes finished pipes. **None** keeps the original markings. Each group retains the pipe tier’s chevron count.
