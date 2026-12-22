@@ -1,7 +1,19 @@
 [
   [
     "DesignerToolkit.NudgeModeTip",
-    "Placement précis. Cliquez pour figer l’aperçu, ajustez-le avec les touches de déplacement puis cliquez pour placer. Clic droit ou Échap pour quitter."
+    "Placement précis. Cliquez pour figer l’aperçu. Utilisez les touches de déplacement pour le déplacer d’une case ou maintenez Maj (×{0}) ou Ctrl (×{1}). Cliquez pour placer. Clic droit ou Échap pour quitter."
+  ],
+  [
+    "DesignerToolkit.NudgeShiftStep",
+    "Déplacement avec Maj (cases)"
+  ],
+  [
+    "DesignerToolkit.NudgeCtrlStep",
+    "Déplacement avec Ctrl (cases)"
+  ],
+  [
+    "DesignerToolkit.NudgeStepTip",
+    "Distance parcourue par l’aperçu figé à chaque pression ou répétition. Si les deux touches sont enfoncées, Ctrl est prioritaire."
   ],
   [
     "DesignerToolkit.CheckingPlacement",
@@ -272,6 +284,26 @@
     "Rétablit la construction des voies de transport de la mise à jour 1. Elles peuvent tourner et changer de hauteur sur la même case, ce qui permet de construire directement des convoyeurs en courbe dans les pentes."
   ],
   [
+    "DesignerToolkit.SettingsExtraDirectionMarkers",
+    "Flèches de direction supplémentaires"
+  ],
+  [
+    "DesignerToolkit.SettingsExtraDirectionMarkersDescription",
+    "Choisissez « En projet » pour les aperçus et les tuyaux prévus ou en construction. « Tous » ajoute aussi des flèches aux tuyaux terminés. « Aucun » conserve les marquages d’origine."
+  ],
+  [
+    "DesignerToolkit.SettingsMarkersNone",
+    "Aucun"
+  ],
+  [
+    "DesignerToolkit.SettingsMarkersGhosts",
+    "En projet"
+  ],
+  [
+    "DesignerToolkit.SettingsMarkersAll",
+    "Tous"
+  ],
+  [
     "DesignerToolkit.SettingsPreColorPipes",
     "Précolorer les tuyaux"
   ],
@@ -390,6 +422,30 @@
   [
     "DesignerToolkit.SettingsGlobalHotkeyTooltip",
     "Ce raccourci est enregistré dans les commandes du jeu. Vous pouvez le modifier dans le menu Paramètres | Commandes."
+  ],
+  [
+    "DesignerToolkit.RulerDraw",
+    "Faites glisser la souris d’une tuile à l’autre pour mesurer."
+  ],
+  [
+    "DesignerToolkit.RulerEdit",
+    "Faites glisser une extrémité pour ajuster la longueur. Faites glisser la ligne jaune pour la déplacer. Clic droit pour l’effacer."
+  ],
+  [
+    "DesignerToolkit.RulerDistance",
+    "Longueur {0} tuiles"
+  ],
+  [
+    "DesignerToolkit.RulerFootprint",
+    "Emprise {0} × {1} tuiles"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_Ruler__label",
+    "Règle"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_Ruler__tooltip",
+    "Mesurer entre deux tuiles et garder le repère visible pendant la construction"
   ],
   [
     "DesignerToolkit.Kb_Bdt_TransportCleanup__label",

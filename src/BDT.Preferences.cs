@@ -77,6 +77,9 @@ internal static partial class DesignerToolkitSettings
         }
     }
 
+    private const int DefaultShiftStep = 4, DefaultCtrlStep = 16;
+    internal static int NudgeShiftStep { get; private set; } = DefaultShiftStep;
+    internal static int NudgeCtrlStep { get; private set; } = DefaultCtrlStep;
     internal static bool MaterialIndicator { get; private set; } = true;
     private static bool StartPaused = true;
     private static string InitialSaveName = "Initial";
@@ -99,6 +102,12 @@ internal static partial class DesignerToolkitSettings
         new(Scope.World, "instant_build_mode", "instantBuildMode", false,
             L.SettingsBuildBehaviorsHeading, L.SettingsInstantBuildMode, L.SettingsInstantBuildModeDescription,
             () => InstantBuildModeEnabled, v => InstantBuildModeEnabled = (bool)v, v => SetInstantBuildMode((bool)v)),
+        new(Scope.Player, "nudge_shift_step", "nudgeShiftStep", DefaultShiftStep,
+            L.SettingsBuildBehaviorsHeading, L.NudgeShiftStep, L.NudgeStepTip,
+            () => NudgeShiftStep, v => NudgeShiftStep = (int)v, min: 1, max: 64),
+        new(Scope.Player, "nudge_ctrl_step", "nudgeCtrlStep", DefaultCtrlStep,
+            L.SettingsBuildBehaviorsHeading, L.NudgeCtrlStep, L.NudgeStepTip,
+            () => NudgeCtrlStep, v => NudgeCtrlStep = (int)v, min: 1, max: 64),
         new(Scope.Player, "normalize_symmetric", "normalizeSymmetric", true,
             L.SettingsBuildBehaviorsHeading, L.NormalizeSymmetric, L.NormalizeSymmetricDescription,
             () => NormalizeSymmetricEnabled, v => NormalizeSymmetricEnabled = (bool)v),
@@ -117,6 +126,14 @@ internal static partial class DesignerToolkitSettings
         new(Scope.Player, "match_transport_tier", "matchTransportTier", true,
             L.SettingsBuildBehaviorsHeading, L.SettingsMatchTransportTier, L.SettingsMatchTransportTierDescription,
             () => MatchTransportTierEnabled, v => MatchTransportTierEnabled = (bool)v),
+        new(Scope.Player, "extra_direction_markers", "extraDirectionMarkers", (int)DirectionMarkerMode.Ghosts,
+            L.SettingsBuildBehaviorsHeading, L.SettingsExtraDirectionMarkers, L.SettingsExtraDirectionMarkersDescription,
+            () => (int)ExtraDirectionMarkers, v => ExtraDirectionMarkers = (DirectionMarkerMode)(int)v,
+            v => { ExtraDirectionMarkers = (DirectionMarkerMode)(int)v; PipeDirections.Refresh(); },
+            min: (int)DirectionMarkerMode.None, max: (int)DirectionMarkerMode.All),
+        new(Scope.Player, "pre_color_pipes", "preColorPipesEnabled", true,
+            L.SettingsBuildBehaviorsHeading, L.SettingsPreColorPipes, L.SettingsPreColorPipesDescription,
+            () => PreColorPipesEnabled, v => PreColorPipesEnabled = (bool)v, v => SetPreColorPipesEnabled((bool)v)),
         new(Scope.World, "legacy_belt_configurations", "legacyBeltConfigurations", true,
             L.SettingsBuildBehaviorsHeading, L.SettingsLegacyBeltConfigurations, L.SettingsLegacyBeltConfigurationsDescription,
             () => LegacyBeltConfigurationsEnabled, v => LegacyBeltConfigurationsEnabled = (bool)v, v => SetLegacyBeltConfigurations((bool)v)),
@@ -195,9 +212,6 @@ internal static partial class DesignerToolkitSettings
         new(Scope.Player, "blueprint_spacing", "blueprintSpacing", 6,
             L.SettingsPlaceFolderHeading, L.SettingsBlueprintSpacingLabel, L.SettingsBlueprintSpacingDescription,
             () => BlueprintSpacing, v => BlueprintSpacing = (int)v, v => SetBlueprintSpacing((int)v), min: 0, max: 12),
-        new(Scope.Player, "pre_color_pipes", "preColorPipesEnabled", true,
-            L.SettingsBuildBehaviorsHeading, L.SettingsPreColorPipes, L.SettingsPreColorPipesDescription,
-            () => PreColorPipesEnabled, v => PreColorPipesEnabled = (bool)v, v => SetPreColorPipesEnabled((bool)v)),
         new(Scope.Startup, "startNewGamePaused", "startNewGamePaused", true,
             L.SettingsStartupHeading, L.SettingsStartPaused, L.SettingsStartPausedDescription,
             () => StartPaused, v => StartPaused = (bool)v),

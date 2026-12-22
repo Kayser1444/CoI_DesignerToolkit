@@ -87,7 +87,7 @@ internal sealed partial class PlacementSession
         pen.Stroke();
     }
 
-    private bool CanSnap => copy && Eligible && !(SingleLift && Input.GetKey(KeyCode.LeftControl));
+    private bool CanSnap => copy && Eligible && !SelectingLiftHeight;
     private bool Searching => CanSnap && Settings.SnapToPresent && !locked && !p.m_dragPlacementHelper.IsDragging;
 
     private void HideSnap()

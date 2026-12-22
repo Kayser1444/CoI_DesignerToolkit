@@ -16,12 +16,19 @@ first click issues no orders.
 
 | Control while the preview is fixed | Action |
 |---|---|
-| Arrow keys | Move one tile in the nearest screen direction. Hold to repeat. |
+| Arrow keys | Move one tile in the nearest screen direction. |
+| Shift + arrow | Move 4 tiles by default, the width of one terrain designation. |
+| Ctrl + arrow | Move 16 tiles by default. Ctrl takes priority over Shift. |
 | Q / E | Lower or raise the preview. Shift changes five levels where supported. |
 | Rotate or flip | Turn the preview around the current anchor. |
 | Left click in the world | Confirm at the locked position. |
 | Shift + left click | Allow the game's overrides and keep nudge mode for another copy. |
 | K, right click or Esc | Release the preview and return to normal placement. |
+
+Hold a direction to repeat. Change or release the modifier to adjust
+the distance on the next step. Each step starts at the current position,
+so an off-grid preview keeps its offset when you move it by 4 or 16 tiles.
+Release Shift before clicking to place a single copy without overrides.
 
 ### Inspect before confirming
 
@@ -55,7 +62,9 @@ first copy snaps.
 Nudge mode also works for ordinary single-stage building placement from
 the construction menu. Use the game's usual controls when setting a
 lift's base and height separately. A lift copied at a fixed height or
-included in a blueprint moves with the preview.
+included in a blueprint moves with the preview. For a single copied lift,
+hold Left Ctrl **before** fixing the preview to choose a new height.
+After you fix it, Ctrl moves the lift at its copied height.
 
 ### Settings
 
@@ -63,4 +72,6 @@ J updates **World settings** for this save. Snap-to-present starts off.
 Use **New world defaults** to change the starting preference for future
 worlds. Nudge mode starts off each time you open a placement tool.
 You can rebind J, K and all four directions separately in the game's
-keybinding settings.
+keybinding settings. To change either distance, open BDT’s **Player
+preferences** under **Build behaviors**. Enter a value from 1 to 64 tiles
+for each modifier. The nudge tooltip shows your current distances.

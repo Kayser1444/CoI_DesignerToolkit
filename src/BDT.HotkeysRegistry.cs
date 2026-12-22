@@ -14,6 +14,9 @@ public static class HotkeysRegistry
     private static System.Action? s_clickSound;
     private static System.Action? s_transportModifierSound;
 
+    [CoI.AutoHelpers.InputControl.ModKeybind("Bdt_Ruler", "Ruler", "Measure between tiles and keep the guide visible while building", false)]
+    public static KeyBindings Ruler { get; set; } = FromPrimary(KeyCode.L, KbModifiers.Alt);
+
     [CoI.AutoHelpers.InputControl.ModKeybind("Bdt_TransportCleanup", "Transport cleanup tool", "Activates the transport cleanup selection tool", false)]
     public static KeyBindings TransportCleanup { get; set; } = FromPrimary(KeyCode.Delete, KbModifiers.Alt);
 

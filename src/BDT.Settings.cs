@@ -46,6 +46,13 @@ internal enum MarkdownNumberFormat
     Local = 2,
 }
 
+internal enum DirectionMarkerMode
+{
+    None = 0,
+    Ghosts = 1,
+    All = 2,
+}
+
 internal enum ThroughputHeatmapMode
 {
     None = 0,
@@ -132,6 +139,7 @@ internal static partial class DesignerToolkitSettings
     public static bool UseRecycleBin { get; private set; } = true;
     public static string RecycleBinFolderName { get; private set; } = "Recycle Bin";
     public static int BlueprintSpacing { get; private set; } = 6;
+    public static DirectionMarkerMode ExtraDirectionMarkers { get; private set; } = DirectionMarkerMode.Ghosts;
     public static bool PreColorPipesEnabled { get; private set; } = true;
     public static bool IsFirstUnpausePending { get; set; } = true;
 

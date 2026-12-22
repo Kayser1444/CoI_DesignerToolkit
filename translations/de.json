@@ -1,7 +1,19 @@
 [
   [
     "DesignerToolkit.NudgeModeTip",
-    "Feinplatzierung. Klicken, um die Vorschau zu fixieren, mit den Richtungstasten verschieben und erneut klicken, um sie zu platzieren. Rechtsklick oder Esc zum Beenden."
+    "Feinplatzierung. Klicken, um die Vorschau zu fixieren. Mit den Richtungstasten um ein Feld verschieben oder dabei Umschalt (×{0}) oder Strg (×{1}) gedrückt halten. Zum Platzieren erneut klicken. Rechtsklick oder Esc zum Beenden."
+  ],
+  [
+    "DesignerToolkit.NudgeShiftStep",
+    "Schrittweite mit Umschalt (Felder)"
+  ],
+  [
+    "DesignerToolkit.NudgeCtrlStep",
+    "Schrittweite mit Strg (Felder)"
+  ],
+  [
+    "DesignerToolkit.NudgeStepTip",
+    "Um wie viele Felder sich die fixierte Vorschau pro Tastendruck oder Wiederholung bewegt. Wenn beide Tasten gedrückt sind, hat Strg Vorrang."
   ],
   [
     "DesignerToolkit.CheckingPlacement",
@@ -272,6 +284,26 @@
     "Ermöglicht den Transportbau im Stil von Update 1, sodass Transporte auf derselben Kachel gleichzeitig abbiegen und ansteigen/abfallen können (kurvenförmige Schrägbänder direkt baubar)."
   ],
   [
+    "DesignerToolkit.SettingsExtraDirectionMarkers",
+    "Zusätzliche Richtungspfeile"
+  ],
+  [
+    "DesignerToolkit.SettingsExtraDirectionMarkersDescription",
+    "Wähle „Baupläne“ für Rohre in der Vorschau, in der Planung und im Bau. „Alle“ zeigt zusätzliche Pfeile auch auf fertigen Rohren. „Keine“ behält die ursprünglichen Markierungen bei."
+  ],
+  [
+    "DesignerToolkit.SettingsMarkersNone",
+    "Keine"
+  ],
+  [
+    "DesignerToolkit.SettingsMarkersGhosts",
+    "Baupläne"
+  ],
+  [
+    "DesignerToolkit.SettingsMarkersAll",
+    "Alle"
+  ],
+  [
     "DesignerToolkit.SettingsPreColorPipes",
     "Rohre vorab einfärben"
   ],
@@ -390,6 +422,30 @@
   [
     "DesignerToolkit.SettingsGlobalHotkeyTooltip",
     "Diese Tastenkombination ist im Steuersystem des Spiels registriert und kann in den Vanilla-Einstellungen | konfiguriert werden Menü „Steuerung“."
+  ],
+  [
+    "DesignerToolkit.RulerDraw",
+    "Ziehe von Feld zu Feld, um zu messen."
+  ],
+  [
+    "DesignerToolkit.RulerEdit",
+    "Ziehe an einem Ende, um die Länge zu ändern. Ziehe an der gelben Linie, um sie zu verschieben. Rechtsklick zum Entfernen."
+  ],
+  [
+    "DesignerToolkit.RulerDistance",
+    "Länge {0} Felder"
+  ],
+  [
+    "DesignerToolkit.RulerFootprint",
+    "Fläche {0} × {1} Felder"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_Ruler__label",
+    "Lineal"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_Ruler__tooltip",
+    "Abstand zwischen Feldern messen und die Hilfslinie beim Bauen anzeigen"
   ],
   [
     "DesignerToolkit.Kb_Bdt_TransportCleanup__label",

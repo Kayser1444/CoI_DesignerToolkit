@@ -12,6 +12,7 @@ You can update plans and inspect transport throughput in normal play. Sandbox ad
 
 - [🧲 Snap-to-present](#snap-to-present)
 - [🎯 Nudge mode](#nudge-mode)
+- [📏 Ruler](#ruler)
 - [📐 Library dimensions and organization](#library-dimensions-and-organization)
 - [🔁 Update blueprint](#update-blueprint)
 - [📂 Remembered blueprint folder](#remembered-blueprint-folder)
@@ -27,6 +28,7 @@ You can update plans and inspect transport throughput in normal play. Sandbox ad
 - [🚚 Material deliveries and pickups](#material-deliveries-and-pickups)
 - [🔍 Infinite zoom](#infinite-zoom)
 - [🔗 Match transport tier](#match-transport-tier)
+- [➡️ Extra direction markers](#extra-direction-markers)
 - [🎨 Pre-color pipes](#pre-color-pipes)
 - [🧹 Transport cleanup tool](#transport-cleanup-tool)
 - [🗑️ Transport product removal](#transport-product-removal)
@@ -52,6 +54,8 @@ Snapping also works with copied and cut selections. It keeps your orientation. U
 
 Press **K** and click once to hold the preview without placing anything. Pan around, rotate the camera and use the **arrow keys** to move the preview one tile at a time in the direction you see on screen. You can also rotate, flip or adjust the height. Snapping pauses while the preview is held.
 
+For longer moves, hold **Shift** for 4 tiles per step or **Ctrl** for 16. You can adjust both distances in **Player preferences**.
+
 Click a colored count to center the camera on each affected item.
 
 - **Red** items will be skipped even with Shift.
@@ -61,6 +65,16 @@ Click a colored count to center the camera on each affected item.
 Click again to place. **Shift-click** also keeps Nudge mode ready for another copy. **Right-click** or **Esc** returns to regular placement.
 
 You can nudge a single building from the construction menu too. Use the usual controls for multi-step placement such as choosing a lift’s height. Rebind **J**, **K** and each arrow under **Settings → Controls**.
+
+### 📏 Ruler
+
+Choose **Ruler** on the toolbar or press **Alt+L**. Drag between two tiles at any angle. The yellow line measures the horizontal distance between tile centers. Blue lines show the X and Y offsets. Diamonds mark the midpoints.
+
+For example, drag 3 tiles along X and 4 along Y. The yellow line measures 5 tiles. The footprint is 4 × 5 tiles because it includes both ends.
+
+Drag either white square to resize the guide. Drag the yellow line to move it. For a short guide, you can also **Shift-drag** either square to move it.
+
+Switch tools or press **Esc** to leave the guide visible while you build. Reopen **Ruler** and right-click to clear it, or drag elsewhere to start a new measurement.
 
 ### 📐 Library dimensions and organization
 
@@ -246,6 +260,16 @@ The scroll wheel zooms past the game's normal limits in both directions. **Infin
 When you connect a new belt or pipe to an existing transport, the route borrows that transport's tier. If the two ends differ, the new route uses the higher tier. When a completed transport meets a ghost, the completed tier takes priority and matching adjusts eligible ghosts at the connection. Completed transports keep their current tiers.
 
 When starting a belt from a lift, BDT checks the belt on the opposite side. The tool returns to your selected tier after placement or cancellation. **Match transport tier** starts enabled. Turn it off in BDT settings to choose the tier of an extension yourself.
+
+### ➡️ Extra direction markers
+
+Follow pipe flow through tight bends and from the side. The top and bottom have twice as many groups of chevrons. Both sides show groups halfway between them, replacing the decorative stripes. Each group still shows the pipe tier, from one chevron on Pipe I to four on Pipe IV.
+
+Choose **Extra direction markers** under **Player preferences → Build behaviors**.
+
+- **Ghosts** (default) adds markers to placement previews, planned pipes and pipes under construction.
+- **All** also adds markers to finished pipes.
+- **None** keeps the original markings.
 
 ### 🎨 Pre-color pipes
 

@@ -2,6 +2,35 @@
 
 Planned and candidate improvements for Blueprint Designer's Toolkit.
 
+## Quality of life backlog
+
+Small improvements for normal play from the [CoI suggestions forum](https://coigame.com/Forum/Suggestions). No release assigned.
+
+### Selected
+
+- [x] **Belt and pipe direction markings.** [Extra direction markers](../../../README.md#pipe-direction-markings) adds staggered chevrons to pipes I–IV. The default covers previews and unfinished pipes. Regular belts keep their original markings. [Original request](https://coigame.com/Topic/9846/Make-direction-markings-on-belts-pipes-more-visible-especial) · [Section ends](https://coigame.com/Topic/10154/See-directions-clearly-on-planned-conveyours-and-pipes)
+- [x] **[Interactive ruler](../../../README.md#ruler).** Measure between tile centres at any angle. Show X and Y offsets, horizontal distance, inclusive footprint and three midpoints. Keep one editable guide visible while building. [Original request](https://coigame.com/Topic/11577/In-Game-Ruler-Tool) · [Counting tiles](https://coigame.com/Topic/10839/Counting-tiles-tool)
+- [ ] **Balancer and lift elevation.** Use the same height reference as belts and pipes. Show one level on a balancer and both ports on a lift, such as **In +4 → Out +1**. Check labels after reversing flow. [Original request](https://coigame.com/Topic/11399/Show-balancer-and-lift-elevation) · [Both lift ports](https://coigame.com/Topic/11238/Add-height-indication-for-the-balancers#post-23899)
+
+### Under consideration
+
+- [ ] **Count copies during drag placement.** Show **5 copies · 15 buildings** beside the construction cost for five previews of a three-building blueprint. Count the original once. Check rows and grids against `DragPlacementHelper.m_lastStampPositions`. Decide how to report skipped buildings. [Original request](https://coigame.com/Topic/12714/Show-instancebuilding-count-when-dragging-to-build)
+- [ ] **Jump to either end of a belt or pipe.** Feasible for the selected transport based on CoI 0.8.9 source. Add **Go to input** and **Go to output** to the inspector. Use flow labels so rotating the camera never swaps the actions. [Original request and reply](https://coigame.com/Topic/11180/Jump-to-Conveyer-ends)
+
+  [BDT already extends the inspector](../../../src/BDT.ThroughputInspectorPatches.cs). Read the current entity’s `Transport.StartPosition` (input) or `EndPosition` (output) on click, then [pan the camera](../../../src/BDT.PlacementSummary.cs) with `CameraController.PanTo`. Reversal changes the endpoints. Skip destroyed selections. Tracing through junctions to the next machine is a [separate request](https://coigame.com/Topic/12703/Jump-to-next-factory-or-device).
+
+  Verify in game with a long winding belt, a reversed pipe and a buried endpoint. Panning centres the map on X/Y, so check whether a brief marker or height label is needed to identify the right layer. Keep the inspector open for the return jump.
+
+### Low priority
+
+- [ ] **Preview area demolition.** Show live counts by type so buried pipes and retaining walls stand out. Use `AreaRemovalHandler` to distinguish partial cuts from whole transports. Start with a read-only summary given mixed feedback on mandatory confirmation. [Original request](https://coigame.com/Topic/10930/Display-of-What-your-deleting-and-How-many.) · [Confirmation discussion](https://coigame.com/Topic/9346/When-highlighting-items-with-the-bulldoze-function-prompt-Ar)
+
+### Needs review
+
+- [ ] **Reveal a blueprint search result in its Library folder.** Two results named “Smelter” may live in different folders. Showing **Steel → Early game** would disambiguate them. **Show in folder** would clear the search, open the parent and select the blueprint beside its siblings. Decide whether to offer the path, the action or both. [Original request](https://coigame.com/Topic/11593/Show-path-to-blueprint-search-results) · [Related UI suggestion](https://coigame.com/Topic/17924/Update-3-UXUIimprovementsbugs)
+
+  The [existing Library controls](../../../src/BDT.BlueprintLibraryMoves.cs) already resolve the parent of nested matches. Vanilla `BlueprintsLibraryTab.NavigateToItem` handles navigation and reselection by identity. Test two same-name blueprints in different folders without moving or reordering either.
+
 ## Planned Features
 
 ### Blueprint & File Management

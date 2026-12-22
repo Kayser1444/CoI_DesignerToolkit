@@ -1,7 +1,19 @@
 [
   [
     "DesignerToolkit.NudgeModeTip",
-    "Ajuste fino. Clique para fixar a prévia, ajuste com as teclas de deslocamento e clique de novo para posicionar. Clique com o botão direito ou pressione Esc para sair."
+    "Ajuste fino. Clique para fixar a prévia. Use as teclas de deslocamento para movê-la uma casa ou segure Shift (×{0}) ou Ctrl (×{1}). Clique para posicionar. Clique com o botão direito ou pressione Esc para sair."
+  ],
+  [
+    "DesignerToolkit.NudgeShiftStep",
+    "Deslocamento com Shift (casas)"
+  ],
+  [
+    "DesignerToolkit.NudgeCtrlStep",
+    "Deslocamento com Ctrl (casas)"
+  ],
+  [
+    "DesignerToolkit.NudgeStepTip",
+    "Distância que a prévia fixa percorre a cada toque ou repetição. Se as duas teclas estiverem pressionadas, Ctrl terá prioridade."
   ],
   [
     "DesignerToolkit.CheckingPlacement",
@@ -272,6 +284,26 @@
     "Ativa a construção de transportes no estilo da Atualização 1, permitindo que os transportes virem e subam/desçam no mesmo tile (tornando possível construir esteiras inclinadas curvas diretamente)."
   ],
   [
+    "DesignerToolkit.SettingsExtraDirectionMarkers",
+    "Setas de direção extras"
+  ],
+  [
+    "DesignerToolkit.SettingsExtraDirectionMarkersDescription",
+    "Escolha “Em projeto” para as prévias e tubulações planejadas ou em construção. “Todas” também adiciona setas às tubulações concluídas. “Nenhuma” mantém as marcações originais."
+  ],
+  [
+    "DesignerToolkit.SettingsMarkersNone",
+    "Nenhuma"
+  ],
+  [
+    "DesignerToolkit.SettingsMarkersGhosts",
+    "Em projeto"
+  ],
+  [
+    "DesignerToolkit.SettingsMarkersAll",
+    "Todas"
+  ],
+  [
     "DesignerToolkit.SettingsPreColorPipes",
     "Pré-colorir tubulações"
   ],
@@ -390,6 +422,30 @@
   [
     "DesignerToolkit.SettingsGlobalHotkeyTooltip",
     "Este atalho de teclado é registrado no sistema de controles do jogo e pode ser configurado em Configurações | Menu de controles."
+  ],
+  [
+    "DesignerToolkit.RulerDraw",
+    "Arraste de um bloco a outro para medir."
+  ],
+  [
+    "DesignerToolkit.RulerEdit",
+    "Arraste uma ponta para ajustar o comprimento. Arraste a linha amarela para movê-la. Clique com o botão direito para apagar."
+  ],
+  [
+    "DesignerToolkit.RulerDistance",
+    "Comprimento {0} blocos"
+  ],
+  [
+    "DesignerToolkit.RulerFootprint",
+    "Área {0} × {1} blocos"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_Ruler__label",
+    "Régua"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_Ruler__tooltip",
+    "Meça a distância entre blocos e mantenha a guia visível ao construir"
   ],
   [
     "DesignerToolkit.Kb_Bdt_TransportCleanup__label",

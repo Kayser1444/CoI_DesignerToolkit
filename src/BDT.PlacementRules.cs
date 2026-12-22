@@ -1,10 +1,16 @@
 // CoI Designer Toolkit
 // Copyright (c) 2026 Kayser1444
 // Licensed under the MIT License.
+using Mafi.Unity.InputControl;
+
 namespace CoIDesignerToolkit;
 
 internal static class PlacementRules
 {
+    internal static int NudgeStep(KbModifiers modifiers) =>
+        (modifiers & KbModifiers.Ctrl) != 0 ? DesignerToolkitSettings.NudgeCtrlStep :
+        (modifiers & KbModifiers.Shift) != 0 ? DesignerToolkitSettings.NudgeShiftStep : 1;
+
     internal static int Cardinal(float yaw, int previous)
     {
         float normalized = (yaw % 360 + 360) % 360;

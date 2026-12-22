@@ -1,7 +1,19 @@
 [
   [
     "DesignerToolkit.NudgeModeTip",
-    "Nudge mode. Click to fix the preview, adjust with the nudge keys, then click to place. Right-click or Esc to exit."
+    "Nudge mode. Click to hold the preview. Use the nudge keys to move one tile, or hold Shift (×{0}) or Ctrl (×{1}). Click to place. Right-click or Esc to exit."
+  ],
+  [
+    "DesignerToolkit.NudgeShiftStep",
+    "Shift nudge distance (tiles)"
+  ],
+  [
+    "DesignerToolkit.NudgeCtrlStep",
+    "Ctrl nudge distance (tiles)"
+  ],
+  [
+    "DesignerToolkit.NudgeStepTip",
+    "How far the fixed preview moves with each press or repeat. Ctrl takes priority when both keys are held."
   ],
   [
     "DesignerToolkit.CheckingPlacement",
@@ -272,6 +284,26 @@
     "Enables Update 1 style transport construction, allowing transports to turn and incline/decline on the same tile (making curvy incline belts possible to construct directly)."
   ],
   [
+    "DesignerToolkit.SettingsExtraDirectionMarkers",
+    "Extra direction markers"
+  ],
+  [
+    "DesignerToolkit.SettingsExtraDirectionMarkersDescription",
+    "Choose Ghosts for pipe previews, planned pipes and pipes under construction. All also adds chevrons to finished pipes. None keeps the original markings."
+  ],
+  [
+    "DesignerToolkit.SettingsMarkersNone",
+    "None"
+  ],
+  [
+    "DesignerToolkit.SettingsMarkersGhosts",
+    "Ghosts"
+  ],
+  [
+    "DesignerToolkit.SettingsMarkersAll",
+    "All"
+  ],
+  [
     "DesignerToolkit.SettingsPreColorPipes",
     "Pre-color pipes"
   ],
@@ -390,6 +422,30 @@
   [
     "DesignerToolkit.SettingsGlobalHotkeyTooltip",
     "This keybind is registered with the game's controls system and can be configured in the vanilla Settings | Controls menu."
+  ],
+  [
+    "DesignerToolkit.RulerDraw",
+    "Drag between tiles to measure."
+  ],
+  [
+    "DesignerToolkit.RulerEdit",
+    "Drag an end to resize. Drag the yellow line to move. Right-click to clear."
+  ],
+  [
+    "DesignerToolkit.RulerDistance",
+    "Length {0} tiles"
+  ],
+  [
+    "DesignerToolkit.RulerFootprint",
+    "Footprint {0} × {1} tiles"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_Ruler__label",
+    "Ruler"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_Ruler__tooltip",
+    "Measure between tiles and keep the guide visible while building"
   ],
   [
     "DesignerToolkit.Kb_Bdt_TransportCleanup__label",

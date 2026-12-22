@@ -191,7 +191,8 @@ internal static partial class DesignerToolkitSettings
         }
         else if (item.Factory is int)
         {
-            if (item.Key != "blueprint_spacing" && !item.Key.EndsWith("_days_to_average", StringComparison.Ordinal))
+            if (item.Key is not ("blueprint_spacing" or "nudge_shift_step" or "nudge_ctrl_step")
+                && !item.Key.EndsWith("_days_to_average", StringComparison.Ordinal))
             {
                 var options = new List<int>();
                 for (int i = item.Min; i <= item.Max; i++) options.Add(i);
@@ -223,6 +224,12 @@ internal static partial class DesignerToolkitSettings
         "markdown_table_language" => LanguageLabel((MarkdownTableLanguage)(int)value),
         "markdown_number_format" => NumberFormatLabel((MarkdownNumberFormat)(int)value),
         "throughput_heatmap_mode" => HeatmapLabel((ThroughputHeatmapMode)(int)value),
+        "extra_direction_markers" => ((DirectionMarkerMode)(int)value) switch
+        {
+            DirectionMarkerMode.None => L.SettingsMarkersNone.AsFormatted,
+            DirectionMarkerMode.All => L.SettingsMarkersAll.AsFormatted,
+            _ => L.SettingsMarkersGhosts.AsFormatted
+        },
         "height_filter_transport_visibility" => GetTransportVisibilityOption((HeightFilterTransportVisibility)(int)value).Label,
         "height_filter_pillar_visibility" => PillarVisibilityLabel((HeightFilterPillarVisibility)(int)value),
         "height_filter_max_visible_level" when (int)value == 6 => L.SettingsHeightFilterAll.AsFormatted,

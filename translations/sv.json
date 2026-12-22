@@ -1,7 +1,19 @@
 [
   [
     "DesignerToolkit.NudgeModeTip",
-    "Finjustering. Klicka för att låsa förhandsvisningen, flytta den med finjusteringstangenterna och klicka igen för att placera. Avsluta med högerklick eller Esc."
+    "Finjustering. Klicka för att låsa förhandsvisningen. Flytta den en ruta med finjusteringstangenterna eller håll ned Skift (×{0}) eller Ctrl (×{1}). Klicka för att placera. Avsluta med högerklick eller Esc."
+  ],
+  [
+    "DesignerToolkit.NudgeShiftStep",
+    "Steglängd med Skift (rutor)"
+  ],
+  [
+    "DesignerToolkit.NudgeCtrlStep",
+    "Steglängd med Ctrl (rutor)"
+  ],
+  [
+    "DesignerToolkit.NudgeStepTip",
+    "Hur långt den låsta förhandsvisningen flyttas vid varje tryck eller upprepning. Ctrl har företräde om båda tangenterna hålls ned."
   ],
   [
     "DesignerToolkit.CheckingPlacement",
@@ -272,6 +284,26 @@
     "Aktiverar transportkonstruktion i stil med Uppdatering 1, vilket gör att transporter kan svänga och stiga/sjunka på samma ruta (möjliggör direkt konstruktion av kurviga lutningsband)."
   ],
   [
+    "DesignerToolkit.SettingsExtraDirectionMarkers",
+    "Extra riktningsmarkeringar"
+  ],
+  [
+    "DesignerToolkit.SettingsExtraDirectionMarkersDescription",
+    "Välj ”Byggplaner” för att visa extra pilar på rör i förhandsvisning, planerade rör och rör som byggs. ”Alla” visar dem även på färdiga rör. ”Inga” behåller de ursprungliga markeringarna."
+  ],
+  [
+    "DesignerToolkit.SettingsMarkersNone",
+    "Inga"
+  ],
+  [
+    "DesignerToolkit.SettingsMarkersGhosts",
+    "Byggplaner"
+  ],
+  [
+    "DesignerToolkit.SettingsMarkersAll",
+    "Alla"
+  ],
+  [
     "DesignerToolkit.SettingsPreColorPipes",
     "Förfärga rör"
   ],
@@ -390,6 +422,30 @@
   [
     "DesignerToolkit.SettingsGlobalHotkeyTooltip",
     "Denna nyckelbindning är registrerad med spelets kontrollsystem och kan konfigureras i Vanilla Settings | Kontrollmenyn."
+  ],
+  [
+    "DesignerToolkit.RulerDraw",
+    "Dra mellan rutor för att mäta."
+  ],
+  [
+    "DesignerToolkit.RulerEdit",
+    "Dra i en ände för att ändra längden. Dra i den gula linjen för att flytta den. Högerklicka för att ta bort linjen."
+  ],
+  [
+    "DesignerToolkit.RulerDistance",
+    "Längd {0} rutor"
+  ],
+  [
+    "DesignerToolkit.RulerFootprint",
+    "Yta {0} × {1} rutor"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_Ruler__label",
+    "Linjal"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_Ruler__tooltip",
+    "Mät mellan rutor och behåll stödlinjen när du bygger"
   ],
   [
     "DesignerToolkit.Kb_Bdt_TransportCleanup__label",

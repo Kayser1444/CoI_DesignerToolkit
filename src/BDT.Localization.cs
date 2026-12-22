@@ -12,8 +12,17 @@ namespace CoIDesignerToolkit;
 
 internal static class BdtLocalization
 {
-    public static readonly LocStr NudgeModeTip =
-        Loc.Str("DesignerToolkit.NudgeModeTip", "Nudge mode. Click to fix the preview, adjust with the nudge keys, then click to place. Right-click or Esc to exit.", "Placement toolbar tooltip.");
+    public static readonly LocStr2 NudgeModeTip =
+        Loc.Str2("DesignerToolkit.NudgeModeTip", "Nudge mode. Click to hold the preview. Use the nudge keys to move one tile, or hold Shift (×{0}) or Ctrl (×{1}). Click to place. Right-click or Esc to exit.", "Placement toolbar. {0} and {1} are the player's Shift and Ctrl step sizes in tiles.");
+
+    public static readonly LocStr NudgeShiftStep =
+        Loc.Str("DesignerToolkit.NudgeShiftStep", "Shift nudge distance (tiles)", "Player setting for Shift plus a nudge direction.");
+
+    public static readonly LocStr NudgeCtrlStep =
+        Loc.Str("DesignerToolkit.NudgeCtrlStep", "Ctrl nudge distance (tiles)", "Player setting for Ctrl plus a nudge direction.");
+
+    public static readonly LocStr NudgeStepTip =
+        Loc.Str("DesignerToolkit.NudgeStepTip", "How far the fixed preview moves with each press or repeat. Ctrl takes priority when both keys are held.", "Help for the two nudge distances.");
 
     public static readonly LocStr CheckingPlacement =
         Loc.Str("DesignerToolkit.CheckingPlacement", "Checking placement…", "Confirmation attempted before the preview was checked.");
@@ -176,6 +185,16 @@ internal static class BdtLocalization
         Loc.Str("DesignerToolkit.SettingsLegacyBeltConfigurations", "Allow curvy incline belts", "Settings row label for allowing legacy belt configurations (curvy incline belts).");
     public static LocStr SettingsLegacyBeltConfigurationsDescription =
         Loc.Str("DesignerToolkit.SettingsLegacyBeltConfigurationsDescription", "Enables Update 1 style transport construction, allowing transports to turn and incline/decline on the same tile (making curvy incline belts possible to construct directly).", "Settings row description for allowing legacy belt configurations (curvy incline belts).");
+    public static LocStr SettingsExtraDirectionMarkers =
+        Loc.Str("DesignerToolkit.SettingsExtraDirectionMarkers", "Extra direction markers", "Player preference for extra chevrons around pipes.");
+    public static LocStr SettingsExtraDirectionMarkersDescription =
+        Loc.Str("DesignerToolkit.SettingsExtraDirectionMarkersDescription", "Choose Ghosts for pipe previews, planned pipes and pipes under construction. All also adds chevrons to finished pipes. None keeps the original markings.", "Description of which pipe construction states receive extra direction markers.");
+    public static LocStr SettingsMarkersNone =
+        Loc.Str("DesignerToolkit.SettingsMarkersNone", "None", "Use the original pipe markings in every state.");
+    public static LocStr SettingsMarkersGhosts =
+        Loc.Str("DesignerToolkit.SettingsMarkersGhosts", "Ghosts", "Extra direction markers for pipe previews and unfinished pipes only.");
+    public static LocStr SettingsMarkersAll =
+        Loc.Str("DesignerToolkit.SettingsMarkersAll", "All", "Extra direction markers for all pipes, including finished pipes.");
     public static LocStr SettingsPreColorPipes =
         Loc.Str("DesignerToolkit.SettingsPreColorPipes", "Pre-color pipes", "Settings row label for pre-coloring empty pipes.");
     public static LocStr SettingsPreColorPipesDescription =
@@ -244,6 +263,19 @@ internal static class BdtLocalization
     // KbAttribute creates these IDs from the control ID. Keep them as static
     // LocStr fields so the translation exporter and late rebind pass discover
     // the same keys that the vanilla controls screen uses.
+    public static LocStr RulerDraw =
+        Loc.Str("DesignerToolkit.RulerDraw", "Drag between tiles to measure.", "Ruler prompt before a measurement.");
+    public static LocStr RulerEdit =
+        Loc.Str("DesignerToolkit.RulerEdit", "Drag an end to resize. Drag the yellow line to move. Right-click to clear.", "The ruler remains visible when switching tools.");
+    public static LocStr1 RulerDistance =
+        Loc.Str1("DesignerToolkit.RulerDistance", "Length {0} tiles", "Horizontal distance between tile centres. {0} is the length.");
+    public static LocStr2 RulerFootprint =
+        Loc.Str2("DesignerToolkit.RulerFootprint", "Footprint {0} × {1} tiles", "Ruler width and depth, including both endpoint tiles.");
+    public static LocStr HotkeyRulerLabel =
+        Loc.Str("DesignerToolkit.Kb_Bdt_Ruler__label", "Ruler", "Tool for measuring tile distances.");
+    public static LocStr HotkeyRulerTooltip =
+        Loc.Str("DesignerToolkit.Kb_Bdt_Ruler__tooltip", "Measure between tiles and keep the guide visible while building", "Ruler shortcut in Controls.");
+
     public static LocStr HotkeyTransportCleanupLabel =
         Loc.Str("DesignerToolkit.Kb_Bdt_TransportCleanup__label", "Transport cleanup tool", "Label for the BDT transport cleanup control.");
     public static LocStr HotkeyTransportCleanupTooltip =

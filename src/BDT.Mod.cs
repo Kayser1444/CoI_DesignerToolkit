@@ -53,6 +53,7 @@ public sealed class DesignerToolkitMod : IMod, IDisposable
     private ISaveManager? m_saveManager;
     private IModStateJsonStore? m_settingsStateStore;
     private InstantBuildMode? m_instantBuildMode;
+    private RulerTool? m_rulerTool;
     private TransportCleanupTool? m_transportCleanupTool;
     private PillarRemovalTool? m_redundantPillarTool;
     private PillarRemovalTool? m_forcePillarTool;
@@ -128,6 +129,7 @@ public sealed class DesignerToolkitMod : IMod, IDisposable
         HeightRoutingPatches.Apply(m_harmony);
         LegacyStackerPatches.Apply(m_harmony);
         PipeColoring.ApplyPatches(m_harmony);
+        PipeDirections.ApplyPatches(m_harmony);
         GroundwaterStatsManager.ApplyPatches(m_harmony);
         GroundwaterInspectorPatches.Apply(m_harmony);
         CoI.AutoHelpers.InputControl.CustomKeybindsInjector.ApplyPatches(m_harmony,
@@ -181,6 +183,7 @@ public sealed class DesignerToolkitMod : IMod, IDisposable
         m_gameLoopEvents.SyncUpdate.AddNonSaveable(this, CompletedBuildingCut.RefreshAvailabilityIfChanged);
         TransportTierMatching.Initialize(resolver);
         PipeColoring.Initialize(resolver);
+        PipeDirections.Previews = resolver.TryResolve<Mafi.Unity.InputControl.Factory.LayoutEntityPreviewManager>().ValueOrNull;
         HotkeysRegistry.Initialize(resolver.Resolve<Mafi.Unity.Ui.UiContext>());
 
         m_rateLimitsStateStore = ModStateJsonStores.CreateDefault(JsonConfig, RateLimitManager.CONFIG_KEY);
@@ -252,6 +255,7 @@ public sealed class DesignerToolkitMod : IMod, IDisposable
         DesignerToolkitSettings.InstantBuildModeChanged += m_instantBuildMode.OnSettingsChanged;
 
 
+        m_rulerTool = new RulerTool(resolver);
         m_transportCleanupTool = new TransportCleanupTool(
             resolver.Resolve<EntitiesManager>(),
             m_simLoopEvents,
@@ -394,6 +398,7 @@ public sealed class DesignerToolkitMod : IMod, IDisposable
         CompletedBuildingCut.Dispose();
         TransportTierMatching.Dispose();
         PipeColoring.Dispose();
+        PipeDirections.Dispose();
         LegacyStackerFullAlertManager.Clear();
         TransportProductRemovalManager.Clear();
 
@@ -403,6 +408,9 @@ public sealed class DesignerToolkitMod : IMod, IDisposable
             m_instantBuildMode.Dispose();
             m_instantBuildMode = null;
         }
+
+        m_rulerTool?.Dispose();
+        m_rulerTool = null;
 
         if (m_transportCleanupTool != null)
         {

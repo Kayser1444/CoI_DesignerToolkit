@@ -1,7 +1,19 @@
 [
   [
     "DesignerToolkit.NudgeModeTip",
-    "微调模式。单击固定预览，用微调键调整位置，再次单击放置。右键单击或按 Esc 退出。"
+    "微调模式。单击固定预览。按微调键移动一格，按住 Shift（×{0}）或 Ctrl（×{1}）可改变步长。再次单击放置。右键单击或按 Esc 退出。"
+  ],
+  [
+    "DesignerToolkit.NudgeShiftStep",
+    "按住 Shift 时的微调步长（格）"
+  ],
+  [
+    "DesignerToolkit.NudgeCtrlStep",
+    "按住 Ctrl 时的微调步长（格）"
+  ],
+  [
+    "DesignerToolkit.NudgeStepTip",
+    "固定预览后，每次按键或长按时每次重复移动的距离。同时按住两个键时，Ctrl 优先。"
   ],
   [
     "DesignerToolkit.CheckingPlacement",
@@ -272,6 +284,26 @@
     "启用更新1风格的传输建造，允许传输在同一格同时转弯和上升/下降（使弯曲坡度传送带可以直接建造）。"
   ],
   [
+    "DesignerToolkit.SettingsExtraDirectionMarkers",
+    "额外方向标记"
+  ],
+  [
+    "DesignerToolkit.SettingsExtraDirectionMarkersDescription",
+    "选择“规划中”可为预览中、已规划和施工中的管道添加方向箭头。选择“全部”还会为已建成的管道添加箭头。选择“无”则保留原有标记。"
+  ],
+  [
+    "DesignerToolkit.SettingsMarkersNone",
+    "无"
+  ],
+  [
+    "DesignerToolkit.SettingsMarkersGhosts",
+    "规划中"
+  ],
+  [
+    "DesignerToolkit.SettingsMarkersAll",
+    "全部"
+  ],
+  [
     "DesignerToolkit.SettingsPreColorPipes",
     "预先为管道着色"
   ],
@@ -390,6 +422,30 @@
   [
     "DesignerToolkit.SettingsGlobalHotkeyTooltip",
     "此按键绑定已在游戏的控制系统中注册，并且可以在香草设置 | 中进行配置。控制菜单。"
+  ],
+  [
+    "DesignerToolkit.RulerDraw",
+    "在两个地格之间拖动以测量距离。"
+  ],
+  [
+    "DesignerToolkit.RulerEdit",
+    "拖动端点可调整长度，拖动黄色线段可移动标尺。右键单击可清除标尺。"
+  ],
+  [
+    "DesignerToolkit.RulerDistance",
+    "长度 {0} 格"
+  ],
+  [
+    "DesignerToolkit.RulerFootprint",
+    "占地 {0} × {1} 格"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_Ruler__label",
+    "标尺"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_Ruler__tooltip",
+    "测量地格间的距离，建造时保留辅助线"
   ],
   [
     "DesignerToolkit.Kb_Bdt_TransportCleanup__label",

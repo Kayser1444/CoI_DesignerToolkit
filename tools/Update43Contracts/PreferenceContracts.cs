@@ -1,4 +1,5 @@
 using System.Reflection;
+using Mafi.Unity.InputControl;
 
 public static partial class Program
 {
@@ -49,6 +50,50 @@ public static partial class Program
         bool Changed(object page) => (bool)Call("HasChanges", page);
         void Reset(object page, object item) => Call("Apply", page, item, Call("Target", page, item));
         Check(!Changed(player) && !Changed(world) && !Changed(defaults), "clean tabs must disable restore");
+        var markers = Item("extra_direction_markers");
+        var mode = type.GetProperty("ExtraDirectionMarkers", BindingFlags.Static | BindingFlags.Public)!;
+        var enabled = type.Assembly.GetType("CoIDesignerToolkit.PipeDirections", true)!.GetMethod("Enabled", flags)!;
+        void CheckMarkers(string expected, bool ghosts, bool built)
+        {
+            Check(mode.GetValue(null)!.ToString() == expected, $"expected marker setting {expected}");
+            Check((bool)enabled.Invoke(null, new object[] { true })! == ghosts, $"{expected} ghost markers");
+            Check((bool)enabled.Invoke(null, new object[] { false })! == built, $"{expected} finished markers");
+        }
+        CheckMarkers("Ghosts", true, false);
+        Call("Apply", player, markers, 0);
+        CheckMarkers("None", false, false);
+        Check(Changed(player) && !Changed(world) && !Changed(defaults), "direction markers belong to player preferences");
+        Call("Apply", player, markers, 2);
+        CheckMarkers("All", true, true);
+        const string markerKey = "Test.Player.extra_direction_markers";
+        Check(data.GetValueOrDefault(markerKey) == "2", "persist the selected marker mode for this player");
+        Call("Apply", player, markers, 3);
+        Call("Apply", player, markers, -1);
+        CheckMarkers("All", true, true);
+        Reset(player, markers);
+        CheckMarkers("Ghosts", true, false);
+        Check(!Changed(player) && !data.ContainsKey(markerKey), "reset to ghost markers");
+        Console.WriteLine("PASS: direction marker scope, visibility, invalid choices and reset.");
+
+        var step = type.Assembly.GetType("CoIDesignerToolkit.PlacementRules", true)!.GetMethod("NudgeStep", flags)!;
+        int Step(KbModifiers modifiers) => (int)step.Invoke(null, new object[] { modifiers })!;
+        var shift = Item("nudge_shift_step");
+        var ctrl = Item("nudge_ctrl_step");
+        Check(Step(KbModifiers.None) == 1 && Step(KbModifiers.Alt) == 1, "ordinary nudge");
+        Check(Step(KbModifiers.LeftShift) == 4 && Step(KbModifiers.RightShift) == 4, "either Shift key");
+        Check(Step(KbModifiers.LeftCtrl) == 16 && Step(KbModifiers.RightCtrl) == 16, "either Ctrl key");
+        Call("Apply", player, shift, 5);
+        Call("Apply", player, ctrl, 10);
+        Check(Changed(player) && !Changed(world) && !Changed(defaults), "nudge steps are player preferences");
+        Call("Apply", player, shift, 0);
+        Call("Apply", player, ctrl, 65);
+        Check(Step(KbModifiers.LeftShift) == 5 && Step(KbModifiers.RightCtrl | KbModifiers.LeftShift) == 10
+            && Step(KbModifiers.None) == 1, "custom steps, bounds and Ctrl priority");
+        Reset(player, shift);
+        Check(Step(KbModifiers.RightShift) == 4 && Step(KbModifiers.LeftCtrl) == 10, "independent nudge reset");
+        Reset(player, ctrl);
+        Check(!Changed(player) && Step(KbModifiers.LeftCtrl) == 16, "restore default nudge distances");
+        Console.WriteLine("PASS: nudge modifiers, custom distances and player preference resets.");
         var indicator = Item("material_indicator");
         Call("Apply", player, indicator, false);
         Check(Changed(player) && !Changed(world) && !Changed(defaults), "checkbox affects only its own tab");

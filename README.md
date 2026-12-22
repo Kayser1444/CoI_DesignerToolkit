@@ -22,7 +22,9 @@ Download the latest release from the Captain of Industry Hub: https://coigame.co
 - [Cut buildings](#cut-buildings)
 - [Quick replace](#quick-replace)
 - [Infinite zoom](#infinite-zoom)
+- [Ruler](#ruler)
 - [Match transport tier](#match-transport-tier)
+- [Pipe direction markings](#pipe-direction-markings)
 - [Pre-color pipes](#pre-color-pipes)
 - [Reservoir insights](#reservoir-insights)
 - [Transport cleanup tool](#transport-cleanup-tool)
@@ -41,7 +43,7 @@ Download the latest release from the Captain of Industry Hub: https://coigame.co
 
 Press **J** while holding a blueprint or clipboard entry to line it up with existing buildings, construction ghosts or transport connections. The magnet fills as more items match. Each save remembers whether snapping is on.
 
-Press **K** and click once to hold the preview. Pan around, use the arrow keys to move one tile at a time, or click a colored count to inspect matches and conflicts. Click again to place. Nudge mode also works for ordinary single-stage building placement. See the [placement guide](docs/player/blueprint-placement.md) for elevation, overrides, controls and defaults.
+Press **K** and click once to hold the preview. Use the arrow keys to move one tile at a time. Hold **Shift** for 4 tiles or **Ctrl** for 16. You can change both distances in Player preferences. Pan around or click a colored count to inspect matches and conflicts. Click again to place. Nudge mode also works for ordinary single-stage building placement. See the [placement guide](docs/player/blueprint-placement.md) for elevation, overrides, controls and defaults.
 
 ### Library dimensions and organization
 
@@ -200,11 +202,33 @@ BDT orders normal demolition and queues construction until the footprint clears.
 
 Use the scroll wheel to zoom past the normal camera limits in either direction. With the game's zoom to cursor enabled, zoom in on terrain or a building under the cursor until you are about one meter away. **Infinite zoom** is on by default and can be turned off in BDT settings.
 
+### Ruler
+
+Choose **Ruler** on the toolbar or press **Alt+L**. Drag between any two tiles. The white squares mark the endpoints, the yellow line measures between their centres and the blue lines show the X and Y offsets. Diamonds mark the exact midpoints, including positions between tiles.
+
+The readout shows horizontal distance in tiles, ignoring elevation. A drag of 3 tiles along X and 4 along Y measures 5 tiles. The footprint is 4 × 5 tiles because it counts both ends.
+
+- Drag either white square to resize. Drag the yellow line to move the guide. **Shift**-drag an endpoint to move a short guide.
+- Drag elsewhere to start a new measurement. Right-click during a drag to cancel it.
+- Press **Esc** or switch tools to keep the guide visible while building. Reopen **Ruler** and right-click to clear it.
+
+The guide lasts until you clear it, replace it or leave the world. You can rebind the shortcut under **Settings → Controls**.
+
 ### Match transport tier
 
 When drawing a belt or pipe, snapping to an existing transport borrows its tier for the new route. When both ends connect to different tiers, the new route uses the higher tier. If one end is completed and the other is a ghost, the completed tier takes precedence. Matching also updates eligible ghosts at the connected ends. The next route starts with your original tool selection.
 
 **Match transport tier** is on by default. Turn it off in BDT settings to place an extension at a tier you choose.
+
+### Pipe direction markings
+
+Read flow from above, below or either side of a pipe. The top and bottom have a group of chevrons every 1½ tiles. Both sides show the same groups halfway between them, in place of the decorative stripes. Count the chevrons in one group to identify the tier, from one on Pipe I to four on Pipe IV.
+
+Set **Extra direction markers** in **Player preferences → Build behaviors**. Changes apply immediately across your worlds.
+
+- **None** keeps the original pipe markings.
+- **Ghosts** (default) adds chevrons to placement previews, planned pipes and pipes under construction.
+- **All** also adds chevrons to finished pipes.
 
 ### Pre-color pipes
 

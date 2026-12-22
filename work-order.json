@@ -1,7 +1,7 @@
 {
   "mod": "DesignerToolkit",
   "source_file": "src\\BDT.Localization.cs",
-  "total_keys": 299,
+  "total_keys": 326,
   "skip_keys": [
     "DesignerToolkit.ModName",
     "DesignerToolkit.RateLimitItemsPerMin",
@@ -10,226 +10,180 @@
     "DesignerToolkit.SettingsNumberFormatAuto"
   ],
   "keys": {
-    "DesignerToolkit.BlueprintDimensions": {
-      "en": "Dimensions:",
-      "context": "Heading above the saved blueprint footprint and height.",
-      "de": "Abmessungen:",
-      "es": "Dimensiones:",
-      "fr": "Dimensions :",
-      "it": "Dimensioni:",
-      "pt": "Dimensões:",
-      "ru": "Размеры:",
-      "sv": "Mått:",
-      "zh": "尺寸："
-    },
-    "DesignerToolkit.BlueprintFootprint": {
-      "en": "Footprint in tiles (X × Y)",
-      "context": "Tooltip for the map bounds icon in Library.",
-      "de": "Grundfläche in Kacheln (X × Y)",
-      "es": "Superficie en casillas (X × Y)",
-      "fr": "Emprise au sol en tuiles (X × Y)",
-      "it": "Ingombro in caselle (X × Y)",
-      "pt": "Área ocupada em blocos (X × Y)",
-      "ru": "Занимаемая площадь в клетках (X × Y)",
-      "sv": "Yta i rutor (X × Y)",
-      "zh": "占地格数（X × Y）",
+    "DesignerToolkit.NudgeModeTip": {
+      "en": "Nudge mode. Click to hold the preview. Use the nudge keys to move one tile, or hold Shift (×{0}) or Ctrl (×{1}). Click to place. Right-click or Esc to exit.",
+      "context": "Placement toolbar. {0} and {1} are the player's Shift and Ctrl step sizes in tiles.",
+      "de": "Feinplatzierung. Klicken, um die Vorschau zu fixieren. Mit den Richtungstasten um ein Feld verschieben oder dabei Umschalt (×{0}) oder Strg (×{1}) gedrückt halten. Zum Platzieren erneut klicken. Rechtsklick oder Esc zum Beenden.",
+      "es": "Ajuste preciso. Haz clic para fijar la vista previa. Usa las teclas de desplazamiento para moverla una casilla o mantén pulsada Mayús (×{0}) o Ctrl (×{1}). Haz clic para colocarla. Clic derecho o Esc para salir.",
+      "fr": "Placement précis. Cliquez pour figer l’aperçu. Utilisez les touches de déplacement pour le déplacer d’une case ou maintenez Maj (×{0}) ou Ctrl (×{1}). Cliquez pour placer. Clic droit ou Échap pour quitter.",
+      "it": "Posizionamento preciso. Fai clic per fissare l’anteprima. Usa i tasti di spostamento per muoverla di una casella o tieni premuto Maiusc (×{0}) o Ctrl (×{1}). Fai clic per posizionarla. Clic destro o Esc per uscire.",
+      "pt": "Ajuste fino. Clique para fixar a prévia. Use as teclas de deslocamento para movê-la uma casa ou segure Shift (×{0}) ou Ctrl (×{1}). Clique para posicionar. Clique com o botão direito ou pressione Esc para sair.",
+      "ru": "Точное размещение. Щёлкните, чтобы зафиксировать макет. Сдвигайте его клавишами на одну клетку или удерживайте Shift (×{0}) или Ctrl (×{1}). Щёлкните ещё раз для размещения. Выход — правая кнопка мыши или Esc.",
+      "sv": "Finjustering. Klicka för att låsa förhandsvisningen. Flytta den en ruta med finjusteringstangenterna eller håll ned Skift (×{0}) eller Ctrl (×{1}). Klicka för att placera. Avsluta med högerklick eller Esc.",
+      "zh": "微调模式。单击固定预览。按微调键移动一格，按住 Shift（×{0}）或 Ctrl（×{1}）可改变步长。再次单击放置。右键单击或按 Esc 退出。",
       "references": {
         "de": {
+          "Hold": "Halte",
+          "Place": "Platzieren"
+        },
+        "es": {
+          "Hold": "Mantener pulsado",
+          "Place": "Colocar"
+        },
+        "fr": {
+          "Hold": "Maintenir",
+          "Place": "Placer"
+        },
+        "it": {
+          "Hold": "Tieni premuto",
+          "Place": "Posiziona"
+        },
+        "pt": {
+          "Hold": "Segure",
+          "Place": "Colocar"
+        },
+        "ru": {
+          "Hold": "Удерживайте",
+          "Place": "Разместить"
+        },
+        "sv": {
+          "Hold": "Håll ned",
+          "Place": "Placera"
+        },
+        "zh": {
+          "Hold": "按住",
+          "Place": "放置"
+        }
+      }
+    },
+    "DesignerToolkit.NudgeShiftStep": {
+      "en": "Shift nudge distance (tiles)",
+      "context": "Player setting for Shift plus a nudge direction.",
+      "de": "Schrittweite mit Umschalt (Felder)",
+      "es": "Desplazamiento con Mayús (casillas)",
+      "fr": "Déplacement avec Maj (cases)",
+      "it": "Spostamento con Maiusc (caselle)",
+      "pt": "Deslocamento com Shift (casas)",
+      "ru": "Шаг с Shift (клетки)",
+      "sv": "Steglängd med Skift (rutor)",
+      "zh": "按住 Shift 时的微调步长（格）",
+      "references": {
+        "de": {
+          "Distance": "Entfernung",
           "tiles": "Kacheln"
         },
         "es": {
+          "Distance": "Distancia",
           "tiles": "casillas"
         },
         "fr": {
           "tiles": "tuiles"
         },
         "it": {
+          "Distance": "Distanza",
           "tiles": "caselle"
         },
         "pt": {
+          "Distance": "Distância",
           "tiles": "blocos"
         },
         "ru": {
+          "Distance": "Расстояние",
           "tiles": "клетки"
         },
         "sv": {
+          "Distance": "Distans",
           "tiles": "rutor"
         },
         "zh": {
+          "Distance": "剩余距离",
           "tiles": "格"
         }
       }
     },
-    "DesignerToolkit.BlueprintHeight": {
-      "en": "Vertical span in height levels",
-      "context": "Tooltip for the height clearance icon in Library.",
-      "de": "Höhe in Höhenstufen",
-      "es": "Altura en niveles",
-      "fr": "Hauteur en niveaux",
-      "it": "Altezza in livelli",
-      "pt": "Altura em níveis",
-      "ru": "Высота в уровнях",
-      "sv": "Höjd i nivåer",
-      "zh": "高度跨度（层）"
-    },
-    "DesignerToolkit.BlueprintSizeUnavailable": {
-      "en": "The full size is unavailable because some blueprint geometry could not be loaded.",
-      "context": "Tooltip for a blueprint with missing entity or placement data.",
-      "de": "Die vollständigen Abmessungen sind nicht verfügbar, da ein Teil der Geometrie der Blaupause nicht geladen werden konnte.",
-      "es": "No se pueden mostrar las dimensiones completas porque no se pudo cargar parte de la geometría del plano.",
-      "fr": "Les dimensions complètes sont indisponibles car une partie de la géométrie du plan n’a pas pu être chargée.",
-      "it": "Le dimensioni complete non sono disponibili perché non è stato possibile caricare parte della geometria del progetto.",
-      "pt": "As dimensões completas não estão disponíveis porque não foi possível carregar parte da geometria do projeto.",
-      "ru": "Полные размеры недоступны, так как не удалось загрузить часть геометрии чертежа.",
-      "sv": "De fullständiga måtten kan inte visas eftersom delar av ritningens geometri inte kunde läsas in.",
-      "zh": "部分蓝图几何数据无法加载，无法显示完整尺寸。",
+    "DesignerToolkit.NudgeCtrlStep": {
+      "en": "Ctrl nudge distance (tiles)",
+      "context": "Player setting for Ctrl plus a nudge direction.",
+      "de": "Schrittweite mit Strg (Felder)",
+      "es": "Desplazamiento con Ctrl (casillas)",
+      "fr": "Déplacement avec Ctrl (cases)",
+      "it": "Spostamento con Ctrl (caselle)",
+      "pt": "Deslocamento com Ctrl (casas)",
+      "ru": "Шаг с Ctrl (клетки)",
+      "sv": "Steglängd med Ctrl (rutor)",
+      "zh": "按住 Ctrl 时的微调步长（格）",
       "references": {
         "de": {
-          "Available": "Verfügbar",
-          "Blueprint": "Blaupause",
-          "Full": "Voll",
-          "available": "verfügbar"
+          "Distance": "Entfernung",
+          "tiles": "Kacheln"
         },
         "es": {
-          "Available": "Disponible",
-          "Blueprint": "Plano",
-          "Full": "Lleno",
-          "available": "disponible"
+          "Distance": "Distancia",
+          "tiles": "casillas"
         },
         "fr": {
-          "Available": "Disponible",
-          "Blueprint": "Plan",
-          "Full": "Plein",
-          "available": "disponible"
+          "tiles": "tuiles"
         },
         "it": {
-          "Available": "Disponibili",
-          "Full": "Pieno",
-          "available": "disponibili"
+          "Distance": "Distanza",
+          "tiles": "caselle"
         },
         "pt": {
-          "Available": "Disponível",
-          "Blueprint": "Projeto",
-          "Full": "Cheio",
-          "available": "disponível(eis)"
+          "Distance": "Distância",
+          "tiles": "blocos"
         },
         "ru": {
-          "Available": "Есть",
-          "Blueprint": "Чертёж",
-          "Full": "Полный",
-          "available": "без работы"
+          "Distance": "Расстояние",
+          "tiles": "клетки"
         },
         "sv": {
-          "Available": "Tillgängligt",
-          "Blueprint": "Ritning",
-          "available": "tillgängliga"
+          "Distance": "Distans",
+          "tiles": "rutor"
         },
         "zh": {
-          "Available": "可用专注点数",
-          "Blueprint": "蓝图",
-          "Full": "满载",
-          "available": "可用"
+          "Distance": "剩余距离",
+          "tiles": "格"
         }
       }
     },
-    "DesignerToolkit.BlueprintMove": {
-      "en": "Move",
-      "context": "Title of the Library destination picker.",
-      "de": "Verschieben",
-      "es": "Mover",
-      "fr": "Déplacer",
-      "it": "Sposta",
-      "pt": "Mover",
-      "ru": "Переместить",
-      "sv": "Flytta",
-      "zh": "移动"
-    },
-    "DesignerToolkit.BlueprintMoveTooltip": {
-      "en": "Move to another folder",
-      "context": "Tooltip for moving a blueprint or folder.",
-      "de": "In einen anderen Ordner verschieben",
-      "es": "Mover a otra carpeta",
-      "fr": "Déplacer vers un autre dossier",
-      "it": "Sposta in un’altra cartella",
-      "pt": "Mover para outra pasta",
-      "ru": "Переместить в другую папку",
-      "sv": "Flytta till en annan mapp",
-      "zh": "移动到其他文件夹",
+    "DesignerToolkit.NudgeStepTip": {
+      "en": "How far the fixed preview moves with each press or repeat. Ctrl takes priority when both keys are held.",
+      "context": "Help for the two nudge distances.",
+      "de": "Um wie viele Felder sich die fixierte Vorschau pro Tastendruck oder Wiederholung bewegt. Wenn beide Tasten gedrückt sind, hat Strg Vorrang.",
+      "es": "Distancia que se mueve la vista previa fija con cada pulsación o repetición. Si mantienes pulsadas ambas teclas, Ctrl tiene prioridad.",
+      "fr": "Distance parcourue par l’aperçu figé à chaque pression ou répétition. Si les deux touches sont enfoncées, Ctrl est prioritaire.",
+      "it": "Distanza percorsa dall’anteprima fissa a ogni pressione o ripetizione. Se tieni premuti entrambi i tasti, Ctrl ha la precedenza.",
+      "pt": "Distância que a prévia fixa percorre a cada toque ou repetição. Se as duas teclas estiverem pressionadas, Ctrl terá prioridade.",
+      "ru": "На сколько клеток сдвигается зафиксированный макет при каждом нажатии или повторе. Если зажаты обе клавиши, приоритет у Ctrl.",
+      "sv": "Hur långt den låsta förhandsvisningen flyttas vid varje tryck eller upprepning. Ctrl har företräde om båda tangenterna hålls ned.",
+      "zh": "固定预览后，每次按键或长按时每次重复移动的距离。同时按住两个键时，Ctrl 优先。",
       "references": {
         "de": {
-          "Other": "Sonstige"
+          "Priority": "Priorität"
         },
         "es": {
-          "Other": "Otros"
+          "Priority": "Prioridad"
         },
         "fr": {
-          "Other": "Autre"
+          "Priority": "Priorité"
         },
         "it": {
-          "Other": "Altro"
+          "Priority": "Priorità"
         },
         "pt": {
-          "Other": "Outros"
+          "Priority": "Prioridade"
         },
         "ru": {
-          "Other": "Прочее"
+          "Priority": "Приоритет"
         },
         "sv": {
-          "Other": "Övrigt"
+          "Priority": "Prioritet"
         },
         "zh": {
-          "Other": "其他"
+          "Priority": "优先级"
         }
       }
-    },
-    "DesignerToolkit.BlueprintMoveHere": {
-      "en": "Move here",
-      "context": "Confirm moving to the selected destination folder.",
-      "de": "Hierher verschieben",
-      "es": "Mover aquí",
-      "fr": "Déplacer ici",
-      "it": "Sposta qui",
-      "pt": "Mover para cá",
-      "ru": "Переместить сюда",
-      "sv": "Flytta hit",
-      "zh": "移动到此处"
-    },
-    "DesignerToolkit.BlueprintEarlier": {
-      "en": "Move earlier",
-      "context": "Move one position earlier among folders or blueprints.",
-      "de": "Eine Position nach vorne",
-      "es": "Mover una posición hacia el inicio",
-      "fr": "Déplacer d’un cran vers le début",
-      "it": "Sposta alla posizione precedente",
-      "pt": "Mover para a posição anterior",
-      "ru": "На одну позицию к началу",
-      "sv": "Flytta ett steg mot början",
-      "zh": "向前移动一位"
-    },
-    "DesignerToolkit.BlueprintLater": {
-      "en": "Move later",
-      "context": "Move one position later among folders or blueprints.",
-      "de": "Eine Position nach hinten",
-      "es": "Mover una posición hacia el final",
-      "fr": "Déplacer d’un cran vers la fin",
-      "it": "Sposta alla posizione successiva",
-      "pt": "Mover para a próxima posição",
-      "ru": "На одну позицию к концу",
-      "sv": "Flytta ett steg mot slutet",
-      "zh": "向后移动一位"
-    },
-    "DesignerToolkit.BlueprintMoveFailed": {
-      "en": "Could not move the selected item.",
-      "context": "The game declined a blueprint or folder move.",
-      "de": "Das ausgewählte Element konnte nicht verschoben werden.",
-      "es": "No se pudo mover el elemento seleccionado.",
-      "fr": "Impossible de déplacer l’élément sélectionné.",
-      "it": "Impossibile spostare l’elemento selezionato.",
-      "pt": "Não foi possível mover o item selecionado.",
-      "ru": "Не удалось переместить выбранный элемент.",
-      "sv": "Det gick inte att flytta det markerade objektet.",
-      "zh": "无法移动所选项目。"
     }
   },
-  "keys_needing_translation": 10
+  "keys_needing_translation": 4
 }

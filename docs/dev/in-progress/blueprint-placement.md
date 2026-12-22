@@ -26,7 +26,7 @@ To check this, enable Snap-to-present and select an assembler from the construct
 
 Leave vanilla in control whenever placement requires separate steps, such as setting a lift's base and then its height. Neither nudge mode nor Snap-to-present intervenes in those steps. Preserve vanilla port snapping, height adjustment, confirmation and cancellation. The world's Snap-to-present setting stays unchanged.
 
-A lift included in a blueprint moves with the whole preview. A copied lift pasted at its predetermined height also supports both tools. If the player uses Left Ctrl to enter vanilla height selection for a copied lift, the multi-stage exception applies.
+A lift included in a blueprint moves with the whole preview. A copied lift pasted at its predetermined height also supports both tools. Left Ctrl enters vanilla height selection while the copied lift follows the cursor. Once fixed, the lift keeps its height and Ctrl selects the nudge distance, including between repeats. Releasing the preview restores vanilla lift input.
 
 To check this, place a lift from the construction menu. Set its base, adjust the height, right-click to return to the first step and finish placement without an extra confirmation click. Copy a lift and verify that ordinary paste can snap and nudge it while retaining its height. Repeat with Left Ctrl and verify that vanilla handles height selection. Finally, snap and nudge a blueprint containing a lift and connected conveyors. Check that the entire assembly moves together.
 
@@ -136,7 +136,7 @@ To check this, fix a preview at +5 and nudge the anchor across a cliff onto terr
 
 ## Nudge direction
 
-Each nudge moves the provisional preview one terrain tile along the cardinal direction closest to the requested screen direction. Turning the camera changes the mapping. Rotating or flipping the blueprint leaves the mapping unchanged. Near a diagonal view, keep the current mapping within a small angular tolerance to avoid rapid switching. The first version omits on-screen direction arrows.
+A plain nudge moves the provisional preview one terrain tile along the cardinal direction closest to the requested screen direction. Shift and Ctrl move 4 and 16 tiles by default. The two distances are independent player preferences (1–64 tiles). Either side of the keyboard works. Ctrl takes priority if both are held. Apply the whole offset to the current anchor in one move. Reject a step outside the map instead of shortening it. Turning the camera changes the mapping. Rotating or flipping the blueprint leaves the mapping unchanged. Near a diagonal view, keep the current mapping within a small angular tolerance to avoid rapid switching. The first version omits on-screen direction arrows.
 
 To check this, nudge right, turn the camera a quarter turn and nudge right again. The two steps should follow perpendicular grid axes and both should move toward the right side of the screen. Rotate the blueprint and check that the next rightward nudge follows the same axis as the second.
 
@@ -150,7 +150,7 @@ To check this, rebind nudge left to A and leave the other directions unchanged. 
 
 ## Holding a nudge key
 
-A keypress moves the preview one tile immediately. Holding the key starts repetition after 400 ms at 8 tiles per second, one tile every 125 ms. Releasing the key stops repetition immediately. Discard missed repeats during frame drops so the preview never jumps to catch up. Keep these initial timings as internal constants and tune them during gameplay testing if needed.
+A keypress moves the preview one step immediately. Holding the key starts repetition after 400 ms at 8 steps per second, one step every 125 ms. Read the current modifiers on each step. A modifier change alone leaves the anchor and repeat timer untouched. Releasing the key stops repetition immediately. Discard missed repeats during frame drops so the preview never jumps to catch up. Keep these initial timings as internal constants and tune them during gameplay testing if needed.
 
 Check that a brief tap produces exactly one step. Hold a key while moving a large blueprint and verify that a slow frame causes no burst of extra steps and that no movement continues after release.
 
@@ -234,7 +234,7 @@ To check this, start with a preview at +3 that snaps to +4. Press E where allowe
 
 ## Snap-to-present during nudging
 
-When enabled, Snap-to-present assists cursor movement until provisional placement. The first click fixes the displayed position and suspends snapping without changing the toggle. Each nudge moves the preview exactly one tile. Snapping stays suspended if confirmation fails.
+When enabled, Snap-to-present assists cursor movement until provisional placement. The first click fixes the displayed position and suspends snapping without changing the toggle. Each nudge moves the preview by the selected distance without snapping it to a new target. Snapping stays suspended if confirmation fails.
 
 While the preview is fixed, J still toggles Snap-to-present. The world setting and toolbar button update immediately. The preview stays put. The button's tooltip explains that snapping is temporarily suspended during provisional placement. When the preview follows the cursor again, snapping uses the latest toggle state.
 

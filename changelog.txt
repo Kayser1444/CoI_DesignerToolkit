@@ -1,3 +1,9 @@
+v0.18.0 | 2026-12-22
+
+* Press **Alt+L** to measure between tiles at any angle with the **Ruler**. See X and Y offsets, distance, footprint and midpoints. Drag the yellow line to move the guide or switch tools to keep it visible while building
+* See pipe flow from the side and around tight bends. **Extra direction markers** defaults to **Ghosts** for previews, planned pipes and pipes under construction. Choose **All** to include finished pipes or **None** for the original markings
+* Hold **Shift** or **Ctrl** while nudging a preview to move 4 or 16 tiles at a time. Adjust both distances in **Player preferences**
+
 v0.17.0 | 2026-12-20
 
 * Press **J** to toggle **Snap-to-present** for blueprints and clipboard previews. Line up upgrades with buildings, construction ghosts and transport connections. The magnet fills as more of the layout matches

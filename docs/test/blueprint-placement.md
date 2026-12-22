@@ -73,6 +73,31 @@ a staged blueprint across the previous stage at normal game speed. Check
 that a weak match shows a sliver, a half match fills about half the magnet
 and the fill stays steady while the same items remain aligned.
 
+## Shift and Ctrl steps in 0.17.1
+
+Two runs of `bdt_placement_fixture` passed on 0.8.9 build 638 in the
+paused ATD test 2 world at tick 224779. The log reported the Debug DLL
+timestamp 2026-12-21 19:30:11. The fixture supplied key states to the
+game's shortcuts manager and advanced the repeat deadline directly.
+
+- A plain tap moved one tile. Shift moved four. On a held direction,
+  adding Ctrl moved sixteen tiles and releasing both modifiers moved one.
+- Nudging back with the opposite keys returned the preview to the original
+  anchor and elevation. Snap stayed suspended and no confirmation was queued.
+- A copied lift allowed height selection before and after the lock.
+  A Ctrl nudge moved the fixed lift by sixteen tiles at its copied height.
+
+The offline preference tests also covered 5 and 10 tiles, invalid values,
+Ctrl priority, both sides of the keyboard and independent resets. Both
+builds compiled cleanly. All nine language files matched the 326 exported
+IDs and formatted both step sizes. The live game used English.
+
+For a hands-on check, hold an arrow and change modifiers without releasing
+it. Verify the 400 ms delay, eight steps per second and lack of camera
+drift. Repeat with a rebound direction and check the tooltip after changing
+the player preferences. Check Left Ctrl on a single copied lift both before
+and after fixing its preview.
+
 ## Further gameplay checks
 
 The [placement specification](../dev/in-progress/blueprint-placement.md)

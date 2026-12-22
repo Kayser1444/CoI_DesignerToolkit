@@ -16,6 +16,7 @@ using Mafi.Core.Entities.Blueprints;
 using Mafi.Core.Entities.Static;
 using Mafi.Core.Factory.Lifts;
 using Mafi.Core.GameLoop;
+using Mafi.Core.Prototypes;
 using Mafi.Core.Factory.Transports;
 using Mafi.Unity.InputControl.Factory;
 using Mafi.Core.UiState;
@@ -147,7 +148,7 @@ internal sealed partial class PlacementSession
                 state.Align(ref probe);
                 Require(probe == origin && state.heldMatch == origin, "Match dropped while awaiting sync");
                 state.ReadSurroundings();
-                bool Press(KeyBindings keys)
+                bool Press(KeyBindings keys, KbModifiers extra = KbModifiers.None, bool held = false)
                 {
                     var binding = keys.Primary.IsEmpty ? keys.Secondary : keys.Primary;
                     Require(!binding.IsEmpty, "Unbound placement test control");
@@ -155,11 +156,14 @@ internal sealed partial class PlacementSession
                     var down = input.m_keyDown;
                     var up = input.m_keyUp;
                     var modifiers = input.m_modifiersOn;
+                    var previousKeys = input.m_keysOn;
                     try
                     {
-                        input.m_keyDown = binding.Key;
+                        input.m_keysOn = default;
+                        input.m_keysOn.Add(binding.Key);
+                        input.m_keyDown = held ? KeyCode.None : binding.Key;
                         input.m_keyUp = KeyCode.None;
-                        input.m_modifiersOn = binding.Modifiers;
+                        input.m_modifiersOn = binding.Modifiers | extra;
                         return placer.InputUpdate();
                     }
                     finally
@@ -167,6 +171,7 @@ internal sealed partial class PlacementSession
                         input.m_keyDown = down;
                         input.m_keyUp = up;
                         input.m_modifiersOn = modifiers;
+                        input.m_keysOn = previousKeys;
                     }
                 }
                 var drag = placer.m_dragPlacementHelper;
@@ -191,6 +196,25 @@ internal sealed partial class PlacementSession
                 Require(Math.Abs(step.X) + Math.Abs(step.Y) == 1 && step.Z == 0, "One tile at absolute height");
                 Require(Press(HotkeysRegistry.NudgeLeft) && placer.m_helper.Transform.Position == origin,
                     "Opposite nudge binding");
+
+                int shift = DesignerToolkitSettings.NudgeShiftStep;
+                int ctrl = DesignerToolkitSettings.NudgeCtrlStep;
+                bool right = placer.m_terrainCursor.TerrainManager.IsValidCoord((origin + step * (shift + ctrl + 1)).Xy);
+                var along = right ? HotkeysRegistry.NudgeRight : HotkeysRegistry.NudgeLeft;
+                var back = right ? HotkeysRegistry.NudgeLeft : HotkeysRegistry.NudgeRight;
+                var unit = step * (right ? 1 : -1);
+                Require(Press(along, KbModifiers.LeftShift) && placer.getHeightAnchorPosition() == origin + unit * shift,
+                    "Shift nudge");
+                state.nextStep = 0;
+                Require(Press(along, KbModifiers.RightCtrl | KbModifiers.LeftShift, held: true)
+                    && placer.getHeightAnchorPosition() == origin + unit * (shift + ctrl), "Ctrl priority during repeat");
+                state.nextStep = 0;
+                Require(Press(along, held: true) && placer.getHeightAnchorPosition() == origin + unit * (shift + ctrl + 1),
+                    "Release modifiers during repeat");
+                Require(Press(back, KbModifiers.LeftCtrl) && Press(back, KbModifiers.RightShift) && Press(back)
+                    && placer.getHeightAnchorPosition() == origin && !state.Searching && state.repeat == null,
+                    "Modified nudges changed snap, height or confirmation");
+                log.Info($"Nudge steps 1/{shift}/{ctrl}, held modifier changes and reverse movement passed.");
                 state.Move(1, 0, 0);
                 Require(placer.getHeightAnchorPosition() == origin.AddX(1), "Nudge lock");
                 Require(Press(HotkeysRegistry.SnapToPresent) && !DesignerToolkitSettings.SnapToPresent,
@@ -314,6 +338,20 @@ internal sealed partial class PlacementSession
                 state.UpdateSummary();
                 Require(state.connected.Count == 1, "Expected one external connection");
                 log.Info("Transport endpoint alignment and connection checks passed.");
+                var lift = resolver.Resolve<ProtosDb>().All<LiftProto>().First();
+                data.Clear();
+                data.Add(new EntityConfigData(lift, context) { Transform = target.Transform });
+                Copy();
+                Require(state.SingleLift && state.Eligible && AllowLiftInput(placer.m_liftPlacementHelper),
+                    "Copied lift must allow vanilla height selection before pinning");
+                state.Pin();
+                var liftOrigin = placer.getHeightAnchorPosition();
+                Require(!AllowLiftInput(placer.m_liftPlacementHelper) && Press(along, KbModifiers.LeftCtrl)
+                    && placer.getHeightAnchorPosition() == liftOrigin + unit * ctrl && state.locked && state.CanSnap,
+                    "Ctrl nudge on a fixed-height lift");
+                state.ToggleNudge();
+                Require(AllowLiftInput(placer.m_liftPlacementHelper), "Lift input not restored");
+                log.Info("Fixed-height lift Ctrl nudge and release passed.");
                 Require(placer.m_ongoingCmds.IsEmpty, "Unexpected placement command");
                 log.Info("Menu, single copy, exact and nearby snap, validation, nudge, rotation and history passed.");
             }

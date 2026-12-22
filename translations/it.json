@@ -1,7 +1,19 @@
 [
   [
     "DesignerToolkit.NudgeModeTip",
-    "Posizionamento preciso. Fai clic per fissare l’anteprima, regolala con i tasti di spostamento e fai di nuovo clic per posizionarla. Clic destro o Esc per uscire."
+    "Posizionamento preciso. Fai clic per fissare l’anteprima. Usa i tasti di spostamento per muoverla di una casella o tieni premuto Maiusc (×{0}) o Ctrl (×{1}). Fai clic per posizionarla. Clic destro o Esc per uscire."
+  ],
+  [
+    "DesignerToolkit.NudgeShiftStep",
+    "Spostamento con Maiusc (caselle)"
+  ],
+  [
+    "DesignerToolkit.NudgeCtrlStep",
+    "Spostamento con Ctrl (caselle)"
+  ],
+  [
+    "DesignerToolkit.NudgeStepTip",
+    "Distanza percorsa dall’anteprima fissa a ogni pressione o ripetizione. Se tieni premuti entrambi i tasti, Ctrl ha la precedenza."
   ],
   [
     "DesignerToolkit.CheckingPlacement",
@@ -272,6 +284,26 @@
     "Abilita la costruzione di trasporti in stile Aggiornamento 1, consentendo ai trasporti di girare e salire/scendere sullo stesso tile (rendendo possibile costruire direttamente nastri inclinati curvi)."
   ],
   [
+    "DesignerToolkit.SettingsExtraDirectionMarkers",
+    "Frecce direzionali aggiuntive"
+  ],
+  [
+    "DesignerToolkit.SettingsExtraDirectionMarkersDescription",
+    "Scegli «In progetto» per le anteprime e i tubi pianificati o in costruzione. «Tutti» aggiunge le frecce anche ai tubi completati. «Nessuno» mantiene i contrassegni originali."
+  ],
+  [
+    "DesignerToolkit.SettingsMarkersNone",
+    "Nessuno"
+  ],
+  [
+    "DesignerToolkit.SettingsMarkersGhosts",
+    "In progetto"
+  ],
+  [
+    "DesignerToolkit.SettingsMarkersAll",
+    "Tutti"
+  ],
+  [
     "DesignerToolkit.SettingsPreColorPipes",
     "Precolora i tubi"
   ],
@@ -390,6 +422,30 @@
   [
     "DesignerToolkit.SettingsGlobalHotkeyTooltip",
     "Questa combinazione di tasti è registrata con il sistema di controllo del gioco e può essere configurata nelle Impostazioni Vanilla | Menù controlli."
+  ],
+  [
+    "DesignerToolkit.RulerDraw",
+    "Trascina da una casella all’altra per misurare."
+  ],
+  [
+    "DesignerToolkit.RulerEdit",
+    "Trascina un’estremità per regolare la lunghezza. Trascina la linea gialla per spostarla. Clic destro per cancellarla."
+  ],
+  [
+    "DesignerToolkit.RulerDistance",
+    "Lunghezza {0} caselle"
+  ],
+  [
+    "DesignerToolkit.RulerFootprint",
+    "Ingombro {0} × {1} caselle"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_Ruler__label",
+    "Righello"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_Ruler__tooltip",
+    "Misura la distanza tra caselle e mantieni visibile la guida durante la costruzione"
   ],
   [
     "DesignerToolkit.Kb_Bdt_TransportCleanup__label",

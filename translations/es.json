@@ -1,7 +1,19 @@
 [
   [
     "DesignerToolkit.NudgeModeTip",
-    "Ajuste preciso. Haz clic para fijar la vista previa, ajústala con las teclas de desplazamiento y vuelve a hacer clic para colocarla. Clic derecho o Esc para salir."
+    "Ajuste preciso. Haz clic para fijar la vista previa. Usa las teclas de desplazamiento para moverla una casilla o mantén pulsada Mayús (×{0}) o Ctrl (×{1}). Haz clic para colocarla. Clic derecho o Esc para salir."
+  ],
+  [
+    "DesignerToolkit.NudgeShiftStep",
+    "Desplazamiento con Mayús (casillas)"
+  ],
+  [
+    "DesignerToolkit.NudgeCtrlStep",
+    "Desplazamiento con Ctrl (casillas)"
+  ],
+  [
+    "DesignerToolkit.NudgeStepTip",
+    "Distancia que se mueve la vista previa fija con cada pulsación o repetición. Si mantienes pulsadas ambas teclas, Ctrl tiene prioridad."
   ],
   [
     "DesignerToolkit.CheckingPlacement",
@@ -272,6 +284,26 @@
     "Activa la construcción de transportes al estilo de la Actualización 1, permitiendo que los transportes giren y suban/bajen en la misma casilla (posibilitando construir cintas inclinadas curvas directamente)."
   ],
   [
+    "DesignerToolkit.SettingsExtraDirectionMarkers",
+    "Flechas de dirección adicionales"
+  ],
+  [
+    "DesignerToolkit.SettingsExtraDirectionMarkersDescription",
+    "Elige «En proyecto» para las vistas previas y las tuberías planificadas o en construcción. «Todas» añade flechas también a las tuberías terminadas. «Ninguna» conserva las marcas originales."
+  ],
+  [
+    "DesignerToolkit.SettingsMarkersNone",
+    "Ninguna"
+  ],
+  [
+    "DesignerToolkit.SettingsMarkersGhosts",
+    "En proyecto"
+  ],
+  [
+    "DesignerToolkit.SettingsMarkersAll",
+    "Todas"
+  ],
+  [
     "DesignerToolkit.SettingsPreColorPipes",
     "Precolorear tuberías"
   ],
@@ -390,6 +422,30 @@
   [
     "DesignerToolkit.SettingsGlobalHotkeyTooltip",
     "Esta combinación de teclas está registrada en el sistema de controles del juego y se puede configurar en Configuración básica | Menú de controles."
+  ],
+  [
+    "DesignerToolkit.RulerDraw",
+    "Arrastra entre casillas para medir."
+  ],
+  [
+    "DesignerToolkit.RulerEdit",
+    "Arrastra un extremo para ajustar la longitud. Arrastra la línea amarilla para moverla. Haz clic derecho para borrarla."
+  ],
+  [
+    "DesignerToolkit.RulerDistance",
+    "Longitud {0} casillas"
+  ],
+  [
+    "DesignerToolkit.RulerFootprint",
+    "Área {0} × {1} casillas"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_Ruler__label",
+    "Regla"
+  ],
+  [
+    "DesignerToolkit.Kb_Bdt_Ruler__tooltip",
+    "Mide entre casillas y mantén la guía visible al construir"
   ],
   [
     "DesignerToolkit.Kb_Bdt_TransportCleanup__label",

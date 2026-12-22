@@ -46,6 +46,8 @@ public static partial class Program
     private static void Run(string mod)
     {
         PlacementContracts(mod);
+        PipeDirectionContracts(mod);
+        RulerContracts(mod);
         TransportCleanupContracts(mod);
         BlueprintFolderPlacementContracts(mod);
         BlueprintDimensionContracts(mod);

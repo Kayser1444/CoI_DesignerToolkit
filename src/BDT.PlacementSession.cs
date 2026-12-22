@@ -20,6 +20,8 @@ using Mafi.Unity.UiToolkit.Component;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using Keys = CoIDesignerToolkit.HotkeysRegistry;
+using Settings = CoIDesignerToolkit.DesignerToolkitSettings;
+using LiftPlacementHelper = Mafi.Unity.Ui.Controllers.LayoutEntityPlacing.LiftPlacementHelper;
 using Placer = Mafi.Unity.Ui.Controllers.LayoutEntityPlacing.StaticEntityMassPlacer;
 
 namespace CoIDesignerToolkit;
@@ -36,6 +38,7 @@ internal sealed partial class PlacementSession
     private TileTransform fixedPose;
     private int direction = -1, cardinal = -1;
     private float nextStep;
+    private int shownShiftStep, shownCtrlStep;
     private bool? repeat;
 
     internal static void ApplyPatches(Harmony h)
@@ -56,6 +59,8 @@ internal sealed partial class PlacementSession
         h.Patch(AccessTools.DeclaredMethod(typeof(Placer), nameof(Placer.InputUpdate)),
             prefix: Patch(nameof(InputPrefix)), postfix: Patch(nameof(InputPostfix)),
             transpiler: Patch(nameof(KeepConfirmationModifier)));
+        h.Patch(AccessTools.DeclaredMethod(typeof(LiftPlacementHelper), nameof(LiftPlacementHelper.InputUpdate)),
+            prefix: Patch(nameof(AllowLiftInput)));
         h.Patch(AccessTools.DeclaredMethod(typeof(Placer.DragPlacementHelper), "canDrag"),
             postfix: Patch(nameof(AllowDrag)));
         h.Patch(AccessTools.DeclaredMethod(typeof(OrbitalCameraModel), "processKeyboardAndEdgePan"),
@@ -89,7 +94,7 @@ internal sealed partial class PlacementSession
         p = placer;
         // Construct the item directly to keep live key rebinding on both 0.8.8 and 0.8.9.
         nudge = new ToolboxItem(() => Keys.NudgeMode, "Assets/Unity/UserInterface/Toolbar/Move128.png", ToggleNudge);
-        p.m_toolbox.addEntry(nudge, BdtLocalization.NudgeModeTip.AsFormatted);
+        p.m_toolbox.addEntry(nudge, null);
         p.m_toolbox.SetEntryVisible(nudge, false);
         CreateSummary();
         CreateSnapButton();
@@ -186,6 +191,13 @@ internal sealed partial class PlacementSession
     }
 
     private bool SingleLift => p.m_entityPreviews.Count == 1 && p.m_entityPreviews.First.Key.EntityProto is LiftProto;
+    private bool SelectingLiftHeight => !locked && SingleLift && Input.GetKey(KeyCode.LeftControl);
+
+    // Vanilla polls Left Ctrl even between nudges. A fixed lift must keep its copied height
+    // and anchor until the player releases the preview.
+    private static bool AllowLiftInput(LiftPlacementHelper __instance) =>
+        s_active is not { locked: true } s || s.p.m_liftPlacementHelper != __instance;
+
     private bool Eligible => p.IsActive && !p.m_isInRemovalMode && p.m_entityPreviews.IsNotEmpty
         && p.m_placementPhase == EntityPlacementPhase.FirstAndFinal && !(SingleLift && p.m_isNonCopiedPlacement);
 
@@ -193,6 +205,12 @@ internal sealed partial class PlacementSession
     {
         bool visible = Eligible;
         if (visible != nudge.IsVisible()) p.m_toolbox.SetEntryVisible(nudge, visible);
+        if (visible && (shownShiftStep != Settings.NudgeShiftStep || shownCtrlStep != Settings.NudgeCtrlStep))
+        {
+            shownShiftStep = Settings.NudgeShiftStep;
+            shownCtrlStep = Settings.NudgeCtrlStep;
+            nudge.Tooltip(BdtLocalization.NudgeModeTip.Format(shownShiftStep.ToString(), shownCtrlStep.ToString()));
+        }
         nudge.Selected(enabled && visible);
         RefreshSnap();
     }
@@ -225,7 +243,7 @@ internal sealed partial class PlacementSession
     private static bool InputPrefix(Placer __instance, ref bool __result)
     {
         if (s_active is not { } s || s.p != __instance || !s.Eligible || __instance.m_ongoingCmds.IsNotEmpty) return true;
-        if (s.SingleLift && Input.GetKey(KeyCode.LeftControl))
+        if (s.SelectingLiftHeight)
         {
             if (s.enabled) s.ToggleNudge();
             s.heldMatch = s.lastRaw = null;
@@ -366,7 +384,8 @@ internal sealed partial class PlacementSession
         }
         cardinal = PlacementRules.Cardinal(p.m_cameraController.EyeDirectionEulerAngles.y, cardinal);
         int axis = (direction + cardinal) & 3;
-        Move(axis == 1 ? 1 : axis == 3 ? -1 : 0, axis == 0 ? 1 : axis == 2 ? -1 : 0, 0);
+        int step = PlacementRules.NudgeStep(p.m_shortcutsManager.m_modifiersOn);
+        Move(axis == 1 ? step : axis == 3 ? -step : 0, axis == 0 ? step : axis == 2 ? -step : 0, 0);
         return true;
     }
 
