@@ -2,7 +2,7 @@
 
 This private changelog tracks in-progress and alpha changes for maintainers and testers. Public release notes still live in `changelog.txt` and are updated only when packaging or releasing.
 
-## v0.18.1 [unreleased]
+## v0.18.1 [packaged]
 
 - Keep multiple rulers visible while building. Hover to highlight a ruler and read its measurements. At crossings, prefer endpoints, then the closest line, then the newest ruler. Right-click removes one ruler and Shift + right-click clears all. Canceling a drag preserves existing guides.
 - Add **Ruler numbers** to Player preferences. Show center-to-center measurements or include both end tiles. Diagonal rulers show both offsets and the diagonal, while straight rulers show one value. Numbers are off by default.
