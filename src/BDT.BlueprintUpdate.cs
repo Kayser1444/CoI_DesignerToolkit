@@ -103,6 +103,21 @@ internal static class BlueprintUpdater
         object host = GameApiCompat.GetBlueprintLibraryHost(window);
         IBlueprintsFolder folder = GameApiCompat.GetCurrentFolder(host);
 
+        var update = PrepareUpdate(window.BlueprintsLibrary, folder, blueprint);
+        blueprintCreationController.ActivateForSelection((items, surfaces, decals) =>
+        {
+            var replacement = update(items, surfaces, decals);
+            if (replacement.HasValue)
+                GameApiCompat.SetNewBlueprintItem(window, replacement.As<IBlueprintItem>());
+            GameApiCompat.ActivateBlueprintController(window);
+        });
+    }
+
+    internal delegate Option<IBlueprint> UpdateSelection(ImmutableArray<EntityConfigData> items,
+        ImmutableArray<TileSurfaceCopyPasteData> surfaces, ImmutableArray<TileSurfaceCopyPasteData> decals);
+
+    internal static UpdateSelection PrepareUpdate(BlueprintsLibrary library, IBlueprintsFolder folder, IBlueprint blueprint)
+    {
         // Capture metadata before the selection tool deactivates the window.
         string name = blueprint.Name;
         string desc = blueprint.Desc;
@@ -120,32 +135,21 @@ internal static class BlueprintUpdater
             }
         }
 
-        blueprintCreationController.ActivateForSelection(
-            (ImmutableArray<EntityConfigData> items,
-             ImmutableArray<TileSurfaceCopyPasteData> surfaces,
-             ImmutableArray<TileSurfaceCopyPasteData> decals) =>
+        return (items, surfaces, decals) =>
+        {
+            library.DeleteItem(folder, blueprint);
+            var replacement = library.AddBlueprint(folder, items, surfaces, decals);
+            if (replacement.HasValue)
             {
-                window.BlueprintsLibrary.DeleteItem(folder, blueprint);
-                Option<IBlueprint> newBpOpt = window.BlueprintsLibrary.AddBlueprint(folder, items, surfaces, decals);
-
-                if (newBpOpt.HasValue)
-                {
-                    IBlueprint newBp = newBpOpt.Value;
-                    window.BlueprintsLibrary.RenameItem(newBp, name);
-                    window.BlueprintsLibrary.SetDescription(newBp, desc);
-                    window.BlueprintsLibrary.SetOverlapDeltas(newBp, overlapX, overlapY);
-
-                    // Reorder to the original slot. TryReorderItem's newIndex addresses a combined
-                    // list of [all folders, then all blueprints] in the parent folder.
-                    if (bpIndex >= 0)
-                        window.BlueprintsLibrary.TryReorderItem(newBp, folder, folder.Folders.Count + bpIndex);
-
-                    // Signal the window to auto-select the new blueprint on re-activation,
-                    // which drives a Detail panel refresh.
-                    GameApiCompat.SetNewBlueprintItem(window, newBpOpt.As<IBlueprintItem>());
-                }
-
-                GameApiCompat.ActivateBlueprintController(window);
-            });
+                var item = replacement.Value;
+                library.RenameItem(item, name);
+                library.SetDescription(item, desc);
+                library.SetOverlapDeltas(item, overlapX, overlapY);
+                // Reorder uses a combined list of folders followed by blueprints.
+                if (bpIndex >= 0)
+                    library.TryReorderItem(item, folder, folder.Folders.Count + bpIndex);
+            }
+            return replacement;
+        };
     }
 }

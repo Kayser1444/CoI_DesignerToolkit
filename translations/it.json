@@ -424,12 +424,28 @@
     "Questa combinazione di tasti è registrata con il sistema di controllo del gioco e può essere configurata nelle Impostazioni Vanilla | Menù controlli."
   ],
   [
+    "DesignerToolkit.RulerNumbers",
+    "Valori del righello"
+  ],
+  [
+    "DesignerToolkit.RulerNumbersDescription",
+    "Misura tra i centri delle caselle o includi entrambe le caselle alle estremità. In tal caso la diagonale copre tutta la superficie."
+  ],
+  [
+    "DesignerToolkit.RulerCenter",
+    "Da centro a centro"
+  ],
+  [
+    "DesignerToolkit.RulerInclusive",
+    "Includi le caselle estreme"
+  ],
+  [
     "DesignerToolkit.RulerDraw",
     "Trascina da una casella all’altra per misurare."
   ],
   [
     "DesignerToolkit.RulerEdit",
-    "Trascina un’estremità per regolare la lunghezza. Trascina la linea gialla per spostarla. Clic destro per cancellarla."
+    "Trascina altrove per aggiungere un righello. Clic destro per rimuoverne uno. Maiusc + clic destro per rimuoverli tutti."
   ],
   [
     "DesignerToolkit.RulerDistance",

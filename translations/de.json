@@ -424,12 +424,28 @@
     "Diese Tastenkombination ist im Steuersystem des Spiels registriert und kann in den Vanilla-Einstellungen | konfiguriert werden Menü „Steuerung“."
   ],
   [
+    "DesignerToolkit.RulerNumbers",
+    "Linealwerte"
+  ],
+  [
+    "DesignerToolkit.RulerNumbersDescription",
+    "Zwischen Feldmitten messen oder beide Endfelder mitzählen. Dann verläuft die Diagonale über die gesamte Fläche."
+  ],
+  [
+    "DesignerToolkit.RulerCenter",
+    "Mitte zu Mitte"
+  ],
+  [
+    "DesignerToolkit.RulerInclusive",
+    "Endfelder mitzählen"
+  ],
+  [
     "DesignerToolkit.RulerDraw",
     "Ziehe von Feld zu Feld, um zu messen."
   ],
   [
     "DesignerToolkit.RulerEdit",
-    "Ziehe an einem Ende, um die Länge zu ändern. Ziehe an der gelben Linie, um sie zu verschieben. Rechtsklick zum Entfernen."
+    "Zum Hinzufügen an anderer Stelle ziehen. Rechtsklick entfernt ein Lineal. Umschalt + Rechtsklick entfernt alle."
   ],
   [
     "DesignerToolkit.RulerDistance",

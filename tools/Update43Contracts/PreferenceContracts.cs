@@ -94,6 +94,16 @@ public static partial class Program
         Reset(player, ctrl);
         Check(!Changed(player) && Step(KbModifiers.LeftCtrl) == 16, "restore default nudge distances");
         Console.WriteLine("PASS: nudge modifiers, custom distances and player preference resets.");
+        var lengths = Item("ruler_numbers");
+        int Mode() => (int)Call("ValueOnPage", player, lengths);
+        Check(Mode() == 0, "ruler numbers default off");
+        foreach (int choice in new[] { 1, 2 })
+        {
+            Call("Apply", player, lengths, choice);
+            Check(Mode() == choice && Changed(player) && !Changed(world) && !Changed(defaults), "player ruler numbers");
+        }
+        Reset(player, lengths);
+        Check(Mode() == 0 && !Changed(player), "reset ruler numbers");
         var indicator = Item("material_indicator");
         Call("Apply", player, indicator, false);
         Check(Changed(player) && !Changed(world) && !Changed(defaults), "checkbox affects only its own tab");

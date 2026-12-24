@@ -139,7 +139,13 @@ is included by mistake, I intend to correct it promptly upon discovery or notice
     </AssemblyAttribute>
   </ItemGroup>
 
-  <ItemGroup>
+  <!-- Opt in only for the disposable, paused regression world. -->
+  <PropertyGroup Condition="'$(BdtRegression)' == 'true' and '$(Configuration)' == 'Debug'">
+    <DefineConstants>$(DefineConstants);BDT_REGRESSION</DefineConstants>
+    <SkipModDeployment>true</SkipModDeployment>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(BdtRegression)' == 'true' and '$(Configuration)' == 'Debug'">
+    <Compile Include="tools\Regression\*.cs" />
   </ItemGroup>
 
   <Import Project="external\CoI_AutoHelpers\build\CoI.Compatibility.targets" />

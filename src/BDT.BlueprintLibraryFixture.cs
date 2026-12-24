@@ -67,7 +67,7 @@ internal sealed class BlueprintLibraryFixture
         if (!ok) throw new InvalidOperationException(error);
     }
 
-    private IEnumerator<int> Exercise(bool capture)
+    internal IEnumerator<int> Exercise(bool capture)
     {
         var controller = m_resolver.Resolve<BlueprintsWindow.Controller>();
         Check(!controller.IsActive && !controller.Context.InputManager.ActiveControllers.Any(c => c.Config.Group == ControllerGroup.Tool),
@@ -205,6 +205,12 @@ internal sealed class BlueprintLibraryFixture
             var section = SingleControl<BlueprintSizeSection>(tab.m_blueprintDetail.AllChildren);
             Check(previous == null || section == previous, "Building dimensions were replaced on reselection.");
             previous = section;
+            var operations = tab.m_blueprintDetail.AllChildren.OfType<Column>().Single(c =>
+                c.AllChildren.FirstOrDefault() is Label label
+                && label.GetText().Value == BdtLocalization.BlueprintOperationalCost.TranslatedString);
+            var workerTile = operations.AllChildren.OfType<Row>().Single().AllChildren.OfType<Column>().First();
+            Check(farm.Costs.Workers > 0 && workerTile.AllChildren.OfType<Label>().Single().GetText().Value
+                == farm.Costs.Workers.ToString(), "Operational worker count changed on selection.");
             CheckDimensions(tab.m_blueprintDetail.AllChildren, rotation == Rotation90.Deg90 ? size.Y : size.X,
                 rotation == Rotation90.Deg90 ? size.X : size.Y, size.Z - farm.Layout.LayoutMinHeight.Value);
         }

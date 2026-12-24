@@ -2,7 +2,14 @@
 
 This private changelog tracks in-progress and alpha changes for maintainers and testers. Public release notes still live in `changelog.txt` and are updated only when packaging or releasing.
 
-## v0.18.0 [packaged]
+## v0.18.1 [unreleased]
+
+- Keep multiple rulers visible while building. Hover to highlight a ruler and read its measurements. At crossings, prefer endpoints, then the closest line, then the newest ruler. Right-click removes one ruler and Shift + right-click clears all. Canceling a drag preserves existing guides.
+- Add **Ruler numbers** to Player preferences. Show center-to-center measurements or include both end tiles. Diagonal rulers show both offsets and the diagonal, while straight rulers show one value. Numbers are off by default.
+- Cover ruler labels, selection, editing and removal in the automated gameplay suite. Verify the tested candidate before packaging and record the ZIP hash for handoff.
+- Keep the 0.8.9 wiki export tooling separate from the playable mod and update the ruler guide.
+
+## v0.18.0 [released]
 
 - Add **Ruler** (Alt+L). Drag between tile centres at any angle to see X and Y offsets, straight-line distance, the inclusive footprint and midpoint marks. Resize either end, drag the yellow line to move the guide or leave it visible while building.
 - Add **Extra direction markers** to Player preferences. **Ghosts** (default) doubles the top and bottom markings and replaces side stripes with staggered chevrons on previews, planned pipes and pipes under construction. **All** includes finished pipes. **None** keeps the original markings. Each group retains the pipe tier’s chevron count.

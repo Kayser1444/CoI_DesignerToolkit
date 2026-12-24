@@ -424,12 +424,28 @@
     "Denna nyckelbindning är registrerad med spelets kontrollsystem och kan konfigureras i Vanilla Settings | Kontrollmenyn."
   ],
   [
+    "DesignerToolkit.RulerNumbers",
+    "Linjalens siffror"
+  ],
+  [
+    "DesignerToolkit.RulerNumbersDescription",
+    "Mät mellan rutornas mittpunkter eller räkna med båda ändrutorna. Då mäts diagonalen över hela ytan."
+  ],
+  [
+    "DesignerToolkit.RulerCenter",
+    "Mitt till mitt"
+  ],
+  [
+    "DesignerToolkit.RulerInclusive",
+    "Inkludera ändrutorna"
+  ],
+  [
     "DesignerToolkit.RulerDraw",
     "Dra mellan rutor för att mäta."
   ],
   [
     "DesignerToolkit.RulerEdit",
-    "Dra i en ände för att ändra längden. Dra i den gula linjen för att flytta den. Högerklicka för att ta bort linjen."
+    "Dra på en ledig plats för att lägga till. Högerklicka på en linjal för att ta bort den. Skift + högerklick tar bort alla."
   ],
   [
     "DesignerToolkit.RulerDistance",

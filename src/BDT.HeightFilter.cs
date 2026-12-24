@@ -38,7 +38,7 @@ namespace CoIDesignerToolkit
     /// Implements the height filter rendering system, allowing players to step down the rendering of transports,
     /// transport pillars, and layout entities from levels 0 (underground only) to 6 (all).
     /// </summary>
-    internal sealed class HeightFilter : IDisposable
+    internal sealed partial class HeightFilter : IDisposable
     {
         private static readonly ModLogger s_log = new ModLogger("BDT.HeightFilter");
         private static HeightFilter? s_instance;

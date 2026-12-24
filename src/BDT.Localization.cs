@@ -263,10 +263,18 @@ internal static class BdtLocalization
     // KbAttribute creates these IDs from the control ID. Keep them as static
     // LocStr fields so the translation exporter and late rebind pass discover
     // the same keys that the vanilla controls screen uses.
+    public static readonly LocStr RulerNumbers =
+        Loc.Str("DesignerToolkit.RulerNumbers", "Ruler numbers", "Ruler number display preference.");
+    public static readonly LocStr RulerNumbersDescription =
+        Loc.Str("DesignerToolkit.RulerNumbersDescription", "Measure between tile centers or include both endpoint tiles. The inclusive diagonal spans the full footprint.", "Ruler number display preference.");
+    public static readonly LocStr RulerCenter =
+        Loc.Str("DesignerToolkit.RulerCenter", "Center-to-center", "Ruler number display preference.");
+    public static readonly LocStr RulerInclusive =
+        Loc.Str("DesignerToolkit.RulerInclusive", "Include both end tiles", "Ruler number display preference.");
     public static LocStr RulerDraw =
         Loc.Str("DesignerToolkit.RulerDraw", "Drag between tiles to measure.", "Ruler prompt before a measurement.");
     public static LocStr RulerEdit =
-        Loc.Str("DesignerToolkit.RulerEdit", "Drag an end to resize. Drag the yellow line to move. Right-click to clear.", "The ruler remains visible when switching tools.");
+        Loc.Str("DesignerToolkit.RulerEdit", "Drag elsewhere to add. Right-click a ruler to remove it. Shift + right-click clears all.", "The ruler remains visible when switching tools.");
     public static LocStr1 RulerDistance =
         Loc.Str1("DesignerToolkit.RulerDistance", "Length {0} tiles", "Horizontal distance between tile centres. {0} is the length.");
     public static LocStr2 RulerFootprint =

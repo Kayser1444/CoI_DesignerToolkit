@@ -271,6 +271,12 @@ public sealed class DesignerToolkitMod : IMod, IDisposable
         PillarCleanup.CaptureSession = pillarCleanup;
         m_redundantPillarTool = CreatePillarTool(forcePointRemoval: false);
         m_forcePillarTool = CreatePillarTool(forcePointRemoval: true);
+#if BDT_REGRESSION
+        m_gameLoopEvents.RegisterRendererInitState(this, () =>
+            resolver.Resolve<GameConsoleCommandsExecutor>().ScanObjectForConsoleCommands(
+                new RegressionFixture(resolver, m_rulerTool, m_transportCleanupTool, m_redundantPillarTool,
+                    m_forcePillarTool), ignoreDuplicates: false));
+#endif
 
         PillarRemovalTool CreatePillarTool(bool forcePointRemoval) => new(pillarCleanup, forcePointRemoval,
             resolver.Resolve<ToolbarHud>(), resolver.Resolve<UiContext>(), resolver.Resolve<CursorPickingManager>(),

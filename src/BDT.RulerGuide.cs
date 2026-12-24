@@ -20,11 +20,11 @@ namespace CoIDesignerToolkit;
 /// <summary>CoI terrain outlines follow terrain changes and the ocean surface, even while the ruler is parked.</summary>
 internal sealed class RulerGuide : IDisposable
 {
-    private static readonly Color Line = new(1f, .79f, .18f);
-    private static readonly Color Axis = new(.28f, .82f, .98f, .83f);
+    internal static readonly Color Line = new(1f, .79f, .18f);
+    internal static readonly Color Axis = new(.28f, .82f, .98f, .83f);
     private static readonly Color Handle = new(.95f, .98f, 1f);
     private readonly Lyst<Vector2f> m_points = new(4);
-    private readonly TerrainAreaOutlineRenderer m_line, m_xAxis, m_yAxis, m_start, m_end, m_middle, m_xTick, m_yTick, m_hover;
+    private readonly TerrainAreaOutlineRenderer m_line, m_xAxis, m_yAxis, m_start, m_end, m_middle, m_xTick, m_yTick;
 
     internal RulerGuide(DependencyResolver resolver)
     {
@@ -43,18 +43,26 @@ internal sealed class RulerGuide : IDisposable
         m_middle = Outline(.2f);
         m_xTick = Outline(.16f);
         m_yTick = Outline(.16f);
-        m_hover = Outline(.15f);
     }
 
-    internal void Hover(Tile2i? tile)
-    {
-        if (tile.HasValue) Box(m_hover, tile.Value, Axis);
-        else m_hover.Hide();
-    }
+    internal RulerSpan Span { get; set; }
+    internal static readonly Color Highlight = new(.25f, 1f, .55f);
 
-    internal void Draw(RulerSpan span)
+    // The preview can differ from the committed span until the mouse is released.
+    internal RulerSpan VisibleSpan { get; private set; }
+    internal Color VisibleColor { get; private set; }
+    internal bool Inclusive;
+    internal string? LengthText, XText, YText;
+
+    internal void Draw(RulerSpan span, bool selected = false)
     {
-        Box(m_start, span.Start, Handle);
+        var line = selected ? Highlight : Line;
+        VisibleColor = line;
+        if (span.X != VisibleSpan.X || span.Y != VisibleSpan.Y)
+            LengthText = XText = YText = null;
+        VisibleSpan = span;
+        var handle = selected ? Highlight : Handle;
+        Box(m_start, span.Start, handle);
         if (span.Start == span.End)
         {
             m_end.Hide();
@@ -63,9 +71,9 @@ internal sealed class RulerGuide : IDisposable
         }
         else
         {
-            Box(m_end, span.End, Handle);
-            Segment(m_line, span.Start, span.End, Line);
-            Diamond(m_middle, span.Midpoint, Line);
+            Box(m_end, span.End, handle);
+            Segment(m_line, span.Start, span.End, line);
+            Diamond(m_middle, span.Midpoint, line);
         }
 
         if (span.X > 0 && span.Y > 0)
@@ -102,19 +110,6 @@ internal sealed class RulerGuide : IDisposable
         outline.SetArea(m_points.BackingArrayAsSlice, color);
     }
 
-    internal void Clear()
-    {
-        m_line.ClearArea();
-        m_xAxis.ClearArea();
-        m_yAxis.ClearArea();
-        m_start.ClearArea();
-        m_end.ClearArea();
-        m_middle.ClearArea();
-        m_xTick.ClearArea();
-        m_yTick.ClearArea();
-        m_hover.ClearArea();
-    }
-
     public void Dispose()
     {
         m_line.Dispose();
@@ -125,6 +120,5 @@ internal sealed class RulerGuide : IDisposable
         m_middle.Dispose();
         m_xTick.Dispose();
         m_yTick.Dispose();
-        m_hover.Dispose();
     }
 }

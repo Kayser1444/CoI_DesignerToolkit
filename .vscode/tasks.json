@@ -2,6 +2,22 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "Check DesignerToolkit (offline and in game)",
+      "type": "process",
+      "command": "pwsh",
+      "args": ["-NoProfile", "-File", "${workspaceFolder}/tools/test-release.ps1"],
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Check DesignerToolkit (offline)",
+      "type": "process",
+      "command": "pwsh",
+      "args": ["-NoProfile", "-File", "${workspaceFolder}/tools/test-release.ps1", "-Offline"],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
       "label": "Build DesignerToolkit",
       "type": "shell",
       "command": "dotnet",

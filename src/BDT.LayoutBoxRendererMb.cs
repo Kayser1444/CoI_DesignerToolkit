@@ -27,7 +27,7 @@ namespace CoIDesignerToolkit;
 /// rebuilt only when entities are added/removed.
 /// </summary>
 [GlobalDependency(RegistrationMode.AsSelf, false, false)]
-public class LayoutBoxRendererMb : MonoBehaviour
+public partial class LayoutBoxRendererMb : MonoBehaviour
 {
     private struct EntityCacheEntry
     {

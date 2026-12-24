@@ -80,6 +80,8 @@ internal static partial class DesignerToolkitSettings
     private const int DefaultShiftStep = 4, DefaultCtrlStep = 16;
     internal static int NudgeShiftStep { get; private set; } = DefaultShiftStep;
     internal static int NudgeCtrlStep { get; private set; } = DefaultCtrlStep;
+    internal enum RulerNumberMode { Off, Center, Inclusive }
+    internal static RulerNumberMode RulerNumbers { get; private set; }
     internal static bool MaterialIndicator { get; private set; } = true;
     private static bool StartPaused = true;
     private static string InitialSaveName = "Initial";
@@ -111,6 +113,9 @@ internal static partial class DesignerToolkitSettings
         new(Scope.Player, "normalize_symmetric", "normalizeSymmetric", true,
             L.SettingsBuildBehaviorsHeading, L.NormalizeSymmetric, L.NormalizeSymmetricDescription,
             () => NormalizeSymmetricEnabled, v => NormalizeSymmetricEnabled = (bool)v),
+        new(Scope.Player, "ruler_numbers", "rulerNumbers", 0,
+            L.SettingsBuildBehaviorsHeading, L.RulerNumbers, L.RulerNumbersDescription,
+            () => (int)RulerNumbers, v => RulerNumbers = (RulerNumberMode)(int)v, min: 0, max: 2),
         new(Scope.Player, "material_indicator", "materialIndicator", true,
             L.SettingsBuildBehaviorsHeading, L.MaterialIndicator, L.MaterialIndicatorDescription,
             () => MaterialIndicator, v => MaterialIndicator = (bool)v),

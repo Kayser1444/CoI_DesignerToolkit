@@ -1,7 +1,7 @@
 {
   "mod": "DesignerToolkit",
   "source_file": "src\\BDT.Localization.cs",
-  "total_keys": 326,
+  "total_keys": 341,
   "skip_keys": [
     "DesignerToolkit.ModName",
     "DesignerToolkit.RateLimitItemsPerMin",
@@ -10,180 +10,18 @@
     "DesignerToolkit.SettingsNumberFormatAuto"
   ],
   "keys": {
-    "DesignerToolkit.NudgeModeTip": {
-      "en": "Nudge mode. Click to hold the preview. Use the nudge keys to move one tile, or hold Shift (×{0}) or Ctrl (×{1}). Click to place. Right-click or Esc to exit.",
-      "context": "Placement toolbar. {0} and {1} are the player's Shift and Ctrl step sizes in tiles.",
-      "de": "Feinplatzierung. Klicken, um die Vorschau zu fixieren. Mit den Richtungstasten um ein Feld verschieben oder dabei Umschalt (×{0}) oder Strg (×{1}) gedrückt halten. Zum Platzieren erneut klicken. Rechtsklick oder Esc zum Beenden.",
-      "es": "Ajuste preciso. Haz clic para fijar la vista previa. Usa las teclas de desplazamiento para moverla una casilla o mantén pulsada Mayús (×{0}) o Ctrl (×{1}). Haz clic para colocarla. Clic derecho o Esc para salir.",
-      "fr": "Placement précis. Cliquez pour figer l’aperçu. Utilisez les touches de déplacement pour le déplacer d’une case ou maintenez Maj (×{0}) ou Ctrl (×{1}). Cliquez pour placer. Clic droit ou Échap pour quitter.",
-      "it": "Posizionamento preciso. Fai clic per fissare l’anteprima. Usa i tasti di spostamento per muoverla di una casella o tieni premuto Maiusc (×{0}) o Ctrl (×{1}). Fai clic per posizionarla. Clic destro o Esc per uscire.",
-      "pt": "Ajuste fino. Clique para fixar a prévia. Use as teclas de deslocamento para movê-la uma casa ou segure Shift (×{0}) ou Ctrl (×{1}). Clique para posicionar. Clique com o botão direito ou pressione Esc para sair.",
-      "ru": "Точное размещение. Щёлкните, чтобы зафиксировать макет. Сдвигайте его клавишами на одну клетку или удерживайте Shift (×{0}) или Ctrl (×{1}). Щёлкните ещё раз для размещения. Выход — правая кнопка мыши или Esc.",
-      "sv": "Finjustering. Klicka för att låsa förhandsvisningen. Flytta den en ruta med finjusteringstangenterna eller håll ned Skift (×{0}) eller Ctrl (×{1}). Klicka för att placera. Avsluta med högerklick eller Esc.",
-      "zh": "微调模式。单击固定预览。按微调键移动一格，按住 Shift（×{0}）或 Ctrl（×{1}）可改变步长。再次单击放置。右键单击或按 Esc 退出。",
-      "references": {
-        "de": {
-          "Hold": "Halte",
-          "Place": "Platzieren"
-        },
-        "es": {
-          "Hold": "Mantener pulsado",
-          "Place": "Colocar"
-        },
-        "fr": {
-          "Hold": "Maintenir",
-          "Place": "Placer"
-        },
-        "it": {
-          "Hold": "Tieni premuto",
-          "Place": "Posiziona"
-        },
-        "pt": {
-          "Hold": "Segure",
-          "Place": "Colocar"
-        },
-        "ru": {
-          "Hold": "Удерживайте",
-          "Place": "Разместить"
-        },
-        "sv": {
-          "Hold": "Håll ned",
-          "Place": "Placera"
-        },
-        "zh": {
-          "Hold": "按住",
-          "Place": "放置"
-        }
-      }
-    },
-    "DesignerToolkit.NudgeShiftStep": {
-      "en": "Shift nudge distance (tiles)",
-      "context": "Player setting for Shift plus a nudge direction.",
-      "de": "Schrittweite mit Umschalt (Felder)",
-      "es": "Desplazamiento con Mayús (casillas)",
-      "fr": "Déplacement avec Maj (cases)",
-      "it": "Spostamento con Maiusc (caselle)",
-      "pt": "Deslocamento com Shift (casas)",
-      "ru": "Шаг с Shift (клетки)",
-      "sv": "Steglängd med Skift (rutor)",
-      "zh": "按住 Shift 时的微调步长（格）",
-      "references": {
-        "de": {
-          "Distance": "Entfernung",
-          "tiles": "Kacheln"
-        },
-        "es": {
-          "Distance": "Distancia",
-          "tiles": "casillas"
-        },
-        "fr": {
-          "tiles": "tuiles"
-        },
-        "it": {
-          "Distance": "Distanza",
-          "tiles": "caselle"
-        },
-        "pt": {
-          "Distance": "Distância",
-          "tiles": "blocos"
-        },
-        "ru": {
-          "Distance": "Расстояние",
-          "tiles": "клетки"
-        },
-        "sv": {
-          "Distance": "Distans",
-          "tiles": "rutor"
-        },
-        "zh": {
-          "Distance": "剩余距离",
-          "tiles": "格"
-        }
-      }
-    },
-    "DesignerToolkit.NudgeCtrlStep": {
-      "en": "Ctrl nudge distance (tiles)",
-      "context": "Player setting for Ctrl plus a nudge direction.",
-      "de": "Schrittweite mit Strg (Felder)",
-      "es": "Desplazamiento con Ctrl (casillas)",
-      "fr": "Déplacement avec Ctrl (cases)",
-      "it": "Spostamento con Ctrl (caselle)",
-      "pt": "Deslocamento com Ctrl (casas)",
-      "ru": "Шаг с Ctrl (клетки)",
-      "sv": "Steglängd med Ctrl (rutor)",
-      "zh": "按住 Ctrl 时的微调步长（格）",
-      "references": {
-        "de": {
-          "Distance": "Entfernung",
-          "tiles": "Kacheln"
-        },
-        "es": {
-          "Distance": "Distancia",
-          "tiles": "casillas"
-        },
-        "fr": {
-          "tiles": "tuiles"
-        },
-        "it": {
-          "Distance": "Distanza",
-          "tiles": "caselle"
-        },
-        "pt": {
-          "Distance": "Distância",
-          "tiles": "blocos"
-        },
-        "ru": {
-          "Distance": "Расстояние",
-          "tiles": "клетки"
-        },
-        "sv": {
-          "Distance": "Distans",
-          "tiles": "rutor"
-        },
-        "zh": {
-          "Distance": "剩余距离",
-          "tiles": "格"
-        }
-      }
-    },
-    "DesignerToolkit.NudgeStepTip": {
-      "en": "How far the fixed preview moves with each press or repeat. Ctrl takes priority when both keys are held.",
-      "context": "Help for the two nudge distances.",
-      "de": "Um wie viele Felder sich die fixierte Vorschau pro Tastendruck oder Wiederholung bewegt. Wenn beide Tasten gedrückt sind, hat Strg Vorrang.",
-      "es": "Distancia que se mueve la vista previa fija con cada pulsación o repetición. Si mantienes pulsadas ambas teclas, Ctrl tiene prioridad.",
-      "fr": "Distance parcourue par l’aperçu figé à chaque pression ou répétition. Si les deux touches sont enfoncées, Ctrl est prioritaire.",
-      "it": "Distanza percorsa dall’anteprima fissa a ogni pressione o ripetizione. Se tieni premuti entrambi i tasti, Ctrl ha la precedenza.",
-      "pt": "Distância que a prévia fixa percorre a cada toque ou repetição. Se as duas teclas estiverem pressionadas, Ctrl terá prioridade.",
-      "ru": "На сколько клеток сдвигается зафиксированный макет при каждом нажатии или повторе. Если зажаты обе клавиши, приоритет у Ctrl.",
-      "sv": "Hur långt den låsta förhandsvisningen flyttas vid varje tryck eller upprepning. Ctrl har företräde om båda tangenterna hålls ned.",
-      "zh": "固定预览后，每次按键或长按时每次重复移动的距离。同时按住两个键时，Ctrl 优先。",
-      "references": {
-        "de": {
-          "Priority": "Priorität"
-        },
-        "es": {
-          "Priority": "Prioridad"
-        },
-        "fr": {
-          "Priority": "Priorité"
-        },
-        "it": {
-          "Priority": "Priorità"
-        },
-        "pt": {
-          "Priority": "Prioridade"
-        },
-        "ru": {
-          "Priority": "Приоритет"
-        },
-        "sv": {
-          "Priority": "Prioritet"
-        },
-        "zh": {
-          "Priority": "优先级"
-        }
-      }
+    "DesignerToolkit.RulerEdit": {
+      "en": "Drag elsewhere to add. Right-click a ruler to remove it. Shift + right-click clears all.",
+      "context": "The ruler remains visible when switching tools.",
+      "de": "Zum Hinzufügen an anderer Stelle ziehen. Rechtsklick entfernt ein Lineal. Umschalt + Rechtsklick entfernt alle.",
+      "es": "Arrastra en otro lugar para añadir otra regla. Clic derecho para quitar una. Mayús + clic derecho para quitar todas.",
+      "fr": "Faites glisser ailleurs pour ajouter une règle. Clic droit pour en retirer une. Maj + clic droit pour tout effacer.",
+      "it": "Trascina altrove per aggiungere un righello. Clic destro per rimuoverne uno. Maiusc + clic destro per rimuoverli tutti.",
+      "pt": "Arraste em outro lugar para adicionar uma régua. Clique direito para remover uma. Shift + clique direito para remover todas.",
+      "ru": "Потяните в другом месте, чтобы добавить линейку. ПКМ удаляет одну линейку, Shift + ПКМ — все.",
+      "sv": "Dra på en ledig plats för att lägga till. Högerklicka på en linjal för att ta bort den. Skift + högerklick tar bort alla.",
+      "zh": "在空白处拖动可添加标尺。右键点击标尺可移除该标尺，Shift + 右键可清除全部标尺。"
     }
   },
-  "keys_needing_translation": 4
+  "keys_needing_translation": 1
 }

@@ -128,7 +128,7 @@ internal static class FolderPersistence
 
     // Walks up via ParentFolder to build a PATH_SEP-delimited path from root to folder.
     // Returns "" for root.
-    private static string BuildPath(IBlueprintsFolder folder, IBlueprintsFolder root)
+    internal static string BuildPath(IBlueprintsFolder folder, IBlueprintsFolder root)
     {
         if (folder == root)
             return "";
@@ -146,7 +146,7 @@ internal static class FolderPersistence
 
     // Walks down from root following each path segment by name.
     // Returns the deepest folder found (graceful degradation if a segment is missing).
-    private static IBlueprintsFolder FindFolder(IBlueprintsFolder root, string path)
+    internal static IBlueprintsFolder FindFolder(IBlueprintsFolder root, string path)
     {
         if (string.IsNullOrEmpty(path))
             return root;

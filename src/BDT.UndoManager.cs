@@ -53,7 +53,7 @@ internal sealed class UndoRecord
     }
 }
 
-internal sealed class UndoManager : IDisposable
+internal sealed partial class UndoManager : IDisposable
 {
     private static readonly ModLogger s_log = new ModLogger("BDT.UndoManager");
 

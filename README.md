@@ -208,11 +208,15 @@ Choose **Ruler** on the toolbar or press **Alt+L**. Drag between any two tiles. 
 
 The readout shows horizontal distance in tiles, ignoring elevation. A drag of 3 tiles along X and 4 along Y measures 5 tiles. The footprint is 4 × 5 tiles because it counts both ends.
 
-- Drag either white square to resize. Drag the yellow line to move the guide. **Shift**-drag an endpoint to move a short guide.
-- Drag elsewhere to start a new measurement. Right-click during a drag to cancel it.
-- Press **Esc** or switch tools to keep the guide visible while building. Reopen **Ruler** and right-click to clear it.
+Drag either white square to resize. Drag the yellow line to move the guide. **Shift**-drag an endpoint to move a short guide.
 
-The guide lasts until you clear it, replace it or leave the world. You can rebind the shortcut under **Settings → Controls**.
+In **Player → Build behaviors → Ruler numbers**, choose **Off** (default), **Center-to-center**, or **Include both end tiles**. A ruler spanning 3 tiles along X and 4 along Y shows 3, 4 and 5 between centers. Including both end tiles gives a 4 × 5 footprint with a diagonal of 6.4 tiles. A straight ruler shows one number.
+
+Drag on empty terrain to add another ruler. Hover over a ruler to highlight it in green and see its measurements. At a crossing, endpoints take priority, then the nearest line. The newest ruler wins ties.
+
+Press **Esc** or switch tools to keep all rulers visible while building. With **Ruler** active, right-click a ruler to remove it or **Shift + right-click** to clear all rulers. During a drag, right-click cancels just that drag.
+
+Rulers stay visible until you remove them or leave the world. You can rebind the shortcut under **Settings → Controls**.
 
 ### Match transport tier
 
@@ -389,8 +393,8 @@ Radiation is sampled at the same daily boundary used by vanilla radiation accoun
 
 - Install the .NET SDK with .NET Framework 4.8 targeting support.
 - Make sure Captain of Industry is installed, or set `CAPTAIN_INDUSTRY_MANAGED_PATH` to the game's `Captain of Industry_Data\Managed` directory.
-- Run `./build.ps1 -Configuration Release`.
-- The release zip is created in the project root.
+- For a local build, run `dotnet build DesignerToolkit.sln -c Release`.
+- For a release ZIP, follow the [gameplay regression checks](docs/test/gameplay-regression.md) before running `pwsh -File ./build.ps1 -Configuration Release -Package`. The ZIP is created in the project root.
 
 ## License
 

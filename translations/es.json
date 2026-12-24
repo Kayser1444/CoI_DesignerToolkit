@@ -424,12 +424,28 @@
     "Esta combinación de teclas está registrada en el sistema de controles del juego y se puede configurar en Configuración básica | Menú de controles."
   ],
   [
+    "DesignerToolkit.RulerNumbers",
+    "Cifras de la regla"
+  ],
+  [
+    "DesignerToolkit.RulerNumbersDescription",
+    "Mide entre los centros de las casillas o incluye ambos extremos. En ese caso, la diagonal abarca toda la superficie."
+  ],
+  [
+    "DesignerToolkit.RulerCenter",
+    "De centro a centro"
+  ],
+  [
+    "DesignerToolkit.RulerInclusive",
+    "Incluir casillas extremas"
+  ],
+  [
     "DesignerToolkit.RulerDraw",
     "Arrastra entre casillas para medir."
   ],
   [
     "DesignerToolkit.RulerEdit",
-    "Arrastra un extremo para ajustar la longitud. Arrastra la línea amarilla para moverla. Haz clic derecho para borrarla."
+    "Arrastra en otro lugar para añadir otra regla. Clic derecho para quitar una. Mayús + clic derecho para quitar todas."
   ],
   [
     "DesignerToolkit.RulerDistance",

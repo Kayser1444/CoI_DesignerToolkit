@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace CoIDesignerToolkit;
 
-internal static class InfiniteZoom
+internal static partial class InfiniteZoom
 {
     private const float MinimumDistanceMeters = 1f;
     private const float TerrainHitToleranceMeters = 0.25f;

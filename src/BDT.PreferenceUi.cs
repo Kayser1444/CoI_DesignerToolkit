@@ -203,7 +203,7 @@ internal static partial class DesignerToolkitSettings
                     _ => new Label(Display(item, value))
                 }).SetOptions(options).SetValue((int)Get()).OnValueChanged((n, _) => Set(n));
                 row.Observe(() => (int)Get()).Do(n => dropdown.SetValue(n));
-                row.Add(dropdown.Width(SETTINGS_CONTROL_WIDTH));
+                row.Add(dropdown.Width(item.Key == "ruler_numbers" ? 205.px() : SETTINGS_CONTROL_WIDTH));
             }
             else row.Add(NumberControl(item, () => (int)Get(), n => Set(n)));
         }
@@ -224,6 +224,12 @@ internal static partial class DesignerToolkitSettings
         "markdown_table_language" => LanguageLabel((MarkdownTableLanguage)(int)value),
         "markdown_number_format" => NumberFormatLabel((MarkdownNumberFormat)(int)value),
         "throughput_heatmap_mode" => HeatmapLabel((ThroughputHeatmapMode)(int)value),
+        "ruler_numbers" => ((RulerNumberMode)(int)value) switch
+        {
+            RulerNumberMode.Center => L.RulerCenter.AsFormatted,
+            RulerNumberMode.Inclusive => L.RulerInclusive.AsFormatted,
+            _ => L.Off.AsFormatted
+        },
         "extra_direction_markers" => ((DirectionMarkerMode)(int)value) switch
         {
             DirectionMarkerMode.None => L.SettingsMarkersNone.AsFormatted,

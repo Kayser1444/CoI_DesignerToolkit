@@ -17,6 +17,10 @@ For BDT-only changes, run:
 dotnet build DesignerToolkit.sln -c Debug
 ```
 
+Use `pwsh -NoProfile -File ./tools/test-release.ps1` for the
+[gameplay regression suite](../../docs/test/gameplay-regression.md).
+Use `-Offline` for development while the game is open. A release requires a full pass.
+
 # Settings file
 
 BDT uses `config.json` for user-configurable settings.
@@ -29,6 +33,9 @@ tooltips, settings labels, and contextual messages. Preserve normal casing only
 for proper nouns, abbreviations, and game-defined terminology.
 
 # Releases
+
+Follow [BDT release preparation](../../AGENTS.md). Reuse a matching full
+pass with `-Verify` and check the actual ZIP with `-Verify -ZipPath`.
 
 For public releases, review `DesignerToolkit\docs\other\Hub page.md` to incorporate any new player-facing features.
 

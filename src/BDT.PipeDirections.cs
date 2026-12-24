@@ -22,7 +22,7 @@ namespace CoIDesignerToolkit;
 /// CoI clones separate materials for finished sections, blueprint sections
 /// and placement previews. Change only those copies, never the shared assets.
 /// </summary>
-internal static class PipeDirections
+internal static partial class PipeDirections
 {
     private static readonly ModLogger s_log = new("BDT.PipeDirections");
     private static readonly PipeMaterial s_small = new(false);

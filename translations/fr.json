@@ -424,12 +424,28 @@
     "Ce raccourci est enregistré dans les commandes du jeu. Vous pouvez le modifier dans le menu Paramètres | Commandes."
   ],
   [
+    "DesignerToolkit.RulerNumbers",
+    "Valeurs de la règle"
+  ],
+  [
+    "DesignerToolkit.RulerNumbersDescription",
+    "Mesurer entre les centres des cases ou inclure les deux cases aux extrémités. La diagonale couvre alors toute la surface."
+  ],
+  [
+    "DesignerToolkit.RulerCenter",
+    "De centre à centre"
+  ],
+  [
+    "DesignerToolkit.RulerInclusive",
+    "Inclure les cases de bout"
+  ],
+  [
     "DesignerToolkit.RulerDraw",
     "Faites glisser la souris d’une tuile à l’autre pour mesurer."
   ],
   [
     "DesignerToolkit.RulerEdit",
-    "Faites glisser une extrémité pour ajuster la longueur. Faites glisser la ligne jaune pour la déplacer. Clic droit pour l’effacer."
+    "Faites glisser ailleurs pour ajouter une règle. Clic droit pour en retirer une. Maj + clic droit pour tout effacer."
   ],
   [
     "DesignerToolkit.RulerDistance",

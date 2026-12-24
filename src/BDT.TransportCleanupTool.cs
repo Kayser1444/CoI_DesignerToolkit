@@ -44,7 +44,7 @@ namespace CoIDesignerToolkit;
 /// Selects disconnected transports and logistics entities in a terrain area.
 /// Confirmed selections are removed on the simulation thread.
 /// </summary>
-internal sealed class TransportCleanupTool : IUnityInputController, IDisposable
+internal sealed partial class TransportCleanupTool : IUnityInputController, IDisposable
 {
     private const int MaxCleanupPasses = 20;
     private static readonly ModLogger s_log = new ModLogger("BDT.TransportCleanup");

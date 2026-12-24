@@ -74,7 +74,7 @@ internal sealed partial class PlacementSession
             if (!ok) throw new InvalidOperationException(error);
         }
 
-        private IEnumerator<int> Exercise()
+        internal IEnumerator<int> Exercise(Tile3i? testOrigin = null)
         {
             Require(s_active == null, "Another placement tool is active.");
             var history = resolver.Resolve<EntityMassPlacerHistoryController>();
@@ -83,6 +83,7 @@ internal sealed partial class PlacementSession
             var context = resolver.Resolve<BlueprintsLibrary>().m_serializationContext;
             var target = resolver.Resolve<EntitiesManager>().GetAllEntitiesOfType<ILayoutEntity>()
                 .First(x => x.IsConstructed && x.Prototype is not LiftProto && x.Prototype.Ports.Length > 0
+                    && (!testOrigin.HasValue || x.Transform.Position == testOrigin.Value)
                     && !x.Prototype.IsUnique && x.Transform.Position.X > 10 && x.Transform.Position.Y > 10);
             var empty = ImmutableArray<TileSurfaceCopyPasteData>.Empty;
             var data = new Lyst<EntityConfigData>
@@ -185,6 +186,11 @@ internal sealed partial class PlacementSession
                 drag.cancelDrag();
                 Require(state.Searching, "Release after drag");
                 Require(Press(HotkeysRegistry.NudgeMode) && state.enabled, "Nudge binding");
+                // Canceling the drag returns the live preview to the physical cursor.
+                // Re-establish the intended test position before the provisional click.
+                var beforePin = placer.m_helper.Transform;
+                if (placer.m_helper.SetPosition(origin)) placer.ApplyTransform(beforePin);
+                Require(placer.m_helper.Transform.Position == origin, "Initial nudge anchor");
                 state.Pin();
                 yield return 6;
                 state.UpdateSummary();
@@ -193,7 +199,7 @@ internal sealed partial class PlacementSession
                 Require(!placer.m_dragPlacementHelper.canDrag(), "Drag enabled during nudge");
                 Require(Press(HotkeysRegistry.NudgeRight), "Nudge right binding");
                 var step = placer.m_helper.Transform.Position - origin;
-                Require(Math.Abs(step.X) + Math.Abs(step.Y) == 1 && step.Z == 0, "One tile at absolute height");
+                Require(Math.Abs(step.X) + Math.Abs(step.Y) == 1 && step.Z == 0, $"One tile at absolute height, from {origin} to {placer.m_helper.Transform.Position}");
                 Require(Press(HotkeysRegistry.NudgeLeft) && placer.m_helper.Transform.Position == origin,
                     "Opposite nudge binding");
 

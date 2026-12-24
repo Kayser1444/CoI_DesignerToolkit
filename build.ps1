@@ -10,149 +10,55 @@ param(
     [ValidateSet('Debug', 'Release')]
     [string]$Configuration = 'Release',
     [switch]$Package,
+    [switch]$CheckPackage,
     [string]$CurrentManagedPath = ''
 )
 
 $ErrorActionPreference = 'Stop'
+. "$PSScriptRoot/tools/bdt-package.ps1"
+. "$PSScriptRoot/external/CoI_AutoHelpers/build/CoI.ReleasePackage.ps1"
 $solution = Join-Path $PSScriptRoot 'DesignerToolkit.sln'
 $manifestPath = Join-Path $PSScriptRoot 'manifest.json'
-$artifactsDir = Join-Path $PSScriptRoot 'artifacts'
-$stagingDir = Join-Path $artifactsDir 'package'
-$archiveDir = Join-Path $PSScriptRoot 'archive'
 
-if (-not $PSBoundParameters.ContainsKey('Package')) {
+if ($CheckPackage) {
+    if ($Package) { throw 'CheckPackage cannot publish a ZIP.' }
+} elseif (-not $PSBoundParameters.ContainsKey('Package')) {
     $Package = $Configuration -eq 'Release'
 }
 
+function Get-VerifiedCandidate {
+    if ($Package -and $Configuration -eq 'Release') {
+        $check = @{}
+        if ($CurrentManagedPath) { $check.ManagedPath = $CurrentManagedPath }
+        $hash = & "$PSScriptRoot/tools/test-release.ps1" -Verify -PassThru @check
+        if ($hash -isnot [string] -or $hash -notmatch '^[0-9a-f]{64}$') { throw 'No verified BDT candidate.' }
+        return $hash
+    }
+}
+
+$candidate = Get-VerifiedCandidate
 Write-Host "Building DesignerToolkit ($Configuration)..."
 $buildArguments = @('-c', $Configuration)
+if ($CheckPackage) { $buildArguments += '-p:SkipModDeployment=true' }
 if ($CurrentManagedPath) {
     $buildArguments += "-p:CaptainIndustryManagedPath=$CurrentManagedPath"
 }
 dotnet build $solution @buildArguments
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-if (-not $Package) {
+if (-not ($Package -or $CheckPackage)) {
     Write-Host 'Build completed.'
     exit 0
 }
 
-if (-not (Test-Path $manifestPath)) {
-    throw 'manifest.json was not found.'
-}
-
-$manifest = Get-Content $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
-$packageId = if ($manifest.id) { [string]$manifest.id } else { 'DesignerToolkit' }
-$packageVersion = if ($manifest.version) { [string]$manifest.version } else { 'dev' }
-
-$packageRootName = 'DesignerToolkit'
-$zipPath = Join-Path $PSScriptRoot ("{0}-{1}.zip" -f $packageId, $packageVersion)
-$packageRootDir = Join-Path $stagingDir $packageRootName
-
-# Archive old zip files
-New-Item -ItemType Directory -Path $archiveDir -Force | Out-Null
-$oldZips = Get-ChildItem -Path $PSScriptRoot -Filter "$packageId-*.zip" -File -ErrorAction SilentlyContinue
-foreach ($oldZip in $oldZips) {
-    $archivePath = Join-Path $archiveDir $oldZip.Name
-    Move-Item -Path $oldZip.FullName -Destination $archivePath -Force
-    Write-Host "Archived: $($oldZip.Name)"
-}
-
-New-Item -ItemType Directory -Path $artifactsDir -Force | Out-Null
-if (Test-Path -LiteralPath $stagingDir) {
-    $resolvedStaging = [System.IO.Path]::GetFullPath($stagingDir)
-    $resolvedArtifacts = [System.IO.Path]::GetFullPath($artifactsDir).TrimEnd('\') + '\'
-    if (-not $resolvedStaging.StartsWith($resolvedArtifacts, [StringComparison]::OrdinalIgnoreCase)) { throw 'Unsafe staging path.' }
-    Remove-Item -LiteralPath $resolvedStaging -Recurse -Force
-}
-New-Item -ItemType Directory -Path $packageRootDir -Force | Out-Null
-
-$filesToInclude = @(
-    'manifest.json',
-    'config.json',
-    'DesignerToolkit.dll',
-    '0Harmony.dll',
-    'changelog.txt',
-    'thumbnail.png',
-    'LICENSE'
-)
-
-foreach ($file in $filesToInclude) {
-    $sourcePath = Join-Path $PSScriptRoot $file
-    if (-not (Test-Path -LiteralPath $sourcePath)) { throw "Missing package input: $sourcePath" }
-    if (Test-Path -LiteralPath $sourcePath) {
-        New-Item -ItemType Directory -Path (Split-Path -Parent (Join-Path $packageRootDir $file)) -Force | Out-Null
-        Copy-Item $sourcePath -Destination (Join-Path $packageRootDir $file) -Force
-    }
-}
-
-$translationsDir = Join-Path $PSScriptRoot 'translations'
-if (Test-Path $translationsDir) {
-    $packageTranslationsDir = Join-Path $packageRootDir 'translations'
-    New-Item -ItemType Directory -Path $packageTranslationsDir -Force | Out-Null
-    Get-ChildItem -Path $translationsDir -Filter '*.json' -File |
-        Where-Object { -not $_.Name.StartsWith('.') -and $_.Name -notin @('source.json', 'template.json') } |
-        Copy-Item -Destination $packageTranslationsDir -Force
-}
-
-if (Test-Path $zipPath) {
-    Remove-Item $zipPath -Force
-}
-
-Add-Type -AssemblyName System.IO.Compression
-Add-Type -AssemblyName System.IO.Compression.FileSystem
-
-# ZIP entry names must use forward slashes. Compress-Archive has historically
-# emitted Windows-style backslashes in some host/module combinations, which
-# makes the package fail to extract correctly with some Linux archive tools.
-$zipStream = [System.IO.File]::Open($zipPath, [System.IO.FileMode]::CreateNew)
+$manifest = Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
+$stream = [IO.MemoryStream]::new()
 try {
-    $zip = [System.IO.Compression.ZipArchive]::new(
-        $zipStream,
-        [System.IO.Compression.ZipArchiveMode]::Create,
-        $false)
-    try {
-        Get-ChildItem -Path $stagingDir -File -Recurse | ForEach-Object {
-            $entryName = $_.FullName.Substring($stagingDir.Length).
-                Replace('\', '/').
-                Replace([System.IO.Path]::AltDirectorySeparatorChar, '/').
-                TrimStart('/')
-            $entry = $zip.CreateEntry($entryName, [System.IO.Compression.CompressionLevel]::Optimal)
-            $entryStream = $entry.Open()
-            try {
-                $sourceStream = [System.IO.File]::OpenRead($_.FullName)
-                try {
-                    $sourceStream.CopyTo($entryStream)
-                }
-                finally {
-                    $sourceStream.Dispose()
-                }
-            }
-            finally {
-                $entryStream.Dispose()
-            }
-        }
+    Write-BdtArchive $stream $PSScriptRoot "$PSScriptRoot/bin/$Configuration/net48"
+    if ($CheckPackage) {
+        Write-Host 'Package check passed in memory. No release ZIP created.'
+        return
     }
-    finally {
-        $zip.Dispose()
-    }
-}
-finally {
-    $zipStream.Dispose()
-}
-
-$readZip = [System.IO.Compression.ZipFile]::OpenRead($zipPath)
-try {
-    $invalidEntry = $readZip.Entries |
-        Where-Object { $_.FullName.Contains('\') } |
-        Select-Object -First 1
-}
-finally {
-    $readZip.Dispose()
-}
-if ($invalidEntry) {
-    throw "Package contains a non-portable ZIP entry name: $($invalidEntry.FullName)"
-}
-
-Write-Host "Created package: $zipPath"
-exit 0
+    if ((Get-VerifiedCandidate) -cne $candidate) { throw 'BDT candidate changed during packaging.' }
+    Save-CoIReleasePackage $stream $PSScriptRoot $manifest.id $manifest.version $candidate
+} finally { $stream.Dispose() }

@@ -424,12 +424,28 @@
     "This keybind is registered with the game's controls system and can be configured in the vanilla Settings | Controls menu."
   ],
   [
+    "DesignerToolkit.RulerNumbers",
+    "Ruler numbers"
+  ],
+  [
+    "DesignerToolkit.RulerNumbersDescription",
+    "Measure between tile centers or include both endpoint tiles. The inclusive diagonal spans the full footprint."
+  ],
+  [
+    "DesignerToolkit.RulerCenter",
+    "Center-to-center"
+  ],
+  [
+    "DesignerToolkit.RulerInclusive",
+    "Include both end tiles"
+  ],
+  [
     "DesignerToolkit.RulerDraw",
     "Drag between tiles to measure."
   ],
   [
     "DesignerToolkit.RulerEdit",
-    "Drag an end to resize. Drag the yellow line to move. Right-click to clear."
+    "Drag elsewhere to add. Right-click a ruler to remove it. Shift + right-click clears all."
   ],
   [
     "DesignerToolkit.RulerDistance",

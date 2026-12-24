@@ -26,7 +26,7 @@ using PreviewRequest = Mafi.Unity.Ui.Controllers.PathFindingTransportPreview.Pre
 
 namespace CoIDesignerToolkit;
 
-internal static class TransportTierMatching
+internal static partial class TransportTierMatching
 {
     private static TerrainOccupancyManager? s_occupancy;
     private static IIoPortsManager? s_ports;

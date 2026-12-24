@@ -34,6 +34,19 @@ public static partial class Program
               Grip(ruler, new Tile2i(10, 10)).ToString() == "Move", "either tile beside a midpoint on a boundary");
         Check(Grip(ruler, new Tile2i(8, 12)).ToString() == "Draw", "empty space starts a new ruler");
 
+        double Rank(object span) => (double)type.GetMethod("PickDistance", flags)!.Invoke(span, new object[] { a })!;
+        var through = Span(new Tile2i(6, 8), new Tile2i(10, 8));
+        var nearby = Span(new Tile2i(6, 8), new Tile2i(11, 9));
+        Check(Rank(ruler) < Rank(through) && Rank(through) < Rank(nearby) && double.IsFinite(Rank(nearby)),
+            "handles beat crossing lines and closer lines beat other lines in the same tile");
+        Check(Rank(Span(a, a)) == Rank(ruler) && double.IsPositiveInfinity(Rank(Span(b, b))),
+            "single-tile rulers select only their handle");
+
+        Check(Read<double>(ruler, "InclusiveLength") == Math.Sqrt(41)
+            && Read<double>(Span(a, a), "InclusiveLength") == 1
+            && Read<double>(Span(a, new Tile2i(8, 12)), "InclusiveLength") == 5
+            && Read<double>(Span(new Tile2i(11, 8), a), "InclusiveLength") == 4, "inclusive ruler dimensions");
+
         var resized = Drag(ruler, a, new Tile2i(14, 16));
         Check(End(resized, "End") == b && Read<double>(resized, "Length") == 5, "resize past the other end");
         var straight = Drag(ruler, b, new Tile2i(8, 30));

@@ -424,12 +424,28 @@
     "Este atalho de teclado é registrado no sistema de controles do jogo e pode ser configurado em Configurações | Menu de controles."
   ],
   [
+    "DesignerToolkit.RulerNumbers",
+    "Números da régua"
+  ],
+  [
+    "DesignerToolkit.RulerNumbersDescription",
+    "Meça entre os centros ou inclua os dois blocos das extremidades. Nesse caso, a diagonal cobre toda a área."
+  ],
+  [
+    "DesignerToolkit.RulerCenter",
+    "De centro a centro"
+  ],
+  [
+    "DesignerToolkit.RulerInclusive",
+    "Incluir as extremidades"
+  ],
+  [
     "DesignerToolkit.RulerDraw",
     "Arraste de um bloco a outro para medir."
   ],
   [
     "DesignerToolkit.RulerEdit",
-    "Arraste uma ponta para ajustar o comprimento. Arraste a linha amarela para movê-la. Clique com o botão direito para apagar."
+    "Arraste em outro lugar para adicionar uma régua. Clique direito para remover uma. Shift + clique direito para remover todas."
   ],
   [
     "DesignerToolkit.RulerDistance",

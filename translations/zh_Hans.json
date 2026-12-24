@@ -424,12 +424,28 @@
     "此按键绑定已在游戏的控制系统中注册，并且可以在香草设置 | 中进行配置。控制菜单。"
   ],
   [
+    "DesignerToolkit.RulerNumbers",
+    "标尺数字"
+  ],
+  [
+    "DesignerToolkit.RulerNumbersDescription",
+    "测量格子中心之间的距离，或计入首尾两格。计入首尾时，对角线按整个占地范围计算。"
+  ],
+  [
+    "DesignerToolkit.RulerCenter",
+    "中心到中心"
+  ],
+  [
+    "DesignerToolkit.RulerInclusive",
+    "包含首尾两格"
+  ],
+  [
     "DesignerToolkit.RulerDraw",
     "在两个地格之间拖动以测量距离。"
   ],
   [
     "DesignerToolkit.RulerEdit",
-    "拖动端点可调整长度，拖动黄色线段可移动标尺。右键单击可清除标尺。"
+    "在空白处拖动可添加标尺。右键点击标尺可移除该标尺，Shift + 右键可清除全部标尺。"
   ],
   [
     "DesignerToolkit.RulerDistance",
