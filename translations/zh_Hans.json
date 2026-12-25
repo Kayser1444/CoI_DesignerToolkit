@@ -289,7 +289,7 @@
   ],
   [
     "DesignerToolkit.SettingsExtraDirectionMarkersDescription",
-    "选择“规划中”可为预览中、已规划和施工中的管道添加方向箭头。选择“全部”还会为已建成的管道添加箭头。选择“无”则保留原有标记。"
+    "选择“规划中”可在预览、规划和施工时显示方向箭头。选择“全部”还会在已建成的管道和U型传送带上显示箭头。选择“无”则保留原有标记。"
   ],
   [
     "DesignerToolkit.SettingsMarkersNone",

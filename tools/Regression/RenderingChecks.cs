@@ -71,7 +71,7 @@ internal static partial class PipeDirections
         var targets = new List<(Material source, Material instance, bool ghost)>();
         try
         {
-            foreach (var source in new[] { s_small.Source, s_large.Source })
+            foreach (var source in new[] { s_small.Source, s_large.Source, s_loose.Source })
             foreach (var template in new[] { s_preview, s_blueprint, s_finished })
             {
                 Require(source != null && template != null, $"Missing material {source} / {template}");
@@ -85,7 +85,7 @@ internal static partial class PipeDirections
                 foreach (var (source, instance, ghost) in targets)
                 {
                     bool changed = mode == DirectionMarkerMode.All || (mode == DirectionMarkerMode.Ghosts && ghost);
-                    Require(instance.HasProperty("_MainTex"), $"Missing pipe surface: {instance.name}");
+                    Require(instance.HasProperty("_MainTex"), $"Missing transport surface: {instance.name}");
                     foreach (var key in new[] { "_MainTex", "_BumpMap", "_MetallicGlossMap" })
                     {
                         if (!instance.HasProperty(key)) continue;

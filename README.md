@@ -24,7 +24,7 @@ Download the latest release from the Captain of Industry Hub: https://coigame.co
 - [Infinite zoom](#infinite-zoom)
 - [Ruler](#ruler)
 - [Match transport tier](#match-transport-tier)
-- [Pipe direction markings](#pipe-direction-markings)
+- [Pipe and loose belt direction markings](#pipe-and-loose-belt-direction-markings)
 - [Pre-color pipes](#pre-color-pipes)
 - [Reservoir insights](#reservoir-insights)
 - [Transport cleanup tool](#transport-cleanup-tool)
@@ -224,15 +224,17 @@ When drawing a belt or pipe, snapping to an existing transport borrows its tier 
 
 **Match transport tier** is on by default. Turn it off in BDT settings to place an extension at a tier you choose.
 
-### Pipe direction markings
+### Pipe and loose belt direction markings
 
 Read flow from above, below or either side of a pipe. The top and bottom have a group of chevrons every 1½ tiles. Both sides show the same groups halfway between them, in place of the decorative stripes. Count the chevrons in one group to identify the tier, from one on Pipe I to four on Pipe IV.
 
+To see which way a full loose belt runs while paused, choose **All**. Look for black chevrons on tier I, long blue chevrons on tier II and orange-and-black chevrons inside rectangular panels on tier III.
+
 Set **Extra direction markers** in **Player preferences → Build behaviors**. Changes apply immediately across your worlds.
 
-- **None** keeps the original pipe markings.
-- **Ghosts** (default) adds chevrons to placement previews, planned pipes and pipes under construction.
-- **All** also adds chevrons to finished pipes.
+- **None** keeps the original markings.
+- **Ghosts** (default) adds chevrons to previews, plans and construction for pipes and loose belts.
+- **All** also adds chevrons to finished pipes and loose belts.
 
 ### Pre-color pipes
 

@@ -10,17 +10,89 @@
     "DesignerToolkit.SettingsNumberFormatAuto"
   ],
   "keys": {
-    "DesignerToolkit.RulerEdit": {
-      "en": "Drag elsewhere to add. Right-click a ruler to remove it. Shift + right-click clears all.",
-      "context": "The ruler remains visible when switching tools.",
-      "de": "Zum Hinzufügen an anderer Stelle ziehen. Rechtsklick entfernt ein Lineal. Umschalt + Rechtsklick entfernt alle.",
-      "es": "Arrastra en otro lugar para añadir otra regla. Clic derecho para quitar una. Mayús + clic derecho para quitar todas.",
-      "fr": "Faites glisser ailleurs pour ajouter une règle. Clic droit pour en retirer une. Maj + clic droit pour tout effacer.",
-      "it": "Trascina altrove per aggiungere un righello. Clic destro per rimuoverne uno. Maiusc + clic destro per rimuoverli tutti.",
-      "pt": "Arraste em outro lugar para adicionar uma régua. Clique direito para remover uma. Shift + clique direito para remover todas.",
-      "ru": "Потяните в другом месте, чтобы добавить линейку. ПКМ удаляет одну линейку, Shift + ПКМ — все.",
-      "sv": "Dra på en ledig plats för att lägga till. Högerklicka på en linjal för att ta bort den. Skift + högerklick tar bort alla.",
-      "zh": "在空白处拖动可添加标尺。右键点击标尺可移除该标尺，Shift + 右键可清除全部标尺。"
+    "DesignerToolkit.SettingsExtraDirectionMarkersDescription": {
+      "en": "Choose Ghosts for previews, plans and construction. All also adds chevrons to finished pipes and loose belts. None keeps the original markings.",
+      "context": "Description of which transport construction states receive extra direction markers.",
+      "de": "Wähle „Baupläne“ für Vorschauen, geplante Abschnitte und Abschnitte im Bau. „Alle“ zeigt Pfeile auch auf fertigen Rohren und U-förmigen Förderbändern. „Keine“ behält die ursprünglichen Markierungen bei.",
+      "es": "Elige «En proyecto» para las vistas previas y los tramos planificados o en construcción. «Todas» añade flechas también a las tuberías y cintas en forma de U terminadas. «Ninguna» conserva las marcas originales.",
+      "fr": "Choisissez « En projet » pour les aperçus et les tronçons prévus ou en construction. « Tous » ajoute aussi des flèches aux tuyaux et convoyeurs en U terminés. « Aucun » conserve les marquages d’origine.",
+      "it": "Scegli «In progetto» per le anteprime e i tratti pianificati o in costruzione. «Tutti» aggiunge le frecce anche ai tubi e ai nastri per sfusi completati. «Nessuno» mantiene i contrassegni originali.",
+      "pt": "Escolha “Em projeto” para as prévias e os trechos planejados ou em construção. “Todas” também adiciona setas às tubulações e esteiras para produtos a granel já construídas. “Nenhuma” mantém as marcações originais.",
+      "ru": "Выберите «Проекты», чтобы видеть стрелки при предпросмотре, на запланированных и строящихся участках. «Все» добавляет стрелки и на готовые трубы и желоба. «Нет» сохраняет исходную разметку.",
+      "sv": "Välj ”Byggplaner” för att visa pilar vid förhandsvisning, planering och bygge. ”Alla” visar även pilar på färdiga rör och bulkband. ”Inga” behåller de ursprungliga markeringarna.",
+      "zh": "选择“规划中”可在预览、规划和施工时显示方向箭头。选择“全部”还会在已建成的管道和U型传送带上显示箭头。选择“无”则保留原有标记。",
+      "references": {
+        "de": {
+          "All": "Alle",
+          "Construction": "Konstruktion",
+          "AND": "UND",
+          "None": "Keine",
+          "Loose": "Schüttgut",
+          "Finished": "Abgeschlossen",
+          "Pipes": "Rohre"
+        },
+        "es": {
+          "All": "Todos",
+          "Construction": "Construcción",
+          "AND": "Y",
+          "None": "Ninguno",
+          "Loose": "A granel",
+          "Finished": "Completado",
+          "Pipes": "Tuberías"
+        },
+        "fr": {
+          "All": "Tous",
+          "AND": "Et",
+          "None": "Aucun",
+          "Loose": "Vrac",
+          "Finished": "Terminé",
+          "Pipes": "Tuyaux"
+        },
+        "it": {
+          "All": "Tutti",
+          "Construction": "Costruzione",
+          "AND": "E",
+          "None": "Nessuno",
+          "Loose": "Sfusi",
+          "Finished": "Completata",
+          "Pipes": "Tubi"
+        },
+        "pt": {
+          "All": "Todos",
+          "Construction": "Construção",
+          "AND": "E",
+          "None": "Nenhum",
+          "Loose": "A granel",
+          "Finished": "Concluído",
+          "Pipes": "Dutos"
+        },
+        "ru": {
+          "All": "Все",
+          "Construction": "Строительство",
+          "AND": "И",
+          "None": "Нет",
+          "Loose": "Сыпучие материалы",
+          "Finished": "Завершено",
+          "Pipes": "Трубы"
+        },
+        "sv": {
+          "All": "Alla",
+          "Construction": "Byggnation",
+          "AND": "OCH",
+          "None": "Ingen",
+          "Loose": "Bulk",
+          "Finished": "Slutförd",
+          "Pipes": "Rör"
+        },
+        "zh": {
+          "All": "所有",
+          "Construction": "建造",
+          "None": "无",
+          "Loose": "松散",
+          "Finished": "已完成",
+          "Pipes": "管道"
+        }
+      }
     }
   },
   "keys_needing_translation": 1

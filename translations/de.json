@@ -289,7 +289,7 @@
   ],
   [
     "DesignerToolkit.SettingsExtraDirectionMarkersDescription",
-    "Wähle „Baupläne“ für Rohre in der Vorschau, in der Planung und im Bau. „Alle“ zeigt zusätzliche Pfeile auch auf fertigen Rohren. „Keine“ behält die ursprünglichen Markierungen bei."
+    "Wähle „Baupläne“ für Vorschauen, geplante Abschnitte und Abschnitte im Bau. „Alle“ zeigt Pfeile auch auf fertigen Rohren und U-förmigen Förderbändern. „Keine“ behält die ursprünglichen Markierungen bei."
   ],
   [
     "DesignerToolkit.SettingsMarkersNone",

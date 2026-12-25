@@ -25,8 +25,10 @@ namespace CoIDesignerToolkit;
 internal static partial class PipeDirections
 {
     private static readonly ModLogger s_log = new("BDT.PipeDirections");
-    private static readonly PipeMaterial s_small = new(false);
-    private static readonly PipeMaterial s_large = new(true);
+    private static readonly MarkerMaterial s_small = new(Atlas.Pipes);
+    private static readonly MarkerMaterial s_large = new(Atlas.LargePipes);
+    private static readonly MarkerMaterial s_loose = new(Atlas.LooseBelt);
+    private enum Atlas { Pipes, LargePipes, LooseBelt }
     private static Material? s_finished, s_blueprint, s_preview;
     internal static LayoutEntityPreviewManager? Previews { private get; set; }
 
@@ -49,6 +51,7 @@ internal static partial class PipeDirections
     {
         switch (__0)
         {
+            case "Assets/Base/Transports/ConveyorLoose/ConveyorLoose.mat": s_loose.Source = __result; break;
             case "Assets/Base/Transports/Pipes/Pipes.mat": s_small.Source = __result; break;
             case "Assets/Base/Transports/Pipes/Pipes2.mat": s_large.Source = __result; break;
             case "Assets/Base/Transports/TransportInstanced.mat": s_finished = __result; break;
@@ -59,12 +62,13 @@ internal static partial class PipeDirections
 
     private static void OnMaterialCreated(Material __0, Material __1, Material __result)
     {
-        var pipe = ReferenceEquals(__1, s_small.Source) ? s_small :
-            ReferenceEquals(__1, s_large.Source) ? s_large : null;
-        if (pipe == null) return;
+        var marker = ReferenceEquals(__1, s_small.Source) ? s_small :
+            ReferenceEquals(__1, s_large.Source) ? s_large :
+            ReferenceEquals(__1, s_loose.Source) ? s_loose : null;
+        if (marker == null) return;
         bool ghost = ReferenceEquals(__0, s_blueprint) || ReferenceEquals(__0, s_preview);
         if (ghost || ReferenceEquals(__0, s_finished))
-            pipe.Track(__result, ghost);
+            marker.Track(__result, ghost);
     }
 
     private static bool Enabled(bool ghost) => DesignerToolkitSettings.ExtraDirectionMarkers switch
@@ -78,6 +82,7 @@ internal static partial class PipeDirections
     {
         s_small.Refresh();
         s_large.Refresh();
+        s_loose.Refresh();
     }
 
     internal static void Dispose()
@@ -86,12 +91,13 @@ internal static partial class PipeDirections
         s_finished = s_blueprint = s_preview = null;
         s_small.Dispose();
         s_large.Dispose();
+        s_loose.Dispose();
     }
 
-    private sealed class PipeMaterial : IDisposable
+    private sealed class MarkerMaterial : IDisposable
     {
-        private readonly bool m_tierFour;
-        // One entry per renderer material, shared by every pipe in its chunk.
+        private readonly Atlas m_atlas;
+        // One entry per renderer material, shared by every transport in its chunk.
         private readonly Dictionary<Material, bool> m_targets = new();
         internal Material? Source;
         private Texture2D? m_mask;
@@ -99,7 +105,7 @@ internal static partial class PipeDirections
         private Texture2D? m_normals;
         private bool m_attempted;
 
-        internal PipeMaterial(bool tierFour) => m_tierFour = tierFour;
+        internal MarkerMaterial(Atlas atlas) => m_atlas = atlas;
 
         internal void Track(Material material, bool ghost)
         {
@@ -144,15 +150,15 @@ internal static partial class PipeDirections
                 // The blue channel of the packed map controls the dark paint.
                 // Keep relief and surface details aligned with it so the old
                 // hatching and rivets never cut through a side chevron.
-                m_mask = Remap(source, "_MetallicGlossMap", m_tierFour);
-                m_normals = Remap(source, "_BumpMap", m_tierFour);
-                m_surface = Remap(source, "_MainTex", m_tierFour);
-                s_log.Info($"Prepared pipe markings for {source.name}.");
+                m_mask = Remap(source, "_MetallicGlossMap", m_atlas);
+                m_normals = Remap(source, "_BumpMap", m_atlas);
+                m_surface = Remap(source, "_MainTex", m_atlas);
+                s_log.Info($"Prepared direction markings for {source.name}.");
             }
             catch (Exception ex)
             {
                 ReleaseTextures();
-                s_log.Warning($"Using original pipe markings for {source.name}. {ex.Message}");
+                s_log.Warning($"Using original direction markings for {source.name}. {ex.Message}");
             }
         }
 
@@ -177,11 +183,11 @@ internal static partial class PipeDirections
     // 1024 gives about 170 texels per tile. The game textures are GPU-only.
     private const int Size = 1024;
 
-    private static Texture2D Remap(Material material, string property, bool tierFour)
+    private static Texture2D Remap(Material material, string property, Atlas atlas)
     {
         if (!material.HasProperty(property) || material.GetTexture(property) is not Texture2D source ||
             source.width != source.height)
-            throw new InvalidOperationException($"Unexpected pipe texture for {property}.");
+            throw new InvalidOperationException($"Unexpected transport texture for {property}.");
 
         bool linear = property != "_MainTex";
         var result = new Texture2D(Size, Size, TextureFormat.RGBA32, mipChain: true, linear: linear)
@@ -209,7 +215,10 @@ internal static partial class PipeDirections
             }
 
             var pixels = result.GetPixels32();
-            RemapBands(pixels, tierFour, property == "_MetallicGlossMap");
+            if (atlas == Atlas.LooseBelt)
+                MarkLooseBelts(pixels, property == "_MainTex");
+            else
+                RemapBands(pixels, atlas == Atlas.LargePipes, property == "_MetallicGlossMap");
             result.SetPixels32(pixels);
             result.Apply(updateMipmaps: true, makeNoLongerReadable: true);
             return result;
@@ -218,6 +227,74 @@ internal static partial class PipeDirections
         {
             Object.Destroy(result);
             throw;
+        }
+    }
+
+    // The six panels repeat along +U (flow). Both outer walls share V.
+    // Coordinates are in the 1024-square working copy, measured from below.
+    private static void MarkLooseBelts(Color32[] pixels, bool albedo)
+    {
+        var row = new Color32[170];
+        // Sample inside each paint colour, away from blended stripe edges.
+        var orangePaint = pixels[657 * Size + 43];
+        var blackPaint = pixels[657 * Size + 59];
+        for (int panel = 0; panel < 6; panel++)
+        {
+            int start = (panel * Size + 3) / 6;
+            if (albedo)
+            {
+                var blue = pixels[422 * Size + start + 85];
+                int orange = 0;
+                for (int x = 25; x < 145; x++)
+                {
+                    var color = pixels[657 * Size + start + x];
+                    if (color.r > color.b + 100) orange++;
+                }
+                if (blue.b < blue.r + 80 || orange < 40 || orange > 80)
+                    throw new InvalidOperationException("Unexpected loose conveyor panel layout.");
+            }
+
+            // I. Cover the two recessed dots with nearby clean steel, then
+            // paint two black arrows, leaving the panel joints alone.
+            // Work downwards so the donor rows still contain unpainted steel.
+            for (int y = 205; y >= 169; y--)
+            {
+                int offset = y * Size + start;
+                int bend = 18 - Math.Abs(y - 187);
+                for (int x = 10; x < 161; x++)
+                {
+                    if (y >= 188 && (x < 37 || x > 134))
+                        pixels[offset + x] = pixels[offset + x - 20 * Size];
+                    int dx = x - bend;
+                    if (albedo && ((dx >= 25 && dx < 55) || (dx >= 97 && dx < 127)))
+                        pixels[offset + x] = new Color32(32, 32, 32, 255);
+                }
+            }
+
+            // II. Bend both ends of the long inset. Move the bevel and
+            // gloss with the paint, keeping the corner fasteners outside.
+            for (int y = 405; y <= 439; y++)
+            {
+                int offset = y * Size + start;
+                Array.Copy(pixels, offset, row, 0, row.Length);
+                int shift = 10 - (3 * Math.Abs(y - 422) + 1) / 2;
+                for (int x = 12; x < 159; x++)
+                    pixels[offset + x] = row[Math.Max(15, Math.Min(156, x - shift))];
+            }
+
+            // III. The old diagonal paint extends into the bevel. Clear its
+            // filtered fringe on all four sides before generating mipmaps.
+            for (int y = 640; y <= 674; y++)
+            {
+                int inset = 16 - Math.Abs(y - 657);
+                int offset = y * Size + start;
+                for (int x = 18; x <= 151; x++)
+                {
+                    bool inside = inset >= 0 && x >= 21 && x <= 148;
+                    bool painted = inside && (x - 21 + 32 - inset) % 32 < 16;
+                    pixels[offset + x] = painted ? orangePaint : blackPaint;
+                }
+            }
         }
     }
 

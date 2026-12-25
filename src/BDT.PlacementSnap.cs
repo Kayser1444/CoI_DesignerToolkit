@@ -34,7 +34,7 @@ internal sealed partial class PlacementSession
     private static void InstallSnap(Harmony harmony)
     {
         harmony.Patch(AccessTools.DeclaredMethod(typeof(Placer.DragPlacementHelper), "startDrag"),
-            prefix: new HarmonyMethod(typeof(PlacementSession), nameof(BeginDrag)));
+            postfix: new HarmonyMethod(typeof(PlacementSession), nameof(BeginDrag)));
         harmony.Patch(AccessTools.DeclaredMethod(typeof(Placer), "getCursorPosition"),
             postfix: new HarmonyMethod(typeof(PlacementSession), nameof(DragCursor)));
     }
@@ -88,7 +88,8 @@ internal sealed partial class PlacementSession
     }
 
     private bool CanSnap => copy && Eligible && !SelectingLiftHeight;
-    private bool Searching => CanSnap && Settings.SnapToPresent && !locked && !p.m_dragPlacementHelper.IsDragging;
+    private bool SnapEnabled => CanSnap && Settings.SnapToPresent && !locked;
+    private bool Searching => SnapEnabled && !p.m_dragPlacementHelper.IsDragging;
 
     private void HideSnap()
     {
@@ -173,9 +174,11 @@ internal sealed partial class PlacementSession
     {
         if (s_active is not { } s || s.p != __instance.m_parent) return;
         s.dragOffset = default;
-        if (!s.Searching) return;
+        if (!s.SnapEnabled) return;
+        // Only after startDrag populates the group and transforms can the
+        // game round the cursor consistently for odd-sized footprints.
         var raw = s.p.getCursorPosition(__instance.getCursorHints());
-        s.dragOffset = s.p.m_helper.Transform.Position - raw;
+        s.dragOffset = __instance.m_dragStartTile - raw;
         s.heldMatch = s.lastRaw = null;
     }
 

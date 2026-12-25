@@ -289,7 +289,7 @@
   ],
   [
     "DesignerToolkit.SettingsExtraDirectionMarkersDescription",
-    "Choisissez « En projet » pour les aperçus et les tuyaux prévus ou en construction. « Tous » ajoute aussi des flèches aux tuyaux terminés. « Aucun » conserve les marquages d’origine."
+    "Choisissez « En projet » pour les aperçus et les tronçons prévus ou en construction. « Tous » ajoute aussi des flèches aux tuyaux et convoyeurs en U terminés. « Aucun » conserve les marquages d’origine."
   ],
   [
     "DesignerToolkit.SettingsMarkersNone",

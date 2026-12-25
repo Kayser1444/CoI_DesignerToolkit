@@ -289,7 +289,7 @@
   ],
   [
     "DesignerToolkit.SettingsExtraDirectionMarkersDescription",
-    "Välj ”Byggplaner” för att visa extra pilar på rör i förhandsvisning, planerade rör och rör som byggs. ”Alla” visar dem även på färdiga rör. ”Inga” behåller de ursprungliga markeringarna."
+    "Välj ”Byggplaner” för att visa pilar vid förhandsvisning, planering och bygge. ”Alla” visar även pilar på färdiga rör och bulkband. ”Inga” behåller de ursprungliga markeringarna."
   ],
   [
     "DesignerToolkit.SettingsMarkersNone",

@@ -186,15 +186,15 @@ internal static class BdtLocalization
     public static LocStr SettingsLegacyBeltConfigurationsDescription =
         Loc.Str("DesignerToolkit.SettingsLegacyBeltConfigurationsDescription", "Enables Update 1 style transport construction, allowing transports to turn and incline/decline on the same tile (making curvy incline belts possible to construct directly).", "Settings row description for allowing legacy belt configurations (curvy incline belts).");
     public static LocStr SettingsExtraDirectionMarkers =
-        Loc.Str("DesignerToolkit.SettingsExtraDirectionMarkers", "Extra direction markers", "Player preference for extra chevrons around pipes.");
+        Loc.Str("DesignerToolkit.SettingsExtraDirectionMarkers", "Extra direction markers", "Player preference for extra chevrons on pipes and loose belts.");
     public static LocStr SettingsExtraDirectionMarkersDescription =
-        Loc.Str("DesignerToolkit.SettingsExtraDirectionMarkersDescription", "Choose Ghosts for pipe previews, planned pipes and pipes under construction. All also adds chevrons to finished pipes. None keeps the original markings.", "Description of which pipe construction states receive extra direction markers.");
+        Loc.Str("DesignerToolkit.SettingsExtraDirectionMarkersDescription", "Choose Ghosts for previews, plans and construction. All also adds chevrons to finished pipes and loose belts. None keeps the original markings.", "Description of which transport construction states receive extra direction markers.");
     public static LocStr SettingsMarkersNone =
-        Loc.Str("DesignerToolkit.SettingsMarkersNone", "None", "Use the original pipe markings in every state.");
+        Loc.Str("DesignerToolkit.SettingsMarkersNone", "None", "Use the original transport markings in every state.");
     public static LocStr SettingsMarkersGhosts =
-        Loc.Str("DesignerToolkit.SettingsMarkersGhosts", "Ghosts", "Extra direction markers for pipe previews and unfinished pipes only.");
+        Loc.Str("DesignerToolkit.SettingsMarkersGhosts", "Ghosts", "Extra direction markers for previews and unfinished transports only.");
     public static LocStr SettingsMarkersAll =
-        Loc.Str("DesignerToolkit.SettingsMarkersAll", "All", "Extra direction markers for all pipes, including finished pipes.");
+        Loc.Str("DesignerToolkit.SettingsMarkersAll", "All", "Extra direction markers for pipes and loose belts, including finished ones.");
     public static LocStr SettingsPreColorPipes =
         Loc.Str("DesignerToolkit.SettingsPreColorPipes", "Pre-color pipes", "Settings row label for pre-coloring empty pipes.");
     public static LocStr SettingsPreColorPipesDescription =

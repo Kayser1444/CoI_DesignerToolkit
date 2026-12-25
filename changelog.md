@@ -2,6 +2,11 @@
 
 This private changelog tracks in-progress and alpha changes for maintainers and testers. Public release notes still live in `changelog.txt` and are updated only when packaging or releasing.
 
+## v0.19.0 [unreleased]
+
+- Extend Extra direction markers to loose belt sides. Choose All to see black T1, long blue T2 and orange-and-black T3 chevrons on full, stationary belts.
+- Fix a one-tile jump when starting a drag from a snapped building preview. Use the same cursor rounding as the active drag.
+
 ## v0.18.1 [packaged]
 
 - Keep multiple rulers visible while building. Hover to highlight a ruler and read its measurements. At crossings, prefer endpoints, then the closest line, then the newest ruler. Right-click removes one ruler and Shift + right-click clears all. Canceling a drag preserves existing guides.

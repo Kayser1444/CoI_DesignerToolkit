@@ -185,7 +185,7 @@
   "DesignerToolkit.SettingsBlueprintSpacingLabel": "Blueprint spacing",
   "DesignerToolkit.SettingsBuildBehaviorsHeading": "BUILD BEHAVIORS",
   "DesignerToolkit.SettingsExtraDirectionMarkers": "Extra direction markers",
-  "DesignerToolkit.SettingsExtraDirectionMarkersDescription": "Choose Ghosts for pipe previews, planned pipes and pipes under construction. All also adds chevrons to finished pipes. None keeps the original markings.",
+  "DesignerToolkit.SettingsExtraDirectionMarkersDescription": "Choose Ghosts for previews, plans and construction. All also adds chevrons to finished pipes and loose belts. None keeps the original markings.",
   "DesignerToolkit.SettingsGlobalHotkeyTooltip": "This keybind is registered with the game's controls system and can be configured in the vanilla Settings | Controls menu.",
   "DesignerToolkit.SettingsHeightFilterAll": "All",
   "DesignerToolkit.SettingsHeightFilterControlsTooltip": "These keybinds are registered with the game's controls system and can be configured in the vanilla Settings | Controls menu.",

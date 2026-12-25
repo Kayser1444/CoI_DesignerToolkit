@@ -289,7 +289,7 @@
   ],
   [
     "DesignerToolkit.SettingsExtraDirectionMarkersDescription",
-    "Scegli «In progetto» per le anteprime e i tubi pianificati o in costruzione. «Tutti» aggiunge le frecce anche ai tubi completati. «Nessuno» mantiene i contrassegni originali."
+    "Scegli «In progetto» per le anteprime e i tratti pianificati o in costruzione. «Tutti» aggiunge le frecce anche ai tubi e ai nastri per sfusi completati. «Nessuno» mantiene i contrassegni originali."
   ],
   [
     "DesignerToolkit.SettingsMarkersNone",

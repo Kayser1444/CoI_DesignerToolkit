@@ -150,7 +150,7 @@ internal sealed class RegressionFixture
         foreach (int x in new[] { 0, 12, 24 })
             configs.Add(new EntityConfigData(store, context) { Transform = new TileTransform(origin.AddX(x)) });
         int y = 10;
-        foreach (string id in new[] { "FlatConveyorT1", "PipeT1", "PipeT2", "PipeT3", "PipeT4" })
+        foreach (string id in new[] { "FlatConveyorT1", "PipeT1", "PipeT2", "PipeT3", "PipeT4", "LooseMaterialConveyor" })
         {
             var proto = db.All<TransportProto>().First(p => p.Id.Value == id);
             var start = origin.AddY(y).AddZ(id == "PipeT4" ? 2 : 0);
@@ -175,6 +175,7 @@ internal sealed class RegressionFixture
         DesignerToolkitSettings.RegressionBuild(true);
         for (int i = 0; i < 80 && !pipes.All(t => t.IsConstructed); i++) yield return 1;
         Require(pipes.All(t => t.IsConstructed) && Lines.Any(t => t.IsConstructed && t.Prototype.Id.Value == "FlatConveyorT1")
+            && Lines.Any(t => t.IsConstructed && t.Prototype.Id.Value == "LooseMaterialConveyor")
             && Buildings.Count(b => b.IsConstructed && b.Prototype == store) == 3, "Incomplete instant build");
         yield return 6;
     }

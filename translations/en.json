@@ -289,7 +289,7 @@
   ],
   [
     "DesignerToolkit.SettingsExtraDirectionMarkersDescription",
-    "Choose Ghosts for pipe previews, planned pipes and pipes under construction. All also adds chevrons to finished pipes. None keeps the original markings."
+    "Choose Ghosts for previews, plans and construction. All also adds chevrons to finished pipes and loose belts. None keeps the original markings."
   ],
   [
     "DesignerToolkit.SettingsMarkersNone",
