@@ -1,3 +1,8 @@
+v0.19.0 | 2026-12-25
+
+* See which way full U-shape conveyors run while paused. Set **Extra direction markers** to **All** in **Player preferences** to show chevrons on both sides of all three tiers
+* Fixed: A snapped building preview could jump one tile when you started dragging
+
 v0.18.1 | 2026-12-24
 
 * Keep several **Rulers** visible while building. Drag on empty terrain to add a ruler and hover over any ruler to see its measurements
