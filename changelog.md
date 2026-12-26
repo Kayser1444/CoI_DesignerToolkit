@@ -2,6 +2,10 @@
 
 This private changelog tracks in-progress and alpha changes for maintainers and testers. Public release notes still live in `changelog.txt` and are updated only when packaging or releasing.
 
+## v0.20.0 [unreleased]
+
+- Move player preferences and new world defaults to Settings → Mods. Keep current world settings in Alt+M.
+
 ## v0.19.0 [released]
 
 - Extend Extra direction markers to loose belt sides. Choose All to see black T1, long blue T2 and orange-and-black T3 chevrons on full, stationary belts.
