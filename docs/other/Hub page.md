@@ -4,10 +4,6 @@
 
 Building a factory in stages? Line up the next blueprint with the belts you already have, nudge it one tile and check which connections fit before you place it. **Blueprint Designer’s Toolkit (BDT)** also helps you measure a site, spot bottlenecks and update a design without losing its place in the book.
 
-Press **Alt+L** to mark out several distances at once. Leave the rulers in place while you build. Turn on **Ruler numbers** in Player preferences to show the measurements on the map.
-
-To see which way a full U-shape conveyor runs while paused, set **Extra direction markers** to **All** in **Player preferences → Build behaviors**. Chevrons on both sides show the flow direction.
-
 **Only the designer needs BDT.** People who download your blueprints can use them in the vanilla game.
 
 [**Open the BDT wiki**](https://coigame.com/Wiki/Mods/DesignerToolkit) for a first build, illustrated guides, keyboard shortcuts and settings.
