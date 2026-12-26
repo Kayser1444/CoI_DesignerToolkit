@@ -1,5 +1,97 @@
 [
   [
+    "DesignerToolkit.EnergyTitle",
+    "Energikällor"
+  ],
+  [
+    "DesignerToolkit.EnergySources",
+    "Källor"
+  ],
+  [
+    "DesignerToolkit.EnergySource",
+    "Energikälla"
+  ],
+  [
+    "DesignerToolkit.EnergyType",
+    "Turbintyp"
+  ],
+  [
+    "DesignerToolkit.EnergyCurrent",
+    "Nu"
+  ],
+  [
+    "DesignerToolkit.EnergyWeek",
+    "7 dagar"
+  ],
+  [
+    "DesignerToolkit.EnergyMonth",
+    "30 dagar"
+  ],
+  [
+    "DesignerToolkit.EnergyBack",
+    "Tillbaka"
+  ],
+  [
+    "DesignerToolkit.EnergyUnknown",
+    "Okänd"
+  ],
+  [
+    "DesignerToolkit.EnergyOther",
+    "Övrigt"
+  ],
+  [
+    "DesignerToolkit.EnergyNuclear",
+    "Kärnkraft"
+  ],
+  [
+    "DesignerToolkit.EnergyCombustion",
+    "Förbränning"
+  ],
+  [
+    "DesignerToolkit.EnergyRecovery",
+    "Energiåtervinning"
+  ],
+  [
+    "DesignerToolkit.EnergySolar",
+    "Solkraft"
+  ],
+  [
+    "DesignerToolkit.EnergyRemaining",
+    "Återstående källor"
+  ],
+  [
+    "DesignerToolkit.EnergyEmpty",
+    "Ingen el producerades under perioden."
+  ],
+  [
+    "DesignerToolkit.EnergyWaiting",
+    "Väntar på det första simuleringssteget."
+  ],
+  [
+    "DesignerToolkit.EnergyUnavailable",
+    "Energispårning är inte tillgänglig."
+  ],
+  [
+    "DesignerToolkit.EnergyExplanation",
+    "Ursprunget är okänt för ånga och axelenergi som redan fanns lagrade när spelet lästes in. Andelen kan minska när ny energi tillförs."
+  ],
+  [
+    "DesignerToolkit.EnergySelection",
+    "av urvalet"
+  ],
+  [
+    "DesignerToolkit.EnergyIsland",
+    "av öns elproduktion"
+  ],
+  [
+    "DesignerToolkit.EnergyRestored",
+    "{0} av {1} dagar sedan inläsning · resten från sparfilen"
+  ],
+  [
+    "DesignerToolkit.EnergyCoverage",
+    "{0} av {1} dagar registrerade"
+  ],
+  [
     "DesignerToolkit.NudgeModeTip",
     "Finjustering. Klicka för att låsa förhandsvisningen. Flytta den en ruta med finjusteringstangenterna eller håll ned Skift (×{0}) eller Ctrl (×{1}). Klicka för att placera. Avsluta med högerklick eller Esc."
   ],

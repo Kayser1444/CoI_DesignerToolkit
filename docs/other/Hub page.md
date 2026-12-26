@@ -4,6 +4,8 @@
 
 Building a factory in stages? Line up the next blueprint with the belts you already have, nudge it one tile and check which connections fit before you place it. **Blueprint Designer’s Toolkit (BDT)** also helps you measure a site, spot bottlenecks and update a design without losing its place in the book.
 
+How much electricity comes from burning fuel, and how much do you recover from industrial processes? Open **Statistics → Electricity → Production → Energy sources**. Compare current output with the last 7 or 30 days. Choose **Sources** beside a generator to follow its turbines back to the steam supply.
+
 **Only the designer needs BDT.** People who download your blueprints can use them in the vanilla game.
 
 [**Open the BDT wiki**](https://coigame.com/Wiki/Mods/DesignerToolkit) for a first build, illustrated guides, keyboard shortcuts and settings.
@@ -14,7 +16,7 @@ Building a factory in stages? Line up the next blueprint with the belts you alre
 - **In Sandbox**, build while paused, limit a belt’s throughput or temporarily suppress a technology to test an earlier version of your factory. Those test limits and research choices stay out of shared blueprints.
 - **Adding BDT** works with existing saves. New games start paused by default and save as **Initial** on the first unpause. You can change both choices.
 - **Removing BDT** leaves your save playable and your blueprints usable. Let queued moves, replacements and product removals finish first. Undo history lasts only for the current session.
-- **Settings** let you choose which tools to use. Steam Cloud can sync player preferences and new-world defaults across PCs. World settings stay in their save.
+- **Settings → Mods** contains player preferences and new-world defaults. Press **Alt+M** for current world settings. Steam Cloud can sync player preferences and new-world defaults across PCs. World settings stay in their save.
 
 ## Compatibility and support
 

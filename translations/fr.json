@@ -1,5 +1,97 @@
 [
   [
+    "DesignerToolkit.EnergyTitle",
+    "Sources d’énergie"
+  ],
+  [
+    "DesignerToolkit.EnergySources",
+    "Sources"
+  ],
+  [
+    "DesignerToolkit.EnergySource",
+    "Source d’énergie"
+  ],
+  [
+    "DesignerToolkit.EnergyType",
+    "Type de turbine"
+  ],
+  [
+    "DesignerToolkit.EnergyCurrent",
+    "Actuel"
+  ],
+  [
+    "DesignerToolkit.EnergyWeek",
+    "7 jours"
+  ],
+  [
+    "DesignerToolkit.EnergyMonth",
+    "30 jours"
+  ],
+  [
+    "DesignerToolkit.EnergyBack",
+    "Retour"
+  ],
+  [
+    "DesignerToolkit.EnergyUnknown",
+    "Inconnue"
+  ],
+  [
+    "DesignerToolkit.EnergyOther",
+    "Autres"
+  ],
+  [
+    "DesignerToolkit.EnergyNuclear",
+    "Nucléaire"
+  ],
+  [
+    "DesignerToolkit.EnergyCombustion",
+    "Combustion"
+  ],
+  [
+    "DesignerToolkit.EnergyRecovery",
+    "Récupération d’énergie"
+  ],
+  [
+    "DesignerToolkit.EnergySolar",
+    "Solaire"
+  ],
+  [
+    "DesignerToolkit.EnergyRemaining",
+    "Sources restantes"
+  ],
+  [
+    "DesignerToolkit.EnergyEmpty",
+    "Aucune électricité produite durant cette période."
+  ],
+  [
+    "DesignerToolkit.EnergyWaiting",
+    "En attente du premier pas de simulation."
+  ],
+  [
+    "DesignerToolkit.EnergyUnavailable",
+    "Le suivi de l’énergie est indisponible."
+  ],
+  [
+    "DesignerToolkit.EnergyExplanation",
+    "L’origine de la vapeur et de l’énergie des arbres de transmission déjà stockées au chargement est inconnue. Cette part peut diminuer à mesure que de l’énergie arrive."
+  ],
+  [
+    "DesignerToolkit.EnergySelection",
+    "de la sélection"
+  ],
+  [
+    "DesignerToolkit.EnergyIsland",
+    "de la production de l’île"
+  ],
+  [
+    "DesignerToolkit.EnergyRestored",
+    "{0} jours sur {1} depuis le chargement · reste issu de la sauvegarde"
+  ],
+  [
+    "DesignerToolkit.EnergyCoverage",
+    "{0} jours sur {1} enregistrés"
+  ],
+  [
     "DesignerToolkit.NudgeModeTip",
     "Placement précis. Cliquez pour figer l’aperçu. Utilisez les touches de déplacement pour le déplacer d’une case ou maintenez Maj (×{0}) ou Ctrl (×{1}). Cliquez pour placer. Clic droit ou Échap pour quitter."
   ],

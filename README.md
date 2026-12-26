@@ -240,7 +240,15 @@ Set **Extra direction markers** in **Player preferences → Build behaviors**. C
 
 BDT can give empty fluid and molten pipes an initial color based on connected upstream sources. Multiple source fluids are blended equally, while vanilla flow coloring remains authoritative once products enter the pipe.
 
-Enable **Pre-color pipes** under **BUILD BEHAVIORS** in Mod Settings. See [Pre-color pipes](docs/player/pipe-pre-coloring.md) for details.
+Enable **Pre-color pipes** under **Settings → Mods → Blueprint Designer's Toolkit → Player preferences → Build behaviors**. See [Pre-color pipes](docs/player/pipe-pre-coloring.md) for details.
+
+### Energy sources
+
+Open **Statistics → Electricity → Production → Energy sources** for island-wide generation. Choose **Sources** on a producer row to focus on one generator type. For shaft-driven generators, select **Turbine type** to follow a turbine's output back to its steam sources. Click a segment or legend entry to explore it. Click a name above the chart to return to that level.
+
+Percentages refer to the current selection. Hover for the island share. **Current** shows the last simulation tick. The 7-day and 30-day views average all elapsed ticks, including idle time. After loading, the saved averages fill the missing part of each period until live samples replace them.
+
+**Unknown** includes energy in steam buffers and flywheels at load. It can rise when a reserve starts discharging. **Other** covers identified producers without a specific category. Generation is gross, so recovered electricity appears here even if the process also consumes power.
 
 ### Reservoir insights
 
@@ -333,7 +341,7 @@ During dismantling, the pickup segment ends at the share of materials still on s
 
 ### Mod settings
 
-Open BDT settings with `Alt+M`. Change keyboard shortcuts under **Settings | Controls**.
+In a loaded game, open **Esc → Settings → Mods** for player preferences and new world defaults. Press `Alt+M` for current world settings. Change keyboard shortcuts under **Settings → Controls**.
 
 When **Free look mode** uses Alt, Shift, or Ctrl alone, the same modifier can still be used in keyboard shortcuts. Free look retains control during mouse gestures.
 

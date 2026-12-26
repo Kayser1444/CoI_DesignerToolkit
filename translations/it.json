@@ -1,5 +1,97 @@
 [
   [
+    "DesignerToolkit.EnergyTitle",
+    "Fonti di energia"
+  ],
+  [
+    "DesignerToolkit.EnergySources",
+    "Fonti"
+  ],
+  [
+    "DesignerToolkit.EnergySource",
+    "Fonte di energia"
+  ],
+  [
+    "DesignerToolkit.EnergyType",
+    "Tipo di turbina"
+  ],
+  [
+    "DesignerToolkit.EnergyCurrent",
+    "Attuale"
+  ],
+  [
+    "DesignerToolkit.EnergyWeek",
+    "7 giorni"
+  ],
+  [
+    "DesignerToolkit.EnergyMonth",
+    "30 giorni"
+  ],
+  [
+    "DesignerToolkit.EnergyBack",
+    "Indietro"
+  ],
+  [
+    "DesignerToolkit.EnergyUnknown",
+    "Sconosciuta"
+  ],
+  [
+    "DesignerToolkit.EnergyOther",
+    "Altre"
+  ],
+  [
+    "DesignerToolkit.EnergyNuclear",
+    "Nucleare"
+  ],
+  [
+    "DesignerToolkit.EnergyCombustion",
+    "Combustione"
+  ],
+  [
+    "DesignerToolkit.EnergyRecovery",
+    "Recupero energetico"
+  ],
+  [
+    "DesignerToolkit.EnergySolar",
+    "Solare"
+  ],
+  [
+    "DesignerToolkit.EnergyRemaining",
+    "Fonti rimanenti"
+  ],
+  [
+    "DesignerToolkit.EnergyEmpty",
+    "Nessuna elettricità generata in questo periodo."
+  ],
+  [
+    "DesignerToolkit.EnergyWaiting",
+    "In attesa del primo passo della simulazione."
+  ],
+  [
+    "DesignerToolkit.EnergyUnavailable",
+    "Monitoraggio energetico non disponibile."
+  ],
+  [
+    "DesignerToolkit.EnergyExplanation",
+    "L’origine del vapore e dell’energia degli alberi già accumulati al caricamento è sconosciuta. Questa quota può diminuire con l’arrivo di nuova energia."
+  ],
+  [
+    "DesignerToolkit.EnergySelection",
+    "della selezione"
+  ],
+  [
+    "DesignerToolkit.EnergyIsland",
+    "della produzione dell’isola"
+  ],
+  [
+    "DesignerToolkit.EnergyRestored",
+    "{0} giorni su {1} dal caricamento · resto dal salvataggio"
+  ],
+  [
+    "DesignerToolkit.EnergyCoverage",
+    "{0} giorni su {1} registrati"
+  ],
+  [
     "DesignerToolkit.NudgeModeTip",
     "Posizionamento preciso. Fai clic per fissare l’anteprima. Usa i tasti di spostamento per muoverla di una casella o tieni premuto Maiusc (×{0}) o Ctrl (×{1}). Fai clic per posizionarla. Clic destro o Esc per uscire."
   ],

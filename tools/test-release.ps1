@@ -35,7 +35,7 @@ $latest = Join-Path $artifacts 'latest.json'
 $instructions = 'Run pwsh -NoProfile -File ./tools/test-release.ps1 and review docs/test/gameplay-regression.md.'
 $expectedGroups = @('library','blueprints','normalize','research','installation','ruler','placement',
     'transports','height','markers','layout','zoom','environment','pillars','undo','cut','fluid','replace','cleanup')
-$minimumChecks = [ordered]@{ Update43Contracts = 27; UndoPatchContracts = 4; GroundwaterContracts = 1 }
+$minimumChecks = [ordered]@{ Update43Contracts = 27; UndoPatchContracts = 4; GroundwaterContracts = 1; EnergyContracts = 9 }
 $expectedStages = @('Preflight','Debug build','Release build and test isolation','Localization') +
     @($minimumChecks.Keys) + @('Release contracts','Package contents','Live Baseline','Close and restore','Game log')
 $passPattern = '^(PASS:|Placement contracts passed|Pipe directions passed)'
@@ -332,6 +332,7 @@ try {
                 Update43Contracts { Invoke-Dotnet @($runner,$ManagedPath,"$debug/DesignerToolkit.dll") }
                 UndoPatchContracts { Invoke-Dotnet @($runner,$debug,$ManagedPath) }
                 GroundwaterContracts { Invoke-Dotnet @($runner,$ManagedPath) }
+                EnergyContracts { Invoke-Dotnet @($runner) }
             }
         }
     }

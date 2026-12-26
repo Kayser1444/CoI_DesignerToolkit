@@ -46,7 +46,8 @@ internal static partial class DesignerToolkitSettings
 
         void Add(Page page, LocStr title, int order) =>
             ModSettings.RegisterTab(new ModSettingsTab("designer-toolkit", L.ModName.AsFormatted,
-                title.AsFormatted, order, () => BuildPage(page), SETTINGS_TAB_ICON_ASSET, tabId: page.ToString()));
+                title.AsFormatted, order, () => BuildPage(page), SETTINGS_TAB_ICON_ASSET, tabId: page.ToString(),
+                destination: page == Page.World ? SettingsDestination.World : SettingsDestination.Preferences));
     }
 
     private static bool Includes(Page page, Setting item) => page switch

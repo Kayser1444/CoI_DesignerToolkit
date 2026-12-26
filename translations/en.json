@@ -1,5 +1,97 @@
 [
   [
+    "DesignerToolkit.EnergyTitle",
+    "Energy sources"
+  ],
+  [
+    "DesignerToolkit.EnergySources",
+    "Sources"
+  ],
+  [
+    "DesignerToolkit.EnergySource",
+    "Energy source"
+  ],
+  [
+    "DesignerToolkit.EnergyType",
+    "Turbine type"
+  ],
+  [
+    "DesignerToolkit.EnergyCurrent",
+    "Current"
+  ],
+  [
+    "DesignerToolkit.EnergyWeek",
+    "7 days"
+  ],
+  [
+    "DesignerToolkit.EnergyMonth",
+    "30 days"
+  ],
+  [
+    "DesignerToolkit.EnergyBack",
+    "Back"
+  ],
+  [
+    "DesignerToolkit.EnergyUnknown",
+    "Unknown"
+  ],
+  [
+    "DesignerToolkit.EnergyOther",
+    "Other"
+  ],
+  [
+    "DesignerToolkit.EnergyNuclear",
+    "Nuclear"
+  ],
+  [
+    "DesignerToolkit.EnergyCombustion",
+    "Combustion"
+  ],
+  [
+    "DesignerToolkit.EnergyRecovery",
+    "Energy recovery"
+  ],
+  [
+    "DesignerToolkit.EnergySolar",
+    "Solar"
+  ],
+  [
+    "DesignerToolkit.EnergyRemaining",
+    "Remaining sources"
+  ],
+  [
+    "DesignerToolkit.EnergyEmpty",
+    "No electricity generated in this period."
+  ],
+  [
+    "DesignerToolkit.EnergyWaiting",
+    "Waiting for the first simulation tick."
+  ],
+  [
+    "DesignerToolkit.EnergyUnavailable",
+    "Energy tracking is unavailable."
+  ],
+  [
+    "DesignerToolkit.EnergyExplanation",
+    "Steam or shaft energy already stored at load has no recorded origin. This share can fall as new energy arrives."
+  ],
+  [
+    "DesignerToolkit.EnergySelection",
+    "of selection"
+  ],
+  [
+    "DesignerToolkit.EnergyIsland",
+    "of island production"
+  ],
+  [
+    "DesignerToolkit.EnergyRestored",
+    "{0} of {1} days live · remainder from save"
+  ],
+  [
+    "DesignerToolkit.EnergyCoverage",
+    "{0} of {1} days recorded"
+  ],
+  [
     "DesignerToolkit.NudgeModeTip",
     "Nudge mode. Click to hold the preview. Use the nudge keys to move one tile, or hold Shift (×{0}) or Ctrl (×{1}). Click to place. Right-click or Esc to exit."
   ],

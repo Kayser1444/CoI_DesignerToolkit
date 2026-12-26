@@ -112,6 +112,10 @@
     "default": "{\"schemaVersion\":1,\"disabledEntityIds\":[]}",
     "description": "Internal per-save Designer Toolkit legacy stacker full-alert state. Editing may reset per-stacker alert preferences."
   },
+  "bdtEnergySnapshot": {
+    "default": "",
+    "description": "Internal per-save electricity source averages. Clearing resets the statistics warm-up."
+  },
   "height_filter_max_visible_level": {
     "default": 6,
     "is_integer": true,

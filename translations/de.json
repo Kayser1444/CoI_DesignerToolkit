@@ -1,5 +1,97 @@
 [
   [
+    "DesignerToolkit.EnergyTitle",
+    "Energiequellen"
+  ],
+  [
+    "DesignerToolkit.EnergySources",
+    "Quellen"
+  ],
+  [
+    "DesignerToolkit.EnergySource",
+    "Energiequelle"
+  ],
+  [
+    "DesignerToolkit.EnergyType",
+    "Turbinentyp"
+  ],
+  [
+    "DesignerToolkit.EnergyCurrent",
+    "Aktuell"
+  ],
+  [
+    "DesignerToolkit.EnergyWeek",
+    "7 Tage"
+  ],
+  [
+    "DesignerToolkit.EnergyMonth",
+    "30 Tage"
+  ],
+  [
+    "DesignerToolkit.EnergyBack",
+    "Zurück"
+  ],
+  [
+    "DesignerToolkit.EnergyUnknown",
+    "Unbekannt"
+  ],
+  [
+    "DesignerToolkit.EnergyOther",
+    "Sonstige"
+  ],
+  [
+    "DesignerToolkit.EnergyNuclear",
+    "Kernenergie"
+  ],
+  [
+    "DesignerToolkit.EnergyCombustion",
+    "Verbrennung"
+  ],
+  [
+    "DesignerToolkit.EnergyRecovery",
+    "Energierückgewinnung"
+  ],
+  [
+    "DesignerToolkit.EnergySolar",
+    "Solarenergie"
+  ],
+  [
+    "DesignerToolkit.EnergyRemaining",
+    "Übrige Quellen"
+  ],
+  [
+    "DesignerToolkit.EnergyEmpty",
+    "In diesem Zeitraum wurde kein Strom erzeugt."
+  ],
+  [
+    "DesignerToolkit.EnergyWaiting",
+    "Warte auf den ersten Simulationsschritt."
+  ],
+  [
+    "DesignerToolkit.EnergyUnavailable",
+    "Energieverfolgung nicht verfügbar."
+  ],
+  [
+    "DesignerToolkit.EnergyExplanation",
+    "Für bereits beim Laden gespeicherten Dampf und in Wellen gespeicherte Energie ist die Herkunft unbekannt. Dieser Anteil kann mit neuer Energie sinken."
+  ],
+  [
+    "DesignerToolkit.EnergySelection",
+    "der Auswahl"
+  ],
+  [
+    "DesignerToolkit.EnergyIsland",
+    "der Stromerzeugung der Insel"
+  ],
+  [
+    "DesignerToolkit.EnergyRestored",
+    "{0} von {1} Tagen seit dem Laden · Rest aus Spielstand"
+  ],
+  [
+    "DesignerToolkit.EnergyCoverage",
+    "{0} von {1} Tagen erfasst"
+  ],
+  [
     "DesignerToolkit.NudgeModeTip",
     "Feinplatzierung. Klicken, um die Vorschau zu fixieren. Mit den Richtungstasten um ein Feld verschieben oder dabei Umschalt (×{0}) oder Strg (×{1}) gedrückt halten. Zum Platzieren erneut klicken. Rechtsklick oder Esc zum Beenden."
   ],

@@ -1,7 +1,7 @@
 {
   "mod": "DesignerToolkit",
   "source_file": "src\\BDT.Localization.cs",
-  "total_keys": 341,
+  "total_keys": 364,
   "skip_keys": [
     "DesignerToolkit.ModName",
     "DesignerToolkit.RateLimitItemsPerMin",
@@ -10,90 +10,621 @@
     "DesignerToolkit.SettingsNumberFormatAuto"
   ],
   "keys": {
-    "DesignerToolkit.SettingsExtraDirectionMarkersDescription": {
-      "en": "Choose Ghosts for previews, plans and construction. All also adds chevrons to finished pipes and loose belts. None keeps the original markings.",
-      "context": "Description of which transport construction states receive extra direction markers.",
-      "de": "Wähle „Baupläne“ für Vorschauen, geplante Abschnitte und Abschnitte im Bau. „Alle“ zeigt Pfeile auch auf fertigen Rohren und U-förmigen Förderbändern. „Keine“ behält die ursprünglichen Markierungen bei.",
-      "es": "Elige «En proyecto» para las vistas previas y los tramos planificados o en construcción. «Todas» añade flechas también a las tuberías y cintas en forma de U terminadas. «Ninguna» conserva las marcas originales.",
-      "fr": "Choisissez « En projet » pour les aperçus et les tronçons prévus ou en construction. « Tous » ajoute aussi des flèches aux tuyaux et convoyeurs en U terminés. « Aucun » conserve les marquages d’origine.",
-      "it": "Scegli «In progetto» per le anteprime e i tratti pianificati o in costruzione. «Tutti» aggiunge le frecce anche ai tubi e ai nastri per sfusi completati. «Nessuno» mantiene i contrassegni originali.",
-      "pt": "Escolha “Em projeto” para as prévias e os trechos planejados ou em construção. “Todas” também adiciona setas às tubulações e esteiras para produtos a granel já construídas. “Nenhuma” mantém as marcações originais.",
-      "ru": "Выберите «Проекты», чтобы видеть стрелки при предпросмотре, на запланированных и строящихся участках. «Все» добавляет стрелки и на готовые трубы и желоба. «Нет» сохраняет исходную разметку.",
-      "sv": "Välj ”Byggplaner” för att visa pilar vid förhandsvisning, planering och bygge. ”Alla” visar även pilar på färdiga rör och bulkband. ”Inga” behåller de ursprungliga markeringarna.",
-      "zh": "选择“规划中”可在预览、规划和施工时显示方向箭头。选择“全部”还会在已建成的管道和U型传送带上显示箭头。选择“无”则保留原有标记。",
+    "DesignerToolkit.EnergyTitle": {
+      "en": "Energy sources",
+      "context": "Electricity production statistics.",
+      "de": "Energiequellen",
+      "es": "Fuentes de energía",
+      "fr": "Sources d’énergie",
+      "it": "Fonti di energia",
+      "pt": "Fontes de energia",
+      "ru": "Источники энергии",
+      "sv": "Energikällor",
+      "zh": "能源来源"
+    },
+    "DesignerToolkit.EnergySources": {
+      "en": "Sources",
+      "context": "Electricity production statistics.",
+      "de": "Quellen",
+      "es": "Fuentes",
+      "fr": "Sources",
+      "it": "Fonti",
+      "pt": "Fontes",
+      "ru": "Источники",
+      "sv": "Källor",
+      "zh": "来源"
+    },
+    "DesignerToolkit.EnergySource": {
+      "en": "Energy source",
+      "context": "Electricity production statistics.",
+      "de": "Energiequelle",
+      "es": "Fuente de energía",
+      "fr": "Source d’énergie",
+      "it": "Fonte di energia",
+      "pt": "Fonte de energia",
+      "ru": "Источник энергии",
+      "sv": "Energikälla",
+      "zh": "能源来源"
+    },
+    "DesignerToolkit.EnergyType": {
+      "en": "Turbine type",
+      "context": "Electricity production statistics.",
+      "de": "Turbinentyp",
+      "es": "Tipo de turbina",
+      "fr": "Type de turbine",
+      "it": "Tipo di turbina",
+      "pt": "Tipo de turbina",
+      "ru": "Тип турбины",
+      "sv": "Turbintyp",
+      "zh": "涡轮机类型"
+    },
+    "DesignerToolkit.EnergyCurrent": {
+      "en": "Current",
+      "context": "Electricity production statistics.",
+      "de": "Aktuell",
+      "es": "Actual",
+      "fr": "Actuel",
+      "it": "Attuale",
+      "pt": "Atual",
+      "ru": "Сейчас",
+      "sv": "Nu",
+      "zh": "当前"
+    },
+    "DesignerToolkit.EnergyWeek": {
+      "en": "7 days",
+      "context": "Electricity production statistics.",
+      "de": "7 Tage",
+      "es": "7 días",
+      "fr": "7 jours",
+      "it": "7 giorni",
+      "pt": "7 dias",
+      "ru": "7 дней",
+      "sv": "7 dagar",
+      "zh": "7 天"
+    },
+    "DesignerToolkit.EnergyMonth": {
+      "en": "30 days",
+      "context": "Electricity production statistics.",
+      "de": "30 Tage",
+      "es": "30 días",
+      "fr": "30 jours",
+      "it": "30 giorni",
+      "pt": "30 dias",
+      "ru": "30 дней",
+      "sv": "30 dagar",
+      "zh": "30 天"
+    },
+    "DesignerToolkit.EnergyBack": {
+      "en": "Back",
+      "context": "Electricity production statistics.",
+      "de": "Zurück",
+      "es": "Volver",
+      "fr": "Retour",
+      "it": "Indietro",
+      "pt": "Voltar",
+      "ru": "Назад",
+      "sv": "Tillbaka",
+      "zh": "返回",
       "references": {
         "de": {
-          "All": "Alle",
-          "Construction": "Konstruktion",
-          "AND": "UND",
-          "None": "Keine",
-          "Loose": "Schüttgut",
-          "Finished": "Abgeschlossen",
-          "Pipes": "Rohre"
+          "Back": "Zurück"
         },
         "es": {
-          "All": "Todos",
-          "Construction": "Construcción",
-          "AND": "Y",
-          "None": "Ninguno",
-          "Loose": "A granel",
-          "Finished": "Completado",
-          "Pipes": "Tuberías"
+          "Back": "Atrás"
         },
         "fr": {
-          "All": "Tous",
-          "AND": "Et",
-          "None": "Aucun",
-          "Loose": "Vrac",
-          "Finished": "Terminé",
-          "Pipes": "Tuyaux"
+          "Back": "Retour"
         },
         "it": {
-          "All": "Tutti",
-          "Construction": "Costruzione",
-          "AND": "E",
-          "None": "Nessuno",
-          "Loose": "Sfusi",
-          "Finished": "Completata",
-          "Pipes": "Tubi"
+          "Back": "Indietro"
         },
         "pt": {
-          "All": "Todos",
-          "Construction": "Construção",
-          "AND": "E",
-          "None": "Nenhum",
-          "Loose": "A granel",
-          "Finished": "Concluído",
-          "Pipes": "Dutos"
+          "Back": "Voltar"
         },
         "ru": {
-          "All": "Все",
-          "Construction": "Строительство",
-          "AND": "И",
-          "None": "Нет",
-          "Loose": "Сыпучие материалы",
-          "Finished": "Завершено",
-          "Pipes": "Трубы"
+          "Back": "Назад"
         },
         "sv": {
-          "All": "Alla",
-          "Construction": "Byggnation",
-          "AND": "OCH",
-          "None": "Ingen",
-          "Loose": "Bulk",
-          "Finished": "Slutförd",
-          "Pipes": "Rör"
+          "Back": "Tillbaka"
         },
         "zh": {
-          "All": "所有",
-          "Construction": "建造",
-          "None": "无",
-          "Loose": "松散",
-          "Finished": "已完成",
-          "Pipes": "管道"
+          "Back": "返回"
         }
       }
+    },
+    "DesignerToolkit.EnergyUnknown": {
+      "en": "Unknown",
+      "context": "Electricity production statistics.",
+      "de": "Unbekannt",
+      "es": "Desconocida",
+      "fr": "Inconnue",
+      "it": "Sconosciuta",
+      "pt": "Desconhecida",
+      "ru": "Неизвестно",
+      "sv": "Okänd",
+      "zh": "未知",
+      "references": {
+        "de": {
+          "Unknown": "Nicht bekannt"
+        },
+        "es": {
+          "Unknown": "Ruta desconocida"
+        },
+        "fr": {
+          "Unknown": "Inconnu(e)"
+        },
+        "it": {
+          "Unknown": "Sconosciuto"
+        },
+        "pt": {
+          "Unknown": "Desconhecido"
+        },
+        "ru": {
+          "Unknown": "Неясно"
+        },
+        "sv": {
+          "Unknown": "Okänd"
+        },
+        "zh": {
+          "Unknown": "未知目标站点"
+        }
+      }
+    },
+    "DesignerToolkit.EnergyOther": {
+      "en": "Other",
+      "context": "Electricity production statistics.",
+      "de": "Sonstige",
+      "es": "Otras",
+      "fr": "Autres",
+      "it": "Altre",
+      "pt": "Outras",
+      "ru": "Прочие",
+      "sv": "Övrigt",
+      "zh": "其他",
+      "references": {
+        "de": {
+          "Other": "Sonstige"
+        },
+        "es": {
+          "Other": "Otros"
+        },
+        "fr": {
+          "Other": "Autre"
+        },
+        "it": {
+          "Other": "Altro"
+        },
+        "pt": {
+          "Other": "Outros"
+        },
+        "ru": {
+          "Other": "Прочее"
+        },
+        "sv": {
+          "Other": "Övrigt"
+        },
+        "zh": {
+          "Other": "其他"
+        }
+      }
+    },
+    "DesignerToolkit.EnergyNuclear": {
+      "en": "Nuclear",
+      "context": "Electricity production statistics.",
+      "de": "Kernenergie",
+      "es": "Nuclear",
+      "fr": "Nucléaire",
+      "it": "Nucleare",
+      "pt": "Nuclear",
+      "ru": "Атомная энергия",
+      "sv": "Kärnkraft",
+      "zh": "核能",
+      "references": {
+        "de": {
+          "Clear": "Leeren",
+          "Nuclear": "Nuklear"
+        },
+        "es": {
+          "Clear": "Vaciar"
+        },
+        "fr": {
+          "Clear": "Retirer",
+          "Nuclear": "Nucléaire"
+        },
+        "it": {
+          "Clear": "Rimuovi i prodotti",
+          "Nuclear": "Nucleare"
+        },
+        "pt": {
+          "Clear": "Limpar"
+        },
+        "ru": {
+          "Clear": "Убрать",
+          "Nuclear": "Ядерная"
+        },
+        "sv": {
+          "Clear": "Ta bort produkter",
+          "Nuclear": "Kärnkraft"
+        },
+        "zh": {
+          "Clear": "清除",
+          "Nuclear": "核能"
+        }
+      }
+    },
+    "DesignerToolkit.EnergyCombustion": {
+      "en": "Combustion",
+      "context": "Electricity production statistics.",
+      "de": "Verbrennung",
+      "es": "Combustión",
+      "fr": "Combustion",
+      "it": "Combustione",
+      "pt": "Combustão",
+      "ru": "Сжигание топлива",
+      "sv": "Förbränning",
+      "zh": "燃料燃烧"
+    },
+    "DesignerToolkit.EnergyRecovery": {
+      "en": "Energy recovery",
+      "context": "Electricity production statistics.",
+      "de": "Energierückgewinnung",
+      "es": "Recuperación de energía",
+      "fr": "Récupération d’énergie",
+      "it": "Recupero energetico",
+      "pt": "Recuperação de energia",
+      "ru": "Рекуперация энергии",
+      "sv": "Energiåtervinning",
+      "zh": "能量回收",
+      "references": {
+        "de": {
+          "Recover": "Zurücksetzen"
+        },
+        "es": {
+          "Recover": "Desatascar"
+        },
+        "fr": {
+          "Recover": "Récupérer"
+        },
+        "it": {
+          "Recover": "Recupera"
+        },
+        "pt": {
+          "Recover": "Recuperar"
+        },
+        "ru": {
+          "Recover": "Эвакуировать"
+        },
+        "sv": {
+          "Recover": "Bärga"
+        },
+        "zh": {
+          "Recover": "重置"
+        }
+      }
+    },
+    "DesignerToolkit.EnergySolar": {
+      "en": "Solar",
+      "context": "Electricity production statistics.",
+      "de": "Solarenergie",
+      "es": "Solar",
+      "fr": "Solaire",
+      "it": "Solare",
+      "pt": "Solar",
+      "ru": "Солнечная энергия",
+      "sv": "Solkraft",
+      "zh": "太阳能"
+    },
+    "DesignerToolkit.EnergyRemaining": {
+      "en": "Remaining sources",
+      "context": "Electricity production statistics.",
+      "de": "Übrige Quellen",
+      "es": "Fuentes restantes",
+      "fr": "Sources restantes",
+      "it": "Fonti rimanenti",
+      "pt": "Fontes restantes",
+      "ru": "Остальные источники",
+      "sv": "Återstående källor",
+      "zh": "其余来源"
+    },
+    "DesignerToolkit.EnergyEmpty": {
+      "en": "No electricity generated in this period.",
+      "context": "Electricity production statistics.",
+      "de": "In diesem Zeitraum wurde kein Strom erzeugt.",
+      "es": "No se generó electricidad en este periodo.",
+      "fr": "Aucune électricité produite durant cette période.",
+      "it": "Nessuna elettricità generata in questo periodo.",
+      "pt": "Nenhuma eletricidade gerada neste período.",
+      "ru": "За этот период электроэнергия не вырабатывалась.",
+      "sv": "Ingen el producerades under perioden.",
+      "zh": "此期间没有发电。",
+      "references": {
+        "de": {
+          "Electricity": "Elektrizität"
+        },
+        "es": {
+          "Electricity": "Electricidad"
+        },
+        "fr": {
+          "Electricity": "Électricité"
+        },
+        "it": {
+          "Electricity": "Elettricità"
+        },
+        "pt": {
+          "Electricity": "Eletricidade"
+        },
+        "ru": {
+          "Electricity": "Энергетика"
+        },
+        "sv": {
+          "Electricity": "Elektricitet"
+        },
+        "zh": {
+          "Electricity": "电力"
+        }
+      }
+    },
+    "DesignerToolkit.EnergyWaiting": {
+      "en": "Waiting for the first simulation tick.",
+      "context": "Electricity production statistics.",
+      "de": "Warte auf den ersten Simulationsschritt.",
+      "es": "Esperando el primer paso de simulación.",
+      "fr": "En attente du premier pas de simulation.",
+      "it": "In attesa del primo passo della simulazione.",
+      "pt": "Aguardando o primeiro passo da simulação.",
+      "ru": "Ожидание первого шага симуляции.",
+      "sv": "Väntar på det första simuleringssteget.",
+      "zh": "正在等待首次模拟更新。",
+      "references": {
+        "de": {
+          "Waiting": "Wartet"
+        },
+        "es": {
+          "Waiting": "Esperando"
+        },
+        "fr": {
+          "Waiting": "En attente"
+        },
+        "it": {
+          "Waiting": "Attende"
+        },
+        "pt": {
+          "Waiting": "Esperando"
+        },
+        "ru": {
+          "Waiting": "Простаиваю"
+        },
+        "sv": {
+          "Waiting": "Väntar"
+        },
+        "zh": {
+          "Waiting": "空闲"
+        }
+      }
+    },
+    "DesignerToolkit.EnergyUnavailable": {
+      "en": "Energy tracking is unavailable.",
+      "context": "Electricity production statistics.",
+      "de": "Energieverfolgung nicht verfügbar.",
+      "es": "El seguimiento de energía no está disponible.",
+      "fr": "Le suivi de l’énergie est indisponible.",
+      "it": "Monitoraggio energetico non disponibile.",
+      "pt": "Rastreamento de energia indisponível.",
+      "ru": "Отслеживание энергии недоступно.",
+      "sv": "Energispårning är inte tillgänglig.",
+      "zh": "能源追踪不可用。",
+      "references": {
+        "de": {
+          "Available": "Verfügbar",
+          "available": "verfügbar"
+        },
+        "es": {
+          "Available": "Disponible",
+          "available": "disponible"
+        },
+        "fr": {
+          "Available": "Disponible",
+          "available": "disponible"
+        },
+        "it": {
+          "Available": "Disponibili",
+          "available": "disponibili"
+        },
+        "pt": {
+          "Available": "Disponível",
+          "available": "disponível(eis)"
+        },
+        "ru": {
+          "Available": "Есть",
+          "available": "без работы"
+        },
+        "sv": {
+          "Available": "Tillgängligt",
+          "available": "tillgängliga"
+        },
+        "zh": {
+          "Available": "可用专注点数",
+          "available": "可用"
+        }
+      }
+    },
+    "DesignerToolkit.EnergyExplanation": {
+      "en": "Steam or shaft energy already stored at load has no recorded origin. This share can fall as new energy arrives.",
+      "context": "Electricity production statistics.",
+      "de": "Für bereits beim Laden gespeicherten Dampf und in Wellen gespeicherte Energie ist die Herkunft unbekannt. Dieser Anteil kann mit neuer Energie sinken.",
+      "es": "Se desconoce el origen del vapor y de la energía de los ejes almacenados al cargar la partida. Esta proporción puede disminuir al entrar nueva energía.",
+      "fr": "L’origine de la vapeur et de l’énergie des arbres de transmission déjà stockées au chargement est inconnue. Cette part peut diminuer à mesure que de l’énergie arrive.",
+      "it": "L’origine del vapore e dell’energia degli alberi già accumulati al caricamento è sconosciuta. Questa quota può diminuire con l’arrivo di nuova energia.",
+      "pt": "A origem do vapor e da energia dos eixos já armazenados ao carregar o jogo é desconhecida. Essa parcela pode diminuir com a entrada de nova energia.",
+      "ru": "Источник пара и энергии валов, накопленных до загрузки игры, неизвестен. С поступлением новой энергии эта доля может уменьшиться.",
+      "sv": "Ursprunget är okänt för ånga och axelenergi som redan fanns lagrade när spelet lästes in. Andelen kan minska när ny energi tillförs.",
+      "zh": "加载存档时已储存的蒸汽和传动轴能量没有来源记录。随着新能量的输入，此占比可能会下降。",
+      "references": {
+        "de": {
+          "Ready": "Abgeschlossen",
+          "New": "Neu",
+          "Load": "Beladen",
+          "Shaft": "Welle",
+          "Stored": "Lagernd"
+        },
+        "es": {
+          "Ready": "Listo",
+          "New": "Nuevo",
+          "Load": "Cargar",
+          "Shaft": "Eje",
+          "Stored": "Almacenado"
+        },
+        "fr": {
+          "Ready": "Prêt",
+          "New": "Nouveau",
+          "Load": "Charger",
+          "Shaft": "Arbre de transmission",
+          "Stored": "Stocké"
+        },
+        "it": {
+          "Ready": "Pronto",
+          "New": "Nuovo",
+          "Load": "Carico",
+          "Shaft": "Albero di trasmissione",
+          "Stored": "Immagazzinato"
+        },
+        "pt": {
+          "Ready": "Pronto",
+          "New": "Novo",
+          "Load": "Carregar",
+          "Shaft": "Eixo",
+          "Stored": "Armazenado"
+        },
+        "ru": {
+          "Ready": "Готово",
+          "New": "Создать",
+          "Load": "Загрузка",
+          "Shaft": "Вал",
+          "Stored": "Запасено"
+        },
+        "sv": {
+          "Ready": "Färdig",
+          "New": "Ny",
+          "Load": "Lastning",
+          "Shaft": "Axel",
+          "Stored": "Lagrat"
+        },
+        "zh": {
+          "Ready": "准备就绪",
+          "New": "新建",
+          "Load": "装载",
+          "Shaft": "轴",
+          "Stored": "已存储"
+        }
+      }
+    },
+    "DesignerToolkit.EnergySelection": {
+      "en": "of selection",
+      "context": "Electricity production statistics.",
+      "de": "der Auswahl",
+      "es": "de la selección",
+      "fr": "de la sélection",
+      "it": "della selezione",
+      "pt": "da seleção",
+      "ru": "от выбранной группы",
+      "sv": "av urvalet",
+      "zh": "占所选部分"
+    },
+    "DesignerToolkit.EnergyIsland": {
+      "en": "of island production",
+      "context": "Electricity production statistics.",
+      "de": "der Stromerzeugung der Insel",
+      "es": "de la producción de la isla",
+      "fr": "de la production de l’île",
+      "it": "della produzione dell’isola",
+      "pt": "da produção da ilha",
+      "ru": "от выработки острова",
+      "sv": "av öns elproduktion",
+      "zh": "占全岛发电量",
+      "references": {
+        "de": {
+          "Product": "Produkt",
+          "Production": "Produktion"
+        },
+        "es": {
+          "Product": "Producto",
+          "Production": "Producción"
+        },
+        "fr": {
+          "Product": "Produit"
+        },
+        "it": {
+          "Product": "Prodotto",
+          "Production": "Produzione"
+        },
+        "pt": {
+          "Product": "Produto",
+          "Production": "Produção"
+        },
+        "ru": {
+          "Product": "Товар",
+          "Production": "Производство"
+        },
+        "sv": {
+          "Product": "Produkt",
+          "Production": "Tillverkning"
+        },
+        "zh": {
+          "Product": "产品",
+          "Production": "生产"
+        }
+      }
+    },
+    "DesignerToolkit.EnergyRestored": {
+      "en": "{0} of {1} days live · remainder from save",
+      "context": "Electricity statistics after loading a snapshot.",
+      "de": "{0} von {1} Tagen seit dem Laden · Rest aus Spielstand",
+      "es": "{0} de {1} días desde la carga · resto de la partida guardada",
+      "fr": "{0} jours sur {1} depuis le chargement · reste issu de la sauvegarde",
+      "it": "{0} giorni su {1} dal caricamento · resto dal salvataggio",
+      "pt": "{0} de {1} dias desde o carregamento · restante do jogo salvo",
+      "ru": "С загрузки прошло {0} из {1} дн. · остальное из сохранения",
+      "sv": "{0} av {1} dagar sedan inläsning · resten från sparfilen",
+      "zh": "加载后已记录 {0}/{1} 天 · 其余来自存档",
+      "references": {
+        "de": {
+          "Save": "Speichern"
+        },
+        "es": {
+          "Save": "Guardado"
+        },
+        "fr": {
+          "Save": "Sauvegarde"
+        },
+        "it": {
+          "Save": "Salvataggi"
+        },
+        "pt": {
+          "Save": "Salvar"
+        },
+        "ru": {
+          "Save": "Сохранение"
+        },
+        "sv": {
+          "Save": "Sparfiler"
+        },
+        "zh": {
+          "Save": "保存"
+        }
+      }
+    },
+    "DesignerToolkit.EnergyCoverage": {
+      "en": "{0} of {1} days recorded",
+      "context": "Electricity production statistics. {0} elapsed days and {1} requested days.",
+      "de": "{0} von {1} Tagen erfasst",
+      "es": "{0} de {1} días registrados",
+      "fr": "{0} jours sur {1} enregistrés",
+      "it": "{0} giorni su {1} registrati",
+      "pt": "{0} de {1} dias registrados",
+      "ru": "Учтено {0} из {1} дн.",
+      "sv": "{0} av {1} dagar registrerade",
+      "zh": "已记录 {0}/{1} 天"
     }
   },
-  "keys_needing_translation": 1
+  "keys_needing_translation": 23
 }

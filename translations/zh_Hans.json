@@ -1,5 +1,97 @@
 [
   [
+    "DesignerToolkit.EnergyTitle",
+    "能源来源"
+  ],
+  [
+    "DesignerToolkit.EnergySources",
+    "来源"
+  ],
+  [
+    "DesignerToolkit.EnergySource",
+    "能源来源"
+  ],
+  [
+    "DesignerToolkit.EnergyType",
+    "涡轮机类型"
+  ],
+  [
+    "DesignerToolkit.EnergyCurrent",
+    "当前"
+  ],
+  [
+    "DesignerToolkit.EnergyWeek",
+    "7 天"
+  ],
+  [
+    "DesignerToolkit.EnergyMonth",
+    "30 天"
+  ],
+  [
+    "DesignerToolkit.EnergyBack",
+    "返回"
+  ],
+  [
+    "DesignerToolkit.EnergyUnknown",
+    "未知"
+  ],
+  [
+    "DesignerToolkit.EnergyOther",
+    "其他"
+  ],
+  [
+    "DesignerToolkit.EnergyNuclear",
+    "核能"
+  ],
+  [
+    "DesignerToolkit.EnergyCombustion",
+    "燃料燃烧"
+  ],
+  [
+    "DesignerToolkit.EnergyRecovery",
+    "能量回收"
+  ],
+  [
+    "DesignerToolkit.EnergySolar",
+    "太阳能"
+  ],
+  [
+    "DesignerToolkit.EnergyRemaining",
+    "其余来源"
+  ],
+  [
+    "DesignerToolkit.EnergyEmpty",
+    "此期间没有发电。"
+  ],
+  [
+    "DesignerToolkit.EnergyWaiting",
+    "正在等待首次模拟更新。"
+  ],
+  [
+    "DesignerToolkit.EnergyUnavailable",
+    "能源追踪不可用。"
+  ],
+  [
+    "DesignerToolkit.EnergyExplanation",
+    "加载存档时已储存的蒸汽和传动轴能量没有来源记录。随着新能量的输入，此占比可能会下降。"
+  ],
+  [
+    "DesignerToolkit.EnergySelection",
+    "占所选部分"
+  ],
+  [
+    "DesignerToolkit.EnergyIsland",
+    "占全岛发电量"
+  ],
+  [
+    "DesignerToolkit.EnergyRestored",
+    "加载后已记录 {0}/{1} 天 · 其余来自存档"
+  ],
+  [
+    "DesignerToolkit.EnergyCoverage",
+    "已记录 {0}/{1} 天"
+  ],
+  [
     "DesignerToolkit.NudgeModeTip",
     "微调模式。单击固定预览。按微调键移动一格，按住 Shift（×{0}）或 Ctrl（×{1}）可改变步长。再次单击放置。右键单击或按 Esc 退出。"
   ],

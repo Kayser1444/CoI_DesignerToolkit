@@ -131,6 +131,8 @@ public sealed class DesignerToolkitMod : IMod, IDisposable
         PipeColoring.ApplyPatches(m_harmony);
         PipeDirections.ApplyPatches(m_harmony);
         GroundwaterStatsManager.ApplyPatches(m_harmony);
+        EnergyPilot.Start(m_harmony);
+        EnergyStatistics.Install(m_harmony);
         GroundwaterInspectorPatches.Apply(m_harmony);
         CoI.AutoHelpers.InputControl.CustomKeybindsInjector.ApplyPatches(m_harmony,
             Manifest.Id,
@@ -170,6 +172,13 @@ public sealed class DesignerToolkitMod : IMod, IDisposable
         ConstructionMaterials.SetRegistry(resolver.Resolve<IVehicleBuffersRegistry>());
         DesignerToolkitSettings.SetBlueprintsLibraryProvider(() => resolver.Resolve<Mafi.Core.Entities.Blueprints.BlueprintsLibrary>());
         ResearchSimulation.Initialize(resolver);
+        EnergyStatistics.Database = resolver.Resolve<Mafi.Core.Prototypes.ProtosDb>();
+        if (gameWasLoaded)
+        {
+            try { EnergyPilot.HistoryForSync?.Restore(JsonConfig.GetString(EnergyHistory.ConfigKey, "")); }
+            catch (Exception ex) { s_log.Warning("Ignoring energy snapshot. " + ex.Message); }
+        }
+
 #if DEBUG
         m_gameLoopEvents.RegisterRendererInitState(this, () =>
             resolver.Resolve<GameConsoleCommandsExecutor>().ScanObjectForConsoleCommands(
@@ -341,11 +350,20 @@ public sealed class DesignerToolkitMod : IMod, IDisposable
     {
         ConstructionMaterials.SetRegistry(null);
         unsubscribeWorldEvents();
+        EnergyStatistics.Reset();
+        EnergyPilot.Stop();
         m_harmony?.UnpatchAll("DesignerToolkit");
     }
 
     private void beforeSave()
     {
+        try
+        {
+            if (EnergyPilot.HistoryForSync is EnergyHistory history &&
+                !JsonConfig.TrySetValue(EnergyHistory.ConfigKey, history.Snapshot(), out string error))
+                s_log.Warning("Could not save energy snapshot. " + error);
+        }
+        catch (Exception ex) { s_log.Warning("Could not save energy snapshot. " + ex.Message); }
         LegacyStackerFullAlertManager.BeforeSave();
         TransportProductRemovalManager.SaveState();
         CompletedBuildingCut.SaveState();

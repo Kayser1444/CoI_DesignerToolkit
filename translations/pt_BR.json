@@ -1,5 +1,97 @@
 [
   [
+    "DesignerToolkit.EnergyTitle",
+    "Fontes de energia"
+  ],
+  [
+    "DesignerToolkit.EnergySources",
+    "Fontes"
+  ],
+  [
+    "DesignerToolkit.EnergySource",
+    "Fonte de energia"
+  ],
+  [
+    "DesignerToolkit.EnergyType",
+    "Tipo de turbina"
+  ],
+  [
+    "DesignerToolkit.EnergyCurrent",
+    "Atual"
+  ],
+  [
+    "DesignerToolkit.EnergyWeek",
+    "7 dias"
+  ],
+  [
+    "DesignerToolkit.EnergyMonth",
+    "30 dias"
+  ],
+  [
+    "DesignerToolkit.EnergyBack",
+    "Voltar"
+  ],
+  [
+    "DesignerToolkit.EnergyUnknown",
+    "Desconhecida"
+  ],
+  [
+    "DesignerToolkit.EnergyOther",
+    "Outras"
+  ],
+  [
+    "DesignerToolkit.EnergyNuclear",
+    "Nuclear"
+  ],
+  [
+    "DesignerToolkit.EnergyCombustion",
+    "Combustão"
+  ],
+  [
+    "DesignerToolkit.EnergyRecovery",
+    "Recuperação de energia"
+  ],
+  [
+    "DesignerToolkit.EnergySolar",
+    "Solar"
+  ],
+  [
+    "DesignerToolkit.EnergyRemaining",
+    "Fontes restantes"
+  ],
+  [
+    "DesignerToolkit.EnergyEmpty",
+    "Nenhuma eletricidade gerada neste período."
+  ],
+  [
+    "DesignerToolkit.EnergyWaiting",
+    "Aguardando o primeiro passo da simulação."
+  ],
+  [
+    "DesignerToolkit.EnergyUnavailable",
+    "Rastreamento de energia indisponível."
+  ],
+  [
+    "DesignerToolkit.EnergyExplanation",
+    "A origem do vapor e da energia dos eixos já armazenados ao carregar o jogo é desconhecida. Essa parcela pode diminuir com a entrada de nova energia."
+  ],
+  [
+    "DesignerToolkit.EnergySelection",
+    "da seleção"
+  ],
+  [
+    "DesignerToolkit.EnergyIsland",
+    "da produção da ilha"
+  ],
+  [
+    "DesignerToolkit.EnergyRestored",
+    "{0} de {1} dias desde o carregamento · restante do jogo salvo"
+  ],
+  [
+    "DesignerToolkit.EnergyCoverage",
+    "{0} de {1} dias registrados"
+  ],
+  [
     "DesignerToolkit.NudgeModeTip",
     "Ajuste fino. Clique para fixar a prévia. Use as teclas de deslocamento para movê-la uma casa ou segure Shift (×{0}) ou Ctrl (×{1}). Clique para posicionar. Clique com o botão direito ou pressione Esc para sair."
   ],

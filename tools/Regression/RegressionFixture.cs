@@ -24,7 +24,7 @@ using UnityEngine;
 namespace CoIDesignerToolkit;
 
 /// <summary>One run per process. Only built for tools/test-release.ps1.</summary>
-internal sealed class RegressionFixture
+internal sealed partial class RegressionFixture
 {
     private readonly DependencyResolver resolver;
     private readonly RulerTool ruler;
@@ -47,13 +47,14 @@ internal sealed class RegressionFixture
     }
 
     [ConsoleCommand(true, true, "Run on the disposable paused BDT Baseline only.", "bdt_regression")]
-    private void Run()
+    private void Run() => Begin(Exercise());
+
+    private void Begin(IEnumerator<int> steps)
     {
         if (started) throw new InvalidOperationException("Tests already started");
         started = true;
         log.Info("MODULE " + typeof(RegressionFixture).Module.ModuleVersionId);
         var events = resolver.Resolve<IGameLoopEvents>();
-        var steps = Exercise();
         int due = 0;
         events.SyncUpdate.AddNonSaveable(this, Advance);
 

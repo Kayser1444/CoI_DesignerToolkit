@@ -42,7 +42,7 @@ The opt-in Debug build goes under `bin/Regression`. It includes [the live checks
 
 ## Coverage
 
-The offline stage builds both configurations, checks for leaked test classes in Release, validates the configuration and nine translation files, runs the update and undo checks against both mod assemblies and exercises groundwater discovery and history. There are 32 offline checks, of which 31 also run against Release, for 63 results. The [offline cases](../../tools/Update43Contracts) include mixed cargo, product removal, research downgrades, transport cleanup, cut recovery, construction reservations, pillar hints, radiation shielding, key bindings and preferences.
+The offline stage builds both configurations, checks for leaked test classes in Release, validates the configuration and nine translation files, runs the update and undo checks against both mod assemblies and exercises groundwater discovery and history. The nine [energy checks](../../tools/EnergyContracts) cover proportional mixing, turbine and flywheel ancestry, snapshots, drill-downs and chart geometry. There are 41 offline checks, of which 31 also run against Release, for 72 results. The [offline cases](../../tools/Update43Contracts) include mixed cargo, product removal, research downgrades, transport cleanup, cut recovery, construction reservations, pillar hints, radiation shielding, key bindings and preferences.
 
 The 19 live groups share one launch and keep the clock paused throughout. The suite stops at the first failure because later cases reuse earlier installations.
 

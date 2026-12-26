@@ -1,5 +1,97 @@
 [
   [
+    "DesignerToolkit.EnergyTitle",
+    "Источники энергии"
+  ],
+  [
+    "DesignerToolkit.EnergySources",
+    "Источники"
+  ],
+  [
+    "DesignerToolkit.EnergySource",
+    "Источник энергии"
+  ],
+  [
+    "DesignerToolkit.EnergyType",
+    "Тип турбины"
+  ],
+  [
+    "DesignerToolkit.EnergyCurrent",
+    "Сейчас"
+  ],
+  [
+    "DesignerToolkit.EnergyWeek",
+    "7 дней"
+  ],
+  [
+    "DesignerToolkit.EnergyMonth",
+    "30 дней"
+  ],
+  [
+    "DesignerToolkit.EnergyBack",
+    "Назад"
+  ],
+  [
+    "DesignerToolkit.EnergyUnknown",
+    "Неизвестно"
+  ],
+  [
+    "DesignerToolkit.EnergyOther",
+    "Прочие"
+  ],
+  [
+    "DesignerToolkit.EnergyNuclear",
+    "Атомная энергия"
+  ],
+  [
+    "DesignerToolkit.EnergyCombustion",
+    "Сжигание топлива"
+  ],
+  [
+    "DesignerToolkit.EnergyRecovery",
+    "Рекуперация энергии"
+  ],
+  [
+    "DesignerToolkit.EnergySolar",
+    "Солнечная энергия"
+  ],
+  [
+    "DesignerToolkit.EnergyRemaining",
+    "Остальные источники"
+  ],
+  [
+    "DesignerToolkit.EnergyEmpty",
+    "За этот период электроэнергия не вырабатывалась."
+  ],
+  [
+    "DesignerToolkit.EnergyWaiting",
+    "Ожидание первого шага симуляции."
+  ],
+  [
+    "DesignerToolkit.EnergyUnavailable",
+    "Отслеживание энергии недоступно."
+  ],
+  [
+    "DesignerToolkit.EnergyExplanation",
+    "Источник пара и энергии валов, накопленных до загрузки игры, неизвестен. С поступлением новой энергии эта доля может уменьшиться."
+  ],
+  [
+    "DesignerToolkit.EnergySelection",
+    "от выбранной группы"
+  ],
+  [
+    "DesignerToolkit.EnergyIsland",
+    "от выработки острова"
+  ],
+  [
+    "DesignerToolkit.EnergyRestored",
+    "С загрузки прошло {0} из {1} дн. · остальное из сохранения"
+  ],
+  [
+    "DesignerToolkit.EnergyCoverage",
+    "Учтено {0} из {1} дн."
+  ],
+  [
     "DesignerToolkit.NudgeModeTip",
     "Точное размещение. Щёлкните, чтобы зафиксировать макет. Сдвигайте его клавишами на одну клетку или удерживайте Shift (×{0}) или Ctrl (×{1}). Щёлкните ещё раз для размещения. Выход — правая кнопка мыши или Esc."
   ],

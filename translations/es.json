@@ -1,5 +1,97 @@
 [
   [
+    "DesignerToolkit.EnergyTitle",
+    "Fuentes de energía"
+  ],
+  [
+    "DesignerToolkit.EnergySources",
+    "Fuentes"
+  ],
+  [
+    "DesignerToolkit.EnergySource",
+    "Fuente de energía"
+  ],
+  [
+    "DesignerToolkit.EnergyType",
+    "Tipo de turbina"
+  ],
+  [
+    "DesignerToolkit.EnergyCurrent",
+    "Actual"
+  ],
+  [
+    "DesignerToolkit.EnergyWeek",
+    "7 días"
+  ],
+  [
+    "DesignerToolkit.EnergyMonth",
+    "30 días"
+  ],
+  [
+    "DesignerToolkit.EnergyBack",
+    "Volver"
+  ],
+  [
+    "DesignerToolkit.EnergyUnknown",
+    "Desconocida"
+  ],
+  [
+    "DesignerToolkit.EnergyOther",
+    "Otras"
+  ],
+  [
+    "DesignerToolkit.EnergyNuclear",
+    "Nuclear"
+  ],
+  [
+    "DesignerToolkit.EnergyCombustion",
+    "Combustión"
+  ],
+  [
+    "DesignerToolkit.EnergyRecovery",
+    "Recuperación de energía"
+  ],
+  [
+    "DesignerToolkit.EnergySolar",
+    "Solar"
+  ],
+  [
+    "DesignerToolkit.EnergyRemaining",
+    "Fuentes restantes"
+  ],
+  [
+    "DesignerToolkit.EnergyEmpty",
+    "No se generó electricidad en este periodo."
+  ],
+  [
+    "DesignerToolkit.EnergyWaiting",
+    "Esperando el primer paso de simulación."
+  ],
+  [
+    "DesignerToolkit.EnergyUnavailable",
+    "El seguimiento de energía no está disponible."
+  ],
+  [
+    "DesignerToolkit.EnergyExplanation",
+    "Se desconoce el origen del vapor y de la energía de los ejes almacenados al cargar la partida. Esta proporción puede disminuir al entrar nueva energía."
+  ],
+  [
+    "DesignerToolkit.EnergySelection",
+    "de la selección"
+  ],
+  [
+    "DesignerToolkit.EnergyIsland",
+    "de la producción de la isla"
+  ],
+  [
+    "DesignerToolkit.EnergyRestored",
+    "{0} de {1} días desde la carga · resto de la partida guardada"
+  ],
+  [
+    "DesignerToolkit.EnergyCoverage",
+    "{0} de {1} días registrados"
+  ],
+  [
     "DesignerToolkit.NudgeModeTip",
     "Ajuste preciso. Haz clic para fijar la vista previa. Usa las teclas de desplazamiento para moverla una casilla o mantén pulsada Mayús (×{0}) o Ctrl (×{1}). Haz clic para colocarla. Clic derecho o Esc para salir."
   ],

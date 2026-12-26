@@ -12,6 +12,53 @@ namespace CoIDesignerToolkit;
 
 internal static class BdtLocalization
 {
+    internal static readonly LocStr EnergyTitle =
+        Loc.Str("DesignerToolkit.EnergyTitle", "Energy sources", "Electricity production statistics.");
+    internal static readonly LocStr EnergySources =
+        Loc.Str("DesignerToolkit.EnergySources", "Sources", "Electricity production statistics.");
+    internal static readonly LocStr EnergySource =
+        Loc.Str("DesignerToolkit.EnergySource", "Energy source", "Electricity production statistics.");
+    internal static readonly LocStr EnergyType =
+        Loc.Str("DesignerToolkit.EnergyType", "Turbine type", "Electricity production statistics.");
+    internal static readonly LocStr EnergyCurrent =
+        Loc.Str("DesignerToolkit.EnergyCurrent", "Current", "Electricity production statistics.");
+    internal static readonly LocStr EnergyWeek =
+        Loc.Str("DesignerToolkit.EnergyWeek", "7 days", "Electricity production statistics.");
+    internal static readonly LocStr EnergyMonth =
+        Loc.Str("DesignerToolkit.EnergyMonth", "30 days", "Electricity production statistics.");
+    internal static readonly LocStr EnergyBack =
+        Loc.Str("DesignerToolkit.EnergyBack", "Back", "Electricity production statistics.");
+    internal static readonly LocStr EnergyUnknown =
+        Loc.Str("DesignerToolkit.EnergyUnknown", "Unknown", "Electricity production statistics.");
+    internal static readonly LocStr EnergyOther =
+        Loc.Str("DesignerToolkit.EnergyOther", "Other", "Electricity production statistics.");
+    internal static readonly LocStr EnergyNuclear =
+        Loc.Str("DesignerToolkit.EnergyNuclear", "Nuclear", "Electricity production statistics.");
+    internal static readonly LocStr EnergyCombustion =
+        Loc.Str("DesignerToolkit.EnergyCombustion", "Combustion", "Electricity production statistics.");
+    internal static readonly LocStr EnergyRecovery =
+        Loc.Str("DesignerToolkit.EnergyRecovery", "Energy recovery", "Electricity production statistics.");
+    internal static readonly LocStr EnergySolar =
+        Loc.Str("DesignerToolkit.EnergySolar", "Solar", "Electricity production statistics.");
+    internal static readonly LocStr EnergyRemaining =
+        Loc.Str("DesignerToolkit.EnergyRemaining", "Remaining sources", "Electricity production statistics.");
+    internal static readonly LocStr EnergyEmpty =
+        Loc.Str("DesignerToolkit.EnergyEmpty", "No electricity generated in this period.", "Electricity production statistics.");
+    internal static readonly LocStr EnergyWaiting =
+        Loc.Str("DesignerToolkit.EnergyWaiting", "Waiting for the first simulation tick.", "Electricity production statistics.");
+    internal static readonly LocStr EnergyUnavailable =
+        Loc.Str("DesignerToolkit.EnergyUnavailable", "Energy tracking is unavailable.", "Electricity production statistics.");
+    internal static readonly LocStr EnergyExplanation =
+        Loc.Str("DesignerToolkit.EnergyExplanation", "Steam or shaft energy already stored at load has no recorded origin. This share can fall as new energy arrives.", "Electricity production statistics.");
+    internal static readonly LocStr EnergySelection =
+        Loc.Str("DesignerToolkit.EnergySelection", "of selection", "Electricity production statistics.");
+    internal static readonly LocStr EnergyIsland =
+        Loc.Str("DesignerToolkit.EnergyIsland", "of island production", "Electricity production statistics.");
+    internal static readonly LocStr2 EnergyRestored =
+        Loc.Str2("DesignerToolkit.EnergyRestored", "{0} of {1} days live · remainder from save", "Electricity statistics after loading a snapshot.");
+    internal static readonly LocStr2 EnergyCoverage =
+        Loc.Str2("DesignerToolkit.EnergyCoverage", "{0} of {1} days recorded", "Electricity production statistics. {0} elapsed days and {1} requested days.");
+
     public static readonly LocStr2 NudgeModeTip =
         Loc.Str2("DesignerToolkit.NudgeModeTip", "Nudge mode. Click to hold the preview. Use the nudge keys to move one tile, or hold Shift (×{0}) or Ctrl (×{1}). Click to place. Right-click or Esc to exit.", "Placement toolbar. {0} and {1} are the player's Shift and Ctrl step sizes in tiles.");
 

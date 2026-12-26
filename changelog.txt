@@ -1,3 +1,10 @@
+v0.20.0 | 2026-12-26
+
+* Open **Statistics → Electricity → Production → Energy sources** to see how much electricity comes from each fuel, reactor, solar panel type or recovery process
+* Choose **Sources** beside a generator type to trace its output through turbines. Click a chart segment to drill down or a name above the chart to go back
+* Compare current output with **7-day** and **30-day** averages. Saved averages give way to live readings as time passes after loading
+* Find player preferences and new world defaults under **Settings → Mods**. Press **Alt+M** for current world settings
+
 v0.19.0 | 2026-12-25
 
 * See which way full U-shape conveyors run while paused. Set **Extra direction markers** to **All** in **Player preferences** to show chevrons on both sides of all three tiers
