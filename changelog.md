@@ -2,7 +2,7 @@
 
 This private changelog tracks in-progress and alpha changes for maintainers and testers. Public release notes still live in `changelog.txt` and are updated only when packaging or releasing.
 
-## v0.20.0 [packaged]
+## v0.20.0 [released]
 
 - Trace gross electricity generation by energy source across the island or for a generator type. Follow turbine output back to fuels, reactors and recovered energy. Include product colors, icons, clickable breadcrumbs and island shares.
 - Compare current generation with 7-day and 30-day averages. Save compact averages per source and replace them with live observations after loading. Existing steam and shaft energy starts as Unknown.
